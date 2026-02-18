@@ -1,0 +1,834 @@
+\documentclass[11pt]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper, total={170mm,220mm}]{geometry}
+\usepackage{titlesec}
+\usepackage{multirow}
+\usepackage{graphicx}
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\centering}{\LARGE Experiment\hspace{0.2cm} \thechapter }{0 pt}{\Huge}
+  \titlespacing{\chapter}{0pt}{0pt}{8pt}  
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[RO,LE]{\thepage}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{#1}}
+\fancyhead[CO,CE]{\leftmark}
+\setlength{\headheight}{13.59999pt}
+\usepackage[framemethod=TikZ]{mdframed}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{gensymb}
+\usepackage{pdflscape}
+
+\usepackage{graphicx} % Required for inserting images
+
+\title{Physics Practical Sem 4}
+\author{Sadasivan MJ}
+\date{November 2023}
+
+\begin{document}
+
+\tableofcontents
+
+\chapter{Determination of Stefan's Constant}
+\section*{AIM}
+Determination of Stefan- Boltzmann constant $\sigma$
+
+\section*{APPARATUS}
+Black body radiator experimental setup model BBR301, consisting of: 28mm dia spherical black body radiator, digital temprature indicator, diital DC voltmeter, digital DC ammeter, Digital stop watch (mobile) and digital vernier calipers.
+
+\section*{PRINCIPLE}
+
+\textbf{Stefan's Law } states that the total radiant heat energy emitted from a surface of a black body is proportional to the fourth power of its absolute temperature. According to this law energy radiated per unit area per unit time is given by,
+
+\begin{equation}
+    R = \epsilon\sigma T^4
+    \label{StfOr}
+\end{equation}
+
+Where R = energy radiated per area per time,
+
+$\epsilon$ = emissivity of the material of the body,
+
+$\sigma$ = Stefan’s constant = $5.67 \times 10^{-8} Wm^{-2}K^{-4}$,
+
+and T is the temperature in Kelvin scale.
+
+For an ideal black body emissivity $\epsilon = 1$ and equation \ref{StfOr} becomes 
+
+\begin{equation}
+    R = \sigma T^4
+    \label{Stf}
+\end{equation}
+
+Now we can rewrite this equation to find Stefan's constant($\sigma$) as
+
+\begin{equation}
+    \sigma = \frac{R}{T^4} = \frac{E}{AT^4}
+    \label{Stfcon}
+\end{equation}
+
+Where E = Thermal Energy,
+
+A = total surface area of the black body,
+
+\section*{PROCEDURE}
+\subsection*{Determination of the surface area of the black body radiator}
+Using digital verneir calipper the diameter of the black body radiator is determined as 
+
+d = 28 mm
+
+r = 14 mm = $1.4 \times 10^{-4} m$
+
+Surface area of the black body, A = $4\pi r^2 = 2.46 \times 10^{-3} m^2$
+
+\subsection*{Determination of Stefan's constant}
+
+\begin{figure}
+    \centering
+    \includegraphics{Fig/blackbodyRadiator.jpg}
+    \caption{Black body radiator experimental set-up}
+    \label{fig:Stfexp}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics{Fig/blackbodyRadiatorCircuit.jpg.png}
+    \caption{Circuit Diagram}
+    \label{fig:Stfcircuit}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics{Fig/blackbodyRadiatorGraph.png}
+    \caption{ Power v/s Translation Time (Also See Pg 10 for Enlarged Graph)}
+    \label{fig:Graph}
+\end{figure}
+
+Make the necessary connections using figure \ref{fig:Stfexp} and \ref{fig:Stfcircuit}. Since it is a heating experiment, some preparation is needed prior to starting the experiment.  Further, a heat experiment requires certain time for heat to flow from one point to other- in this case from the center of sphere to its surface, according to various trails conducted at our lab, we found that the efficiency of the heater, heat flow characteristics and efficiency of the temperature sensor to respond is at their highest between $30 \degree C$ to $60 \degree C$ and between 1.2W to 1.8W for the heater. Hence, we try to conduct the experiment in this region. 
+
+\begin{enumerate}
+    \item Hence the copper black body radiator is pre-heated to $30 \degree C$ by setting maximum voltage in the power supply. Depending on the room temperature, it takes 5-10 minutes to reach a temperature of about $30 \degree C$. Thus pre- heating is essential in this experiment. After the temperature indicator indicates a temperature about $30 \degree C$, the voltage is reduced to 3.4V and a stop watch is started to monitor the heating.
+    \item Note down the current time, Ts (ex: 10:00AM). The voltage is set to approximately 3.5 volts, corresponding current is noted.  Voltage = 3.49V, Current = 0.344mA.   Hence Power is 1.2W    \item Now refer to graph \ref{fig:Graph} and find the approximate translation time required for the heat to reach the surface of the ball from the core.
+    
+    Here, for 1.2W, the translation time is about 1-minute. Now, note the time after 1 minute, i.e, at 10:01 AM 
+
+    \item Now, increase the voltage by approximately 0.2V, Note down the voltage, current and calculate the power. Here, in trail 2, Voltage is set to 3.62V and current is displayed as 0.355 A, Hence power will be 1.285W. Now refer to graph-I and find the translation time for 1.285W, which is about 3 mins. Note the temperature at 10:03AM (Kindly, note that graph does not represent time difference for each set power, it’s a cumulative curve and time shown in the graph is form the beginning of the experiment, when experiment is started at $30 \degree C$) 
+
+    \item For trail 3, Voltage is set to 3.83V, current is 0.376A and thus Power is 1.44W. For 1.44W, translation time is about 9 mins. Hence note the temperature at 10:09AM and not at 10:13AM. 
+
+    \item The readings obtained are tabulated in Table-1. Voltage is varied till it reaches 4.2V. Power is calculated and presented in Table-1 along with the temperature. 
+\end{enumerate}
+
+\section*{OBSERVATION}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|l|l|l|l|}
+\hline
+\multicolumn{1}{|c|}{Voltage(V)} & \multicolumn{1}{c|}{Current (A)} & \multicolumn{1}{c|}{Power} & \multicolumn{1}{c|}{\begin{tabular}[c]{@{}c@{}}Time after \\ Ts from the\\ graph(mins)\end{tabular}} & \multicolumn{1}{c|}{\begin{tabular}[c]{@{}c@{}}Time on \\ Clock\end{tabular}} & \multicolumn{1}{c|}{Temperature($\degree C$} \\ \hline
+3.5                              & 0.33                           & 1.155                      & 1                                                                                              & 12:46                                                                         & 33.1                            \\ \hline
+3.64                             & 0.349                          & 1.27036                    & 3                                                                                              & 12:48                                                                         & 36.3                            \\ \hline
+3.89                             & 0.368                          & 1.43152                    & 6                                                                                              & 12:51                                                                         & 40.6                            \\ \hline
+4.1                              & 0.387                          & 1.5867                     & 14                                                                                             & 12:59                                                                         & 49.8                            \\ \hline
+4.29                             & 0.404                          & 1.73316                    & 18                                                                                             & 01:03                                                                         & 53.7                            \\ \hline
+4.49                             & 0.423                          & 1.89927                    & 32                                                                                             & 01:15                                                                         & 62.4                            \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|l|l|l|l|}
+\hline
+\multicolumn{1}{|c|}{Power(W)} & \multicolumn{1}{c|}{E/A(W/m2)} & \multicolumn{1}{c|}{Temprature $\degree C$} & \multicolumn{1}{c|}{\begin{tabular}[c]{@{}c@{}}Temprature \\ (K)\end{tabular}} & \multicolumn{1}{c|}{$T^4$} & \multicolumn{1}{c|}{$\sigma$} \\ \hline
+1.155                          & 469.5122                       & 33.1                            & 306.1                                                                             & 0.87791672                                & 534.8027                   \\ \hline
+1.27036                        & 516.4065                       & 36.3                            & 309.3                                                                             & 0.91520773                                & 564.2506                   \\ \hline
+1.43152                        & 581.9187                       & 40.6                            & 313.6                                                                             & 0.96717312                                & 601.6696                   \\ \hline
+1.5867                         & 645                            & 49.8                            & 322.8                                                                             & 1.08576067                                & 594.0536                   \\ \hline
+1.73316                        & 704.5366                       & 53.7                            & 326.7                                                                             & 1.13919098                                & 618.4534                   \\ \hline
+1.89927                        & 772.061                        & 62.4                            & 335.4                                                                             & 1.2654711                                 & 610.0977                   \\ \hline
+\end{tabular}
+\end{table}
+
+Mean Value = $587.221263 \times 10^{-10} = 5.872213 \times 10^{-8}$
+
+
+\section*{RESULT}
+The Obtained value of Stefan's constant is $587.221263 \times 10^{-10} Wm^{-2}K^{-4}$
+
+\chapter{Cantilever Bending: Mirror and Telescope }
+\begin{center}
+    \LARGE
+     \textbf{Date - 09-11-2023}
+\end{center}
+
+\section*{AIM}
+To determine the Young's modulus of the material of the bar subjected to cantilever bending
+measuring the angle of tilt at the loaded end, using mirror and telescope.
+\section*{APPARATUS}
+Experimental bar, rigid support with clamp, weight hanger with slotted weights (200 g
+plane mirror, scale and telescope, metre scale, screw gauge, vernier caliper.
+\section*{PRINCIPLE}
+Consider a cantilever of length 1, breadth b and thickness d is subjected to cantilever bending by a load Mg (Figure 1). The angle of tilt (angle of inclination of tangent at the loaded endin the horizontal) is given by
+\begin{equation}
+    \theta= \frac{MgL^2}{2YAK^2} = \frac{Mgl^2}{2y(bd^3/12}
+\end{equation}
+If this tilt is measured using a mirror and telescope arrangement, then
+\begin{equation}
+    \theta=\frac{y}{2D}
+\end{equation}
+
+where y is the shift on the scale reading arranged at a distance D from the mirror. Thus,
+
+\begin{equation}
+Y = \frac{12Mg}{bd^3}(\frac{Dl^2}{y})
+\end{equation}
+For a mass M, the value of D$l^2$/y is a constant.
+\section*{PROCEDURE}
+The experimental bar is clamped on a rigid support at A. A weight hanger is suspended at the end B. The length of the cantilever AB is set to 1 (= 0.6 m). A mirror is placed vertically, just above the weight hanger. The scale (and telescope) is arranged at a distance D(1 m) infront of the mirror. Adjust the eyepiece of the telescope to view the cross wire without parallax. Focus the telescope on the mirror, so that the image of the scale can be seen through it. Align the mirror and also the height of the scale if necessary and make sure that no readings will go outside the range of the scale while the bar is loaded. By repeatedly loading and unloading, the bar is brought into an elastic mood.
+\begin{center}
+\begin{figure}[H]
+ \centering
+  \includegraphics[width=.6\textwidth]{Fig/Cantilever.jpeg}
+ \caption{cantilever}
+ \end{figure}
+ \end{center}
+ \pagebreak
+
+With weight hanger of mass m, alone to the bar, look through the telescope and the scale reading corresponding to the cross wire is noted. Add the mass by m (200 g) in steps up to 7m and the scale readings are noted. The experiment is repeated, unloading the masses in steps and the mean value of the scale reading for each mass is found. From this the mean shift y for a mass 4m (=M) and D$l^2$/y is calculated. The experiment is repeated by changing the value of 1 (0.7 m, 0.8 m). Finally, the mean value of D$l^2$/y is calculated.\\
+Using a screw gauge the thickness of the bar d and using a vernier caliper, the breadth b is found. Then the Young's modulus of the material of the bar given by
+ \begin{center}
+ Y = $\frac{12Mg}{bd^3}$($\frac{Dl^2}{y}$)\\
+ \end{center}
+is calculated.
+
+\section*{OBSERVATION}
+\subsection*{To find $Dl^2/y$}
+% Please add the following required packages to your document preamble:
+% \usepackage{multirow}
+% Please add the following required packages to your document preamble:
+% \usepackage{multirow}
+\scalebox{0.8}{
+\begin{tabular}{|c|c|c|c|ccc|c|c|c|}
+\hline
+\multirow{2}{*}{\begin{tabular}[c]{@{}c@{}}Trial\\ no:\end{tabular}} & \multirow{2}{*}{\begin{tabular}[c]{@{}c@{}}Cantilever\\length l (m)\end{tabular}} & \multirow{2}{*}{\begin{tabular}[c]{@{}c@{}}Mirror to scale\\distance D (m)\end{tabular}} & \multirow{2}{*}{\begin{tabular}[c]{@{}c@{}}Mass \\ suspendedm (kg)\end{tabular}} & \multicolumn{3}{c|}{Scale Reading(cm)}                               & \multirow{2}{*}{\begin{tabular}[c]{@{}c@{}}Shift\\ for 2m (cm)\end{tabular}} & \multirow{2}{*}{\begin{tabular}[c]{@{}c@{}}Mean\\ shift (m)\end{tabular}} & \multirow{2}{*}{\begin{tabular}[c]{@{}c@{}}Dl2/y\\ (m2)\end{tabular}} \\ \cline{5-7}
+                                                                     &                                                                                                 &                                                                                                        &                                                                                     & \multicolumn{1}{c|}{Loading} & \multicolumn{1}{c|}{Unloading} & Mean &                                                                                &                                                                             &                                                                       \\ \hline
+1                                                                    & \multirow{6}{*}{0.3}                                                                            & 0.55                                                                                                   & 0                                                                                   & \multicolumn{1}{c|}{2}       & \multicolumn{1}{c|}{2.1}       & 2.05 & 1.15                                                                           & 0.0115                                                                      & 4.304347826                                                           \\ \cline{1-1} \cline{3-10} 
+                                                                     &                                                                                                 &                                                                                                        & 0.1                                                                                 & \multicolumn{1}{c|}{2.6}     & \multicolumn{1}{c|}{2.7}       & 2.65 & 1.15                                                                           &                                                                             &                                                                       \\ \cline{1-1} \cline{3-10} 
+                                                                     &                                                                                                 &                                                                                                        & 0.2                                                                                 & \multicolumn{1}{c|}{3.2}     & \multicolumn{1}{c|}{3.2}       & 3.2  & 1.2                                                                            &                                                                             &                                                                       \\ \cline{1-1} \cline{3-10} 
+                                                                     &                                                                                                 &                                                                                                        & 0.3                                                                                 & \multicolumn{1}{c|}{3.8}     & \multicolumn{1}{c|}{3.8}       & 3.8  & 1.1                                                                            &                                                                             &                                                                       \\ \cline{1-1} \cline{3-10} 
+                                                                     &                                                                                                 &                                                                                                        & 0.4                                                                                 & \multicolumn{1}{c|}{4.4}     & \multicolumn{1}{c|}{4.4}       & 4.4  &                                                                                &                                                                             &                                                                       \\ \cline{1-1} \cline{3-10} 
+                                                                     &                                                                                                 &                                                                                                        & 0.5                                                                                 & \multicolumn{1}{c|}{4.9}     & \multicolumn{1}{c|}{4.9}       & 4.9  &                                                                                &                                                                             &                                                                       \\ \hline
+                                                                     & \multirow{6}{*}{0.4}                                                                            & 0.45                                                                                                   & 0                                                                                   & \multicolumn{1}{c|}{2}       & \multicolumn{1}{c|}{2.1}       & 2.05 & 1.6                                                                            & 0.015875                                                                    & 4.535433071                                                           \\ \cline{1-1} \cline{3-10} 
+                                                                     &                                                                                                 &                                                                                                        & 0.1                                                                                 & \multicolumn{1}{c|}{2.8}     & \multicolumn{1}{c|}{2.9}       & 2.85 & 1.6                                                                            &                                                                             &                                                                       \\ \cline{1-1} \cline{3-10} 
+                                                                     &                                                                                                 &                                                                                                        & 0.2                                                                                 & \multicolumn{1}{c|}{3.6}     & \multicolumn{1}{c|}{3.7}       & 3.65 & 1.6                                                                            &                                                                             &                                                                       \\ \cline{1-1} \cline{3-10} 
+                                                                     &                                                                                                 &                                                                                                        & 0.3                                                                                 & \multicolumn{1}{c|}{4.4}     & \multicolumn{1}{c|}{4.5}       & 4.45 & 1.55                                                                           &                                                                             &                                                                       \\ \cline{1-1} \cline{3-10} 
+                                                                     &                                                                                                 &                                                                                                        & 0.4                                                                                 & \multicolumn{1}{c|}{5.2}     & \multicolumn{1}{c|}{5.3}       & 5.25 &                                                                                &                                                                             &                                                                       \\ \cline{1-1} \cline{3-10} 
+                                                                     &                                                                                                 &                                                                                                        & 0.5                                                                                 & \multicolumn{1}{c|}{6}       & \multicolumn{1}{c|}{6}         & 6    &                                                                                &                                                                             &                                                                       \\ \hline
+                                                                     & \multirow{6}{*}{0.5}                                                                            & 0.41                                                                                                   & 0                                                                                   & \multicolumn{1}{c|}{2}       & \multicolumn{1}{c|}{2.1}       & 2.05 & 2.25                                                                           & 0.022625                                                                    & 4.53038674                                                            \\ \cline{1-1} \cline{3-10} 
+                                                                     &                                                                                                 &                                                                                                        & 0.1                                                                                 & \multicolumn{1}{c|}{3.1}     & \multicolumn{1}{c|}{3.2}       & 3.15 & 2.3                                                                            &                                                                             &                                                                       \\ \cline{1-1} \cline{3-10} 
+                                                                     &                                                                                                 &                                                                                                        & 0.2                                                                                 & \multicolumn{1}{c|}{4.2}     & \multicolumn{1}{c|}{4.4}       & 4.3  & 2.25                                                                           &                                                                             &                                                                       \\ \cline{1-1} \cline{3-10} 
+                                                                     &                                                                                                 &                                                                                                        & 0.3                                                                                 & \multicolumn{1}{c|}{5.4}     & \multicolumn{1}{c|}{5.5}       & 5.45 & 2.25                                                                           &                                                                             &                                                                       \\ \cline{1-1} \cline{3-10} 
+                                                                     &                                                                                                 &                                                                                                        & 0.4                                                                                 & \multicolumn{1}{c|}{6.5}     & \multicolumn{1}{c|}{6.6}       & 6.55 &                                                                                &                                                                             &                                                                       \\ \cline{1-1} \cline{3-10} 
+                                                                     &                                                                                                 &                                                                                                        & 0.5                                                                                 & \multicolumn{1}{c|}{7.7}     & \multicolumn{1}{c|}{7.7}       & 7.7  &                                                                                &                                                                             &                                                                       \\ \hline
+\end{tabular}
+}
+
+
+ Mean value of D$l^2$/y =  4.46 $m^2$
+ 
+Thickness of the bar (d) = 6.81 mm  = 0.00681 m
+
+Breadth of the bar(b) = 2.65 cm = 0.0265 m
+
+Value of  mass 2m( = M ) = 0.2 kg\\
+
+Young's modulus of the bar  Y = $\frac{12Mg}{bd^3}(\frac{Dl^2}{y}) =  1.25 \times 10^{10}$ 
+
+\section*{RESULT}
+Young's modulus of the material of the bar = $1..25 \times 10^{10} \ Nm^{-2}$
+
+\chapter{Unsymmetrical Compound Pendulum}
+\begin{center}
+    \LARGE
+     \textbf{Date - 02-11-2023}
+\end{center}
+
+\section*{Aim}
+
+To determine the acceleration due to gravity at the place using an unsymmetrical compound pendulum.
+
+\section*{Apparatus}
+
+Unsymmetrical compound pendulum , stop watch etc.\\
+The unsymmetrical compound pendulum consists of a uniform cylindrical rod AB, one metre long. It is provided with a movable knife edge K. Marks are made at equal distances of 5 cm, along the length of the rod. A heavy mass M is attached slightly beyond the centre  of gravity of the rod. This makes the pendulum just unsymmetrical.
+\begin{center}
+    \includegraphics[scale=0.4]{image.png}\\
+    Fig 1: Asymmetric compound pendulum
+\end{center}
+
+\section*{Principle}
+
+The acceleration due to gravity,\\
+\begin{equation}
+    g\ =\ 4 \pi^2 \frac{l}{T^2}
+\end{equation}
+where l is the length, and T is the period of the equivalent simple pendulum.
+
+\section*{Procedure}
+
+The knife edge is fixed at 5 cm from the lighter end A. The time for 30 oscillations is determined. Hence the period is calculated. This is repeated by fixing the knife edge at different equidistant marks on the rod. A graph is plotted taking distance of knife edge from the lighter end A along the X-axis and period along the Y-axis. Curves obtained are as in Figure \ref{fig:compoundpend} (This is the case when the mass is attached slightly beyond the centre of gravity). The pendulum is balanced on a knife edge and the position of the centre of gravity of the pendulum is determined. The distance of the centre of gravity from the lighter end is measured. A line NM is drawn perpendicular to the X-axis corresponding to the distance. Corresponding to any period T, a line ABCD is drawn parallel to the X-axis. This line cuts NM at G. Then the length of the equivalent simple pendulum is given by AC or BD or more correctly by $l\ =\ \frac{AC+BD}{2}$. Hence $\frac{l}{T^2}$ is calculated. This is repeated for different values of T and the main value of $\frac{l}{T^2}$ is found. Hence the accelaration due to gravity is calculated.
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{download.png}
+    \caption{Graph of compound pendulum}
+    \label{fig:compoundpend}
+\end{figure}
+Let the heavy mass be attached near one end of the rod to make the pendulum unsymmetrical. In this case the procedure is exactly same as given above. But here there will be only one curve: PQR as shown in Figure \ref{asymetric} . The centre of gravity of the pendulum is determined by balancing it on a knife edge.The distance of the centre of gravity from the lighter end A of the bar is measured. Corresponding to this distance, the line NM is drawn perpendicular to the X-axis. A line is drawn parallel to the X-axis corresponding to any period T. This line cuts the curve at A and B and line NM at G. Then the length of the equivalent simple pendulum is given by $A\ = \ \sqrt{AG+BG}$. Hence $\frac{l}{T^2}$ is calculated. This is repeated for different values of T.$\frac{l}{T^2}$ is found to be a constant.Its mean value is taken. Hence g is calculated.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.6]{IMG_20231107_194302.jpg}
+    \caption{Asymmetric compound pendulum graph}
+    \label{asymetric}
+\end{figure}
+
+
+
+
+\section*{Observations}
+\subsection*{To determine Period}
+% Please add the following required packages to your document preamble:
+% \usepackage{multirow}
+\scalebox{01}{
+\begin{tabular}{|c|c|ccc|c|}
+\hline
+\multirow{2}{*}{Trial No.} & \multirow{2}{*}{\begin{tabular}[c]{@{}c@{}}Distance of knife edge \\ from end A (cm)\end{tabular}} & \multicolumn{3}{c|}{Time for 30 oscillation}             & \multirow{2}{*}{\begin{tabular}[c]{@{}c@{}}Time period\\ T (Sec)\end{tabular}} \\ \cline{3-5}
+                           &                                                                                                      & \multicolumn{1}{c|}{1}  & \multicolumn{1}{c|}{2}  & Mean &                                                                                  \\ \hline
+1                          & 5                                                                                                    & \multicolumn{1}{c|}{50} & \multicolumn{1}{c|}{50} & 50   & 1.666                                                                            \\ \hline
+2                          & 10                                                                                                   & \multicolumn{1}{c|}{48} & \multicolumn{1}{c|}{48} & 48   & 1.6                                                                              \\ \hline
+3                          & 15                                                                                                   & \multicolumn{1}{c|}{47} & \multicolumn{1}{c|}{48} & 47.5 & 1.583                                                                            \\ \hline
+4                          & 20                                                                                                   & \multicolumn{1}{c|}{46} & \multicolumn{1}{c|}{46} & 46   & 1.533                                                                            \\ \hline
+5                          & 25                                                                                                   & \multicolumn{1}{c|}{46} & \multicolumn{1}{c|}{46} & 46   & 1.533                                                                            \\ \hline
+6                          & 30                                                                                                   & \multicolumn{1}{c|}{47} & \multicolumn{1}{c|}{47} & 47   & 1.566                                                                            \\ \hline
+7                          & 35                                                                                                   & \multicolumn{1}{c|}{49} & \multicolumn{1}{c|}{48} & 48.5 & 1.616                                                                            \\ \hline
+8                          & 40                                                                                                   & \multicolumn{1}{c|}{52} & \multicolumn{1}{c|}{52} & 52   & 1.733                                                                            \\ \hline
+9                          & 45                                                                                                   & \multicolumn{1}{c|}{62} & \multicolumn{1}{c|}{63} & 62.5 & 2.083                                                                            \\ \hline
+10                         & 50                                                                                                   & \multicolumn{1}{c|}{84} & \multicolumn{1}{c|}{87} & 85.5 & 2.85                                                                             \\ \hline
+\end{tabular}
+}
+
+\begin{figure}
+    \centering
+    \includegraphics[scale=0.4]{WhatsApp Image 2023-11-06 at 09.02.32_9b7a8153.jpg}
+    \caption{Asymmetric compound pendulum graph}
+    \label{fig:pendgraph}
+\end{figure}
+
+\subsection*{To find $\frac{l}{T^2}$}
+\scalebox{1}{% Please add the following required packages to your document preamble:
+% \usepackage{multirow}
+
+\begin{tabular}{|l|l|ll|l|l|}
+\hline
+\multirow{2}{*}{Trial No} & \multirow{2}{*}{Period T} & \multicolumn{2}{l|}{Distances} & \multirow{2}{*}{l=$\frac{AC+BD}{2}$} & \multirow{2}{*}{$\frac{l}{T^2}$} \\ \cline{3-4}
+                          &                           & \multicolumn{1}{l|}{AG}  & BG  &                     &                       \\ \hline
+1                         & 1.6                       & \multicolumn{1}{l|}{45}  & 20  & 65                  & 25.39                 \\ \hline
+2                         & 1.583                     & \multicolumn{1}{l|}{40}  & 25  & 65                  & 25.93                 \\ \hline
+3                         & 1.533                     & \multicolumn{1}{l|}{35}  & 30  & 65                  & 27.65                 \\ \hline
+\end{tabular}
+}\\
+
+%\noindent
+Mean $\frac{l}{T^2}$ = 26.32
+
+g = $4\times\pi^2\times\frac{l}{T^2}$ = $4 \times (3.14)^2 \times 26.32$ = 10.38 $ms^{-2}$
+
+\section*{Result}
+The acceleration due to gravity at the place = 10.38 $ms^{-2}$
+
+\chapter{Determination of Plank's Constant}
+
+\section*{AIM}
+To determine planks constant using photo electric effect.
+
+\section*{PRINCIPLE}
+Planck’s constant (h), a physical constant was introduced by German physicist named Max Planck in 1900. The significance of Planck’s constant is that ‘quanta’ (small packets of energy) can be determined by frequency of radiation and Planck’s constant. It describes the behavior of particle and waves at atomic level as well as the particle nature of light. 
+
+An LED is a two terminal semiconductor light source. In the unbiased condition a potential barrier is developed across the p-n junction of the LED. When we connect the LED to an external voltage in the forward biased direction, the height of potential barrier across the p-n junction is reduced. At a particular voltage the height of potential barrier becomes very low and the LED starts glowing, i.e., in the forward biased condition electrons crossing the junction are excited, and when they return to their normal state, energy is emitted. This particular voltage is called the knee voltage or the threshold voltage. Once the knee voltage is reached, the current may increase but the voltage does not change.
+
+he light energy emitted during forward biasing is given as ,
+\begin{equation}
+    E = \frac{hc}{\lambda}
+\end{equation}
+
+Where
+
+c -velocity of light.
+
+h -Planck’s constant.
+
+$\lambda$ -wavelength of light.
+
+If V is the forward voltage applied across the LED when it begins to emit light (the knee voltage), the energy given to electrons crossing the junction is,
+\begin{equation}
+    E = eV
+\end{equation}
+
+Equating (4.1) and (4.2), we get
+$$eV = \frac{hc}{\lambda}$$
+
+The knee voltage V can be measured for LED’s with different values of $\lambda$ (wavelength of light).
+$$V  = \frac{hc}{e}(\frac{1}{\lambda})$$
+
+
+Or this can be written as
+$$h = \frac{e}{c}\times \lambda V$$
+
+\begin{figure}
+    \centering
+    \includegraphics[scale=0.4]{LED Plank.drawio.png}
+    \caption{Planks Constant Apparatus}
+    \label{fig:plank}
+\end{figure}
+
+\section*{PROCEDURE}
+The circuit is rigged as shown in the \ref{fig:plank}. The input to the LED is an AC circuit. The modified output appears across is a unidirectional pulsating. Hence a peak reading meter is used to read voltage across the LED.
+Using a digital peak reading voltmeter across the LED the voltage is measured and recorded for given colours of LED light. Trail is repeated by changing the LED and corresponding knee voltage is noted.
+The product of wavelength and knee voltage is determined and its average value is calculated.
+Planck's constant is determined by using the average value of $\lambda V$
+
+\section*{Observation}
+\begin{table}[H]
+\begin{tabular}{|l|l|l|l|l|}
+\hline
+\textbf{Colour of LED} & \textbf{Wavelength} & \textbf{Knee Voltage} & \textbf{$\lambda \times V$} & \textbf{h = e/c $\lambda$*V} \\ \hline
+RED                    & 630                 & 2.02                  & $1.2726 \times 10^{-6}$& $6.78296 \times 10^{-34}$          \\ \hline
+YELLOW                 & 560                 & 2.25                  & $1.26 \times 10^{-6}$ & $6.7158 \times 10^{-34}$           \\ \hline
+GREEN                  & 543                 & 2.31                  & $1.2543 \times 10^{-6}$  & $6.68558 \times 10^{-34}$          \\ \hline
+BLUE                   & 360                 & 3.46                  & $1.2456 \times 10^{-6}$   & $6.63905 \times 10^{-34}$          \\ \hline
+\end{tabular}
+\end{table}
+
+Mean = $6.70585 \times 10^{-34}$
+
+
+\section*{RESULT}
+The Calculated Planks constant = $6.70585 \times 10^{-34}$
+
+Determined Wavelength of IR LED: $\lambda=\frac{hc}{eV}=\frac{20 \times 10^{-26}}{2.21 \times 10^{-19}}$= 935.3 nm\\
+
+\chapter{Static Torsion}
+
+\section*{AIM}
+To determine the rigidity modulus of the material of the rod using Searle’s static torsion apparatus.
+
+\section*{APPARATUS}
+The Searle’s static torsion apparatus, weight hanger, slotted weights (50 g or 100 g) meter scale,telescope and scale arrangement, screw gauge, etc.
+
+The Searle’s static torsion apparatus consists of a rigid metal frame as shown in Figure 1. The experimental rod AB is firmly fixed at one end A. The other end B of the rod is attached to the
+centre of a circular disc D, through a ball bearing. A chord is firmly wound on the disc and the free end is provided with a weight hanger m. There is an adjustable clamp C with a mirror which can be fixed at any point of the rod. The disc can be made to rotate (and hence the rod also) in the clockwise or anticlockwise direction by changing the direction of winding of the chord on the disc. When the rod is twisted, the angle of twist can be measured by using telescope (T) and scale (N) arrangement.
+
+\section*{PRINCIPLE}
+At equilibrium, the twisting couple due to the load is equal to the torsional couple of the rod. For a mass M, the twisting couple is MgR, where R is the radius of the disc. The torsional couple due to the twist $\theta$ is
+$$c = \frac{\pi na^4}{2l}\theta$$
+
+where, n is the rigidity modulus of the material of the rod. a is the radius of the rod. l is the distance to the mirror from the fixed end of the rod. $\theta$ is the angle of twist in radian.
+
+If D is the distance between scale and the mirror, and s is the mean shift for a mass M, then
+\begin{equation}
+    \theta = \frac{s}{2D}
+\end{equation}
+
+Thus substituting
+\begin{equation}
+    MgR = \frac{\pi na^4}{2l}\frac{s}{2D}
+\end{equation}
+
+or the rigidity modulus of the material of the rod 
+\begin{equation}
+    n = \frac{4MgR}{\pi a^4}(\frac{lD}{s})
+\end{equation}
+
+\section*{Procedure}
+The mirror is attached vertically on the clamp and fix at a suitable distance l = (0.4m) from the fixed end of the rod. The telescope and the scale arrangement is placed infront of the mirror. Keep the distance between the scale and mirror as D(say 1m). The eyepiece of the telescope is
+adjusted so as to see the cross wire. Focus the telescope on the mirror such that without parallax a clear image of the scale in the mirror can be seen through the telescope. The chord is wound on the rim of the circular disc, and the weight hanger is suspended at its free end.
+
+Align the mirror and adjust the height of the scale if necessary (make sure that the image position is not going out of range of the scale, so that the scale can be seen while loading and unloading both in the clockwise and anticlockwise directions, respectively).
+
+The rod is brought into an elastic mode by loading and unloading the masses on the weight hanger. With the chord winding in the clockwise direction attach scale a zero mass m0, (weight hanger) at the iron end. Looking through the telescope, the scale reading corresponding to the cross wire is noted. Add a mass m(say 50 g or 100 g) and find the scale reading. This is repeated up to 7m and in each case, scale readings are taken. The experiment is repeated by unloading the masses. For each mass, the average shift for loading and unloading is calculated. From this shift for a mass M(= 4m) is calculated.
+
+Now the chord is wound in the anticlockwise direction. The experiment is repeated and the shift for the mass M is found as before. From this average shift s for clockwise and anticlockwise, twisting is calculated. From this ID/s is calculated.
+
+The experiment is repeated by changing l(say 0.5 m, 0.6 m, etc.). Finally, the average value of lD/s is calculated for a mass M.
+
+Find the radius of the rod using a screw gauge as a accurately. Find the radius of the disc R, by finding its circumference using a thread. Then the rigidity modulus of the material of the rod given by equation (5.3) is calculated
+
+\section*{OBSERVATION}
+\subsection*{To find $\frac{lD}{s}$}
+% Please add the following required packages to your document preamble:
+% \usepackage{multirow}
+\scalebox{0.6}{
+\begin{tabular}{|c|c|c|c|cccccccccc|c|c|}
+\hline
+\multirow{3}{*}{\begin{tabular}[c]{@{}c@{}}Trial\\   no,\end{tabular}} & \multirow{3}{*}{\begin{tabular}[c]{@{}c@{}}l\\ (m)\end{tabular}} & \multirow{3}{*}{\begin{tabular}[c]{@{}c@{}}D\\ (m)\end{tabular}} & \multirow{3}{*}{\begin{tabular}[c]{@{}c@{}}Mass Suspended\\ (kg)\end{tabular}} & \multicolumn{10}{c|}{Scale reading observed through the telescope(cm)}                                                                                                                                                                                                                                               & \multirow{3}{*}{\begin{tabular}[c]{@{}c@{}}Mean Shift\\ s\\ (m)\end{tabular}} & \multirow{3}{*}{\begin{tabular}[c]{@{}c@{}}ld/s\\ (m)\end{tabular}} \\ \cline{5-14}
+                                                                       &                                                                  &                                                                  &                                                                                & \multicolumn{5}{c|}{Clockwise Twisting}                                                                                                                             & \multicolumn{5}{c|}{Anti-clockwise Twisting}                                                                                                   &                                                                               &                                                                     \\ \cline{5-14}
+                                                                       &                                                                  &                                                                  &                                                                                & \multicolumn{1}{c|}{Loading} & \multicolumn{1}{c|}{Unloading} & \multicolumn{1}{c|}{Mean} & \multicolumn{1}{c|}{Shift} & \multicolumn{1}{c|}{Mean Shift}            & \multicolumn{1}{c|}{Loading} & \multicolumn{1}{c|}{Unloading} & \multicolumn{1}{c|}{Mean} & \multicolumn{1}{c|}{Shift} & Mean Shift            &                                                                               &                                                                     \\ \hline
+\multirow{5}{*}{1.}                                                    & \multirow{5}{*}{0.242}                                           & \multirow{5}{*}{1}                                               & 0.1                                                                            & \multicolumn{1}{c|}{0}       & \multicolumn{1}{c|}{0}         & \multicolumn{1}{c|}{0}    & \multicolumn{1}{c|}{3.1}   & \multicolumn{1}{c|}{\multirow{5}{*}{3.11}} & \multicolumn{1}{c|}{3.5}     & \multicolumn{1}{c|}{3.5}       & \multicolumn{1}{c|}{3.5}  & \multicolumn{1}{c|}{3.3}   & \multirow{5}{*}{3.13} & \multirow{5}{*}{0.0312}                                                       & \multirow{5}{*}{7.75}                                               \\ \cline{4-8} \cline{10-13}
+                                                                       &                                                                  &                                                                  & 0.2                                                                            & \multicolumn{1}{c|}{1.5}     & \multicolumn{1}{c|}{1.6}       & \multicolumn{1}{c|}{1.55} & \multicolumn{1}{c|}{3.05}  & \multicolumn{1}{c|}{}                      & \multicolumn{1}{c|}{5.1}     & \multicolumn{1}{c|}{5.2}       & \multicolumn{1}{c|}{5.15} & \multicolumn{1}{c|}{3}     &                       &                                                                               &                                                                     \\ \cline{4-8} \cline{10-13}
+                                                                       &                                                                  &                                                                  & 0.3                                                                            & \multicolumn{1}{c|}{3.1}     & \multicolumn{1}{c|}{3.1}       & \multicolumn{1}{c|}{3.1}  & \multicolumn{1}{c|}{3.2}   & \multicolumn{1}{c|}{}                      & \multicolumn{1}{c|}{6.8}     & \multicolumn{1}{c|}{6.8}       & \multicolumn{1}{c|}{6.8}  & \multicolumn{1}{c|}{3.1}   &                       &                                                                               &                                                                     \\ \cline{4-8} \cline{10-13}
+                                                                       &                                                                  &                                                                  & 0.4                                                                            & \multicolumn{1}{c|}{4.6}     & \multicolumn{1}{c|}{4.6}       & \multicolumn{1}{c|}{4.6}  & \multicolumn{1}{c|}{}      & \multicolumn{1}{c|}{}                      & \multicolumn{1}{c|}{8.3}     & \multicolumn{1}{c|}{8.2}       & \multicolumn{1}{c|}{8.25} & \multicolumn{1}{c|}{}      &                       &                                                                               &                                                                     \\ \cline{4-8} \cline{10-13}
+                                                                       &                                                                  &                                                                  & 0.5                                                                            & \multicolumn{1}{c|}{6.3}     & \multicolumn{1}{c|}{6.3}       & \multicolumn{1}{c|}{6.3}  & \multicolumn{1}{c|}{}      & \multicolumn{1}{c|}{}                      & \multicolumn{1}{c|}{9.9}     & \multicolumn{1}{c|}{9.9}       & \multicolumn{1}{c|}{9.9}  & \multicolumn{1}{c|}{}      &                       &                                                                               &                                                                     \\ \hline
+\end{tabular}
+}\\
+Value of $\frac{lD}{s}$ = 7.75cm\\
+The mass of which ($\frac{lD}{s}$) is measured M = 2m = 0.2kg\\
+Radius of the disk R = 0.048 m 
+\subsection*{Radius of the Rod}
+\scalebox{0.8}{
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{\begin{tabular}[c]{@{}c@{}}Trial \\ no.\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}PSR\\ (mm)\end{tabular}} & \textbf{HSR} & \textbf{Corrected HSR(+10)} & \textbf{\begin{tabular}[c]{@{}c@{}}Total Reading\\ PSR+(HSRxL.C) (mm)\end{tabular}} \\ \hline
+1                                                             & 5                                                           & 87           & 97                          & 5.97                                                                           \\ \hline
+2                                                             & 5                                                           & 88           & 98                          & 5.98                                                                           \\ \hline
+3                                                             & 5                                                           & 86           & 96                          & 5.96                                                                           \\ \hline
+4                                                             & 5                                                           & 86           & 96                          & 5.96                                                                           \\ \hline
+5                                                             & 5                                                           & 87           & 97                          & 5.97                                                                           \\ \hline
+\end{tabular}
+}
+
+The rigidity modulus of the material of the wire n = $\frac{4MgR}{\pi a^4} (\frac{lD}{s})$ = 1.11 $\times$ $10^{10}Nm^{-2}$
+
+\section*{RESULTS}
+The rigidity modulus of the brass rod = 1.11 $\times$ $10^{10}Nm^{-2}$
+
+\chapter{Torsion Pendulum: Rigidity Modulus Using Uniform Mass}
+\begin{center}
+    \LARGE
+     \textbf{Date - 11-1-2024}
+\end{center}
+
+\section*{Aim}
+To determine the rigidity modulus of the material of the wire and the moment of inertia of the disc using torsion pendulum. Given 2 identical mass.\\
+
+\section*{Apparatus}
+The torsion pendulum, stopwatch, screw gauge, meter scale, weighing balance and 2 uniform identical masses.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale = 0.2]{torsion.jpg}
+    \caption{torsion pendulum using mass}
+    \label{fig:my_label}
+\end{figure}
+
+
+\section*{Principle}
+For a torsion pendulum, the period of oscillation is given by, $$ T = 2{\pi}\sqrt{I/C} $$\\
+
+Where, C is the torsional couple per unit twist
+I is the moment of inertia of disc 
+
+When the disc alone is oscillation, let To be the period and $I_o$ be the moment of inertia then,
+
+$$ T_0^2 = 4{\pi^2}{\frac{I_0}{C}} $$ \\
+
+Let $T_1$ be the period when the masses  ‘m’  each placed symmetrically at a distance $2R_1$ apart, and let $I_1$ be the moment of inertia of the system. Then 
+
+$$ T_1^2 = 4{\pi^2}{\frac{I_1}{C}} $$
+
+Where $ I_1 = I_0 + i + m*R_1^2 + i + m*R_1^2 = I_0 + 2i + 2mR_1^2 $\\
+
+$ T_1^2 ={\frac{4\pi^2}{C}} \times(I_0 + 2i + 2mR_1^2)$ \\\\
+
+Similarly, $T_2$ be the period when the masses are placed symmetrically at a distance $2R_2(R_2>R_1)$ apart and let the moment of the inertia of the system.
+
+$$ T_2^2 = {\frac{4\pi^2}{C}}(I_0 + 2i + 2mR_2^2) $$\\
+
+From above equation,
+$$ T_2^2 - T_1^2 =  {\frac{4{\pi^2}}{C}}\times2m(R2^2 - R1^2) $$\\
+
+but $C = {\frac{{\pi}nr^4}{2l}}$\\
+
+where n= rigidity modulus of the material, r = radius of wire, l = length of pendulum \\
+from the above equations, 
+ $$ {\frac{{\pi}nr^4}{2l}} =  {\frac{4{\pi^2}}{ T_2^2 - T_1^2}}2m(R_2^2 - R_1^2)$$\\
+ $$ {\eta} = {\frac{16{\pi}m(R_2^2 - R_1^2)}{r^4}}* {\frac{1}{T_2^2 - T_1^2}}$$\\
+ for which n can be determined. Also to find moment of inertia take the ratio of above equations,
+ $${\frac{ T_0^2 }{T_2^2 - T_1^2}} = {\frac{I_0}{2m(R_2^2 - R_1^2)}}$$\\
+ $$ I_0 = 2m(R_2^2 - R_1^2)\times{\frac{ T_0^2 }{T_2^2 - T_1^2}} $$
+ from which moment of inertia of disc can be calculated.
+ 
+
+\section*{Procedure}
+Set the length of the pendulum l (=40m). find the period of oscillation with disc alone as $t_0$ as using stopwatch. place the identical masses symmetrically very close to the chuck on the disc with separation $2R_1$ (separation between the  centres of the masses) as in figure and find period $T_1$.
+place the masses at a distance $2R_2$ apart symmetrically and find the period $T_2$. the experiment is repeated for different lengths.
+find the mass of identical mass m and the radius of the wire accurately using screw gauge .
+calculate rigidity modulus n of wire and moment of inertia $I_0$ using equations\\.
+
+
+ \section*{Observation}
+ % Please add the following required packages to your document preamble:
+% \usepackage{multirow}
+\scalebox{0.8}{
+\begin{tabular}{|c|c|c|ccc|c|c|c|}
+\hline
+\multicolumn{1}{|l|}{\multirow{2}{*}{Trial No.}} & \multirow{2}{*}{\begin{tabular}[c]{@{}c@{}}Length of the pendulum\\ (m)\end{tabular}} & \multirow{2}{*}{\begin{tabular}[c]{@{}c@{}}Oscillation with disc along\\ (m)\end{tabular}} & \multicolumn{3}{l|}{Time for 20 oscillation}                                                                                                                                                     & \multirow{2}{*}{\begin{tabular}[c]{@{}c@{}}Period\\ T=t/20\\ (s)\end{tabular}} & \multicolumn{1}{l|}{\multirow{2}{*}{$\frac{T_0^2}{T_2^2-T_1^2}$}} & \multirow{2}{*}{\begin{tabular}[c]{@{}c@{}}$\frac{l}{T_2^2-T_1^2}$\end{tabular}} \\ \cline{4-6}
+\multicolumn{1}{|l|}{}                           &                                                                                       &                                                                                            & \multicolumn{1}{c|}{\begin{tabular}[c]{@{}c@{}}1\\ (s)\end{tabular}} & \multicolumn{1}{c|}{\begin{tabular}[c]{@{}c@{}}2\\ (s)\end{tabular}} & \begin{tabular}[c]{@{}c@{}}Mean\\ (s)\end{tabular} &                                                                                & \multicolumn{1}{l|}{}                                                                                                                    &                                                                                                                                                                  \\ \hline
+\multirow{3}{*}{1}                               & \multirow{3}{*}{0.4}                                                             & $R_0$=0                                                                                     & \multicolumn{1}{l|}{354}                                             & \multicolumn{1}{l|}{354}                                             & \multicolumn{1}{l|}{354}                           & \multicolumn{1}{l|}{17.7\textbackslash{}}                                      & \multirow{3}{*}{5.76}                                                                                                                    & \multirow{3}{*}{0.00735}                                                                                                                                         \\ \cline{3-7}
+                                                 &                                                                                       & $R_1$=0.0225                                                                                & \multicolumn{1}{c|}{340}                                             & \multicolumn{1}{c|}{341}                                             & 340.5                                              & 17.02                                                                          &                                                                                                                                          &                                                                                                                                                                  \\ \cline{3-7}
+                                                 &                                                                                       & $R_2$=0.075                                                                                 & \multicolumn{1}{c|}{370}                                             & \multicolumn{1}{c|}{372}                                             & 371                                                & 18.55                                                                          &                                                                                                                                          &                                                                                                                                                                  \\ \hline
+\multirow{3}{*}{2}                               & \multirow{3}{*}{0.6}                                                                  & $R_0$=0                                                                                     & \multicolumn{1}{c|}{431}                                             & \multicolumn{1}{c|}{432}                                             & 431.5                                              & 21.58                                                                          & \multirow{3}{*}{6.45}                                                                                                                    & \multirow{3}{*}{0.00831}                                                                                                                                         \\ \cline{3-7}
+                                                 &                                                                                       & $R_1$=0.0225                                                                                & \multicolumn{1}{c|}{415}                                             & \multicolumn{1}{c|}{416}                                             & 415.5                                              & 20.78                                                                          &                                                                                                                                          &                                                                                                                                                                  \\ \cline{3-7}
+                                                 &                                                                                       & $R_2$=0.075                                                                                 & \multicolumn{1}{c|}{448}                                             & \multicolumn{1}{c|}{450}                                             & 449                                                & 22.45                                                                          &                                                                                                                                          &                                                                                                                                                                  \\ \hline
+\multirow{3}{*}{3}                               & \multirow{3}{*}{0.8}                                                                  & $R_0$=0                                                                                     & \multicolumn{1}{c|}{495}                                             & \multicolumn{1}{c|}{495}                                             & 495                                                & 24.75                                                                          & \multirow{3}{*}{6.66}                                                                                                                    & \multirow{3}{*}{0.00870}                                                                                                                                         \\ \cline{3-7}
+                                                 &                                                                                       & $R_1$=0.0225                                                                                & \multicolumn{1}{c|}{480}                                             & \multicolumn{1}{c|}{483}                                             & 481.5                                              & 24.08                                                                          &                                                                                                                                          &                                                                                                                                                                  \\ \cline{3-7}
+                                                 &                                                                                       & $R_2$=0.075                                                                                 & \multicolumn{1}{c|}{519}                                             & \multicolumn{1}{c|}{518}                                             & 518.5                                              & 25.92                                                                          &                                                                                                                                          &                                                                                                                                                                  \\ \hline
+\end{tabular}
+}
+\\
+ 
+
+    
+
+
+ 
+Mean value of ${\frac{l}{T2^2 - T1^2}}$ = $0.00812m/s^2$\\\\
+Mean value of ${\frac{ T0^2 }{T2^2 - T1^2}}$ = 6.29\\\\
+Radius of wire (a) = $0.7925\times10^{-3}$\\\\
+Rigidity modulus of the material = \\ $${\eta} = {\frac{16{\pi}m(R_2^2 - R1^2)}{a^4}}\times{\frac{l}{T_2^2 - T_1^2}} = 0.1059\times10^{10}Nm^-2 $$\\
+Moment of inertia of the disc about the axis of rotation =\\ $$ I0 = 2m(R_2^2 - R_1^2)\times{\frac{ T_0^2 }{T_2^2 - T_1^2}}  = 1.29\times10^{-2}kgm^2 $$ \\
+\section*{Result}
+
+The rigidity modulus of the material of the wire = $0.1059\times10^{10}Nm^2$ \\
+The moment of inertia of the disc = $1.29\times10^{-2} kgm^2$\\
+
+
+\chapter{Static Torsion: CARS }
+\begin{center}
+    \LARGE
+     \textbf{Date - 23-11-2023}
+     (Iron road)
+\end{center}
+\section*{AIM}
+To determine the rigidity modulus of the material of the rod using Searle’s static torsion apparatus.
+
+\section*{APPARATUS}
+The Searle’s static torsion apparatus, weight hanger, slotted weights (100 g) meter scale,telescope and scale arrangement, screw gauge, etc.
+
+The Searle’s static torsion apparatus consists of a rigid metal frame as shown in Figure 1. The experimental rod AB is firmly fixed at one end A. The other end B of the rod is attached to the
+centre of a circular disc D, through a ball bearing. A chord is firmly wound on the disc and the free end is provided with a weight hanger (m). There is an adjustable clamp C with a mirror which can be fixed at any point of the rod. The disc can be made to rotate (and hence the rod also) in the clockwise or anticlockwise direction by changing the direction of winding of the chord on the disc. When the rod is twisted, the angle of twist can be measured by using telescope (T) and scale (N) arrangement.
+\begin{figure}
+    \centering
+    \includegraphics[scale=0.5]{Screenshot_2024-02-13-21-51-52-133_com.android.chrome-edit.jpg}
+    \caption{Searle's Static torsion apparatus}
+    \label{fig:Graph}
+\end{figure}
+
+\section*{PRINCIPLE}
+At equilibrium, the twisting couple due to the load is equal to the torsional couple of the rod. For a mass M, the twisting couple is MgR, where R is the radius of the disc. The torsional couple due to the twist $\theta$ is
+$$c = \frac{\pi na^4}{2l}\theta$$
+
+where, n is the rigidity modulus of the material of the rod. a is the radius of the rod. l is the distance to the mirror from the fixed end of the rod. $\theta$ is the angle of twist in radian.
+
+If D is the distance between scale and the mirror, and s is the mean shift for a mass M, then
+\begin{equation}
+    \theta = \frac{s}{2D}
+\end{equation}
+
+Thus substituting
+\begin{equation}
+    MgR = \frac{\pi na^4}{2l}\frac{s}{2D}
+\end{equation}
+
+or the rigidity modulus of the material of the rod 
+\begin{equation}
+    n = \frac{4MgR}{\pi a^4}(\frac{lD}{s})
+\end{equation}
+
+\section*{PROCEDURE}
+The mirror is attached vertically on the clamp and fix at a suitable distance l = (0.2m) from the fixed end of the rod. The telescope and the scale arrangement is placed in front of the mirror. Keep the distance between the scale and mirror as D(1m). The eyepiece of the telescope is
+adjusted so as to see the cross wire. Focus the telescope on the mirror such that without parallax a clear image of the scale in the mirror can be seen through the telescope. The chord is wound on the rim of the circular disc, and the weight hanger is suspended at its free end.
+
+Align the mirror and adjust the height of the scale if necessary (make sure that the image position is not going out of range of the scale, so that the scale can be seen while loading and unloading both in the clockwise and anticlockwise directions, respectively).
+
+The rod is brought into an elastic mode by loading and unloading the masses on the weight hanger. With the chord winding in the clockwise direction attach scale a zero mass $m_0$, (weight hanger) at the iron end. Looking through the telescope, the scale reading corresponding to the cross wire is noted. Add a mass m(100 g) and find the scale reading. This is repeated up to 7m and in each case, scale readings are taken. The experiment is repeated by unloading the masses. For each mass, the average shift for loading and unloading is calculated. From this shift for a mass M(= 2m) is calculated.
+
+Now the chord is wound in the anticlockwise direction. The experiment is repeated and the shift for the mass M is found as before. From this average shift s for clockwise and anticlockwise, twisting is calculated. From this lD/s is calculated.
+
+The experiment is repeated by changing l. Finally, the average value of lD/s is calculated for a mass M.
+
+Find the radius of the rod using a screw gauge as a accurately. Find the radius of the disc R, by finding its circumference using a thread. Then the rigidity modulus of the material of the rod given by equation (5.3) is calculated
+
+\section*{OBSERVATION}
+\subsection*{To find $\frac{lD}{s}$}
+% Please add the following required packages to your document preamble:
+% \usepackage{multirow}
+\scalebox{0.58}{
+\begin{tabular}{|l|l|l|l|llllllllll|l|l|}
+\hline
+\multicolumn{1}{|c|}{\multirow{3}{*}{\textbf{Trial No}}} & \multicolumn{1}{c|}{\multirow{3}{*}{\textbf{\begin{tabular}[c]{@{}c@{}}l\\ (m)\end{tabular}}}} & \multicolumn{1}{c|}{\multirow{3}{*}{\textbf{\begin{tabular}[c]{@{}c@{}}D\\ (m)\end{tabular}}}} & \multicolumn{1}{c|}{\multirow{3}{*}{\textbf{\begin{tabular}[c]{@{}c@{}}Mass suspended\\ (kg)\end{tabular}}}} & \multicolumn{10}{c|}{\textbf{Scale reading observed through telescope(cm)}}                                                                                                                                                                                                                                                                                                                                                  & \multicolumn{1}{c|}{\multirow{3}{*}{\textbf{\begin{tabular}[c]{@{}c@{}}Mean Shift \\ s\\ (m)\end{tabular}}}} & \multicolumn{1}{c|}{\multirow{3}{*}{\textbf{lD/s}}} \\ \cline{5-14}
+\multicolumn{1}{|c|}{}                                   & \multicolumn{1}{c|}{}                                                                          & \multicolumn{1}{c|}{}                                                                          & \multicolumn{1}{c|}{}                                                                                        & \multicolumn{5}{c|}{\textbf{Clockwise Twisting}}                                                                                                                                                               & \multicolumn{5}{c|}{\textbf{Anti-clockwise Twisting}}                                                                                                                                                       & \multicolumn{1}{c|}{}                                                                                        & \multicolumn{1}{c|}{}                               \\ \cline{5-14}
+\multicolumn{1}{|c|}{}                                   & \multicolumn{1}{c|}{}                                                                          & \multicolumn{1}{c|}{}                                                                          & \multicolumn{1}{c|}{}                                                                                        & \multicolumn{1}{c|}{\textbf{Loading}} & \multicolumn{1}{c|}{\textbf{Unloading}} & \multicolumn{1}{c|}{\textbf{Mean}} & \multicolumn{1}{c|}{\textbf{Shift}}        & \multicolumn{1}{c|}{\textbf{Mean Shift}}   & \multicolumn{1}{c|}{\textbf{Loading}} & \multicolumn{1}{c|}{\textbf{Unloading}} & \multicolumn{1}{c|}{\textbf{Mean}} & \multicolumn{1}{c|}{\textbf{Shift}}       & \multicolumn{1}{c|}{\textbf{Mean Shift}} & \multicolumn{1}{c|}{}                                                                                        & \multicolumn{1}{c|}{}                               \\ \hline
+\multirow{7}{*}{1}                                       & \multirow{7}{*}{0.2}                                                                           & \multirow{7}{*}{1}                                                                             & 0                                                                                                            & \multicolumn{1}{l|}{13.4}             & \multicolumn{1}{l|}{13.4}               & \multicolumn{1}{l|}{13.4}          & \multicolumn{1}{l|}{\multirow{2}{*}{1.55}} & \multicolumn{1}{l|}{\multirow{7}{*}{1.51}} & \multicolumn{1}{l|}{15}               & \multicolumn{1}{l|}{15}                 & \multicolumn{1}{l|}{15}            & \multicolumn{1}{l|}{\multirow{2}{*}{1.8}} & \multirow{7}{*}{1.57}                    & \multirow{7}{*}{1.54}                                                                                        & \multirow{7}{*}{12.9}                               \\ \cline{4-7} \cline{10-12}
+                                                         &                                                                                                &                                                                                                & 50                                                                                                           & \multicolumn{1}{l|}{12.6}             & \multicolumn{1}{l|}{12.6}               & \multicolumn{1}{l|}{12.6}          & \multicolumn{1}{l|}{}                      & \multicolumn{1}{l|}{}                      & \multicolumn{1}{l|}{15.9}             & \multicolumn{1}{l|}{16}                 & \multicolumn{1}{l|}{15.95}         & \multicolumn{1}{l|}{}                     &                                          &                                                                                                              &                                                     \\ \cline{4-8} \cline{10-13}
+                                                         &                                                                                                &                                                                                                & 100                                                                                                          & \multicolumn{1}{l|}{11.9}             & \multicolumn{1}{l|}{11.8}               & \multicolumn{1}{l|}{11.85}         & \multicolumn{1}{l|}{1.55}                  & \multicolumn{1}{l|}{}                      & \multicolumn{1}{l|}{16.8}             & \multicolumn{1}{l|}{16.8}               & \multicolumn{1}{l|}{16.8}          & \multicolumn{1}{l|}{1.65}                 &                                          &                                                                                                              &                                                     \\ \cline{4-8} \cline{10-13}
+                                                         &                                                                                                &                                                                                                & 150                                                                                                          & \multicolumn{1}{l|}{11.1}             & \multicolumn{1}{l|}{11}                 & \multicolumn{1}{l|}{11.05}         & \multicolumn{1}{l|}{1.50}                  & \multicolumn{1}{l|}{}                      & \multicolumn{1}{l|}{17.5}             & \multicolumn{1}{l|}{17.7}               & \multicolumn{1}{l|}{17.6}          & \multicolumn{1}{l|}{1.6}                  &                                          &                                                                                                              &                                                     \\ \cline{4-8} \cline{10-13}
+                                                         &                                                                                                &                                                                                                & 200                                                                                                          & \multicolumn{1}{l|}{10.4}             & \multicolumn{1}{l|}{10.3}               & \multicolumn{1}{l|}{10.35}         & \multicolumn{1}{l|}{1.50}                  & \multicolumn{1}{l|}{}                      & \multicolumn{1}{l|}{18.4}             & \multicolumn{1}{l|}{18.4}               & \multicolumn{1}{l|}{18.4}          & \multicolumn{1}{l|}{1.5}                  &                                          &                                                                                                              &                                                     \\ \cline{4-8} \cline{10-13}
+                                                         &                                                                                                &                                                                                                & 250                                                                                                          & \multicolumn{1}{l|}{9.6}              & \multicolumn{1}{l|}{9.5}                & \multicolumn{1}{l|}{9.55}          & \multicolumn{1}{l|}{\multirow{2}{*}{1.45}} & \multicolumn{1}{l|}{}                      & \multicolumn{1}{l|}{19.1}             & \multicolumn{1}{l|}{19.1}               & \multicolumn{1}{l|}{19.1}          & \multicolumn{1}{l|}{\multirow{2}{*}{1.3}} &                                          &                                                                                                              &                                                     \\ \cline{4-7} \cline{10-12}
+                                                         &                                                                                                &                                                                                                & 300                                                                                                          & \multicolumn{1}{l|}{8.9}              & \multicolumn{1}{l|}{8.9}                & \multicolumn{1}{l|}{8.9}           & \multicolumn{1}{l|}{}                      & \multicolumn{1}{l|}{}                      & \multicolumn{1}{l|}{19.7}             & \multicolumn{1}{l|}{19.7}               & \multicolumn{1}{l|}{19.7}          & \multicolumn{1}{l|}{}                     &                                          &                                                                                                              &                                                     \\ \hline
+\end{tabular}
+}
+Value of $\frac{lD}{s}$ = 12.9 m\\
+The mass of which ($\frac{lD}{s}$) is measured M = 2m = 0.1kg\\
+Radius of the disk R = 0.0495 m 
+\subsection*{Radius of the Rod}
+Least count = 0.01 mm \\
+Zero correction = 0\\
+\\
+% Please add the following required packages to your document preamble:
+% \usepackage{multirow}
+\scalebox{0.8}{
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Trial No.} & \textbf{\begin{tabular}[c]{@{}c@{}}PSR\\ (mm)\end{tabular}} & \textbf{HSR} & \textbf{\begin{tabular}[c]{@{}c@{}}Total Reading\\ PSR+(HSR x L.C)\end{tabular}} & \textbf{Mean reading} \\ \hline
+1                  & 5                                                           & 57           & 5.57                                                                             & \multirow{4}{*}{5.82} \\ \cline{1-4}
+2                  & 5                                                           & 58           & 5.58                                                                             &                       \\ \cline{1-4}
+3                  & 5                                                           & 90           & 5.9                                                                              &                       \\ \cline{1-4}
+4                  & 5                                                           & 92           & 5.92                                                                             &                       \\ \hline
+\end{tabular}
+}\\
+Mean Diameter = 5.82 mm\\
+Radius of the rod a = 2.91 mm = $2.91\times10^{-3}$ m \\
+The rigidity modulus of the material of the wire n = $\frac{4MgR}{\pi a^4} (\frac{lD}{s})$ = 2.97 $\times$ $10^{10}Nm^{-2}$
+
+\section*{RESULTS}
+The rigidity modulus of the iron rod = 2.97 $\times$ $10^{10}Nm^{-2}$
+
+
+
+\chapter{CV Charecteristics of Varactor Diode: CADL}
+
+\section*{AIM}
+To find the variation of capacitance of Varactor diode with respect to bias voltage
+
+\section*{APPARATUS}
+Varactor BB109, Function Generator, Digital Storage Oscilloscope (DSO), 1 M $\Omega$ resistor, connecting wires, breadboard.
+
+\section*{PRINCIPLE}
+A varactor diode, also known as a varicap, is a type of diode that has a variable capacitance depending on the applied reverse bias voltage. A Varactor Diode consists of p-type and n-type semiconductor layers sandwiched together. The changing breadth of the depletion region of this PN junction with respect to the applied reverse voltage is utilized for varying its capacitance. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics*[scale = 0.5]{cv-bb109.png}
+    \caption{C-V Diagram of BB109 from Datasheet}
+    \label{fig:cv}
+\end{figure}
+
+A simple low pass filter is made by connecting a single resistor and a single capacitor in series. In this experiment the capacitor is replaced with a varactor diode as shown in figure \ref{fig:circuitdig}. The reactance of capacitor $X_C$ is inversely proportional to frequency so as frequency increases the $X_C$ decreases and as a result the voltage across the capacitor decreases. Thus LPF circuit passes low frequency and blocks high frequency.
+
+The cutoff frequency of an RC LPF filter is frequency at which the amplitude of the input signal is attenuated by 3db or 70.7 \%. It can also be theoretically calculated as 
+
+\begin{equation}
+    f_c = \frac{1}{2\pi R C}
+    \label{eq:cutofffreq}
+\end{equation}
+
+
+
+\section*{PROCEDURE}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics*[scale = 0.5]{varicap.drawioNew.png}
+    \caption{Circuit Diagram of Varactor Diode Experiment apparatus}
+    \label{fig:circuitdig}
+\end{figure}
+
+Initially a low pass filter circuit is made by using a resistance of $1 M \Omega$ and a varactor diode BB109 as shown in figure \ref{fig:circuitdig}. Bias voltage of 0.21 V is provided using an external power supply or by using the offset function in function generator. Keeping the voltage constant frequency is varied from 200 Hz and the output voltage at varactor diode is noted using a DSO. Then a graph is plotted using logarithm of frequency vs output voltage and the cutoff frequency is calculated from it. Finally the capacitance of varactor diode is calculated by rearranging the equation \ref{eq:cutofffreq} as
+
+\begin{equation}
+    C = \frac{1}{2\pi R f_c}
+    \label{eq:capacitance}
+\end{equation}
+
+Now the experiment is repeated for different values of bias voltage and respective capacitances are noted down. Then the capacitance vs reverse bias voltage graph is plotted.
+
+\begin{landscape}
+\thispagestyle{empty}
+\section*{OBSERVATION}
+
+    \begin{table}[H]
+        \centering
+        \begin{tabular}{|ll|ll|ll|ll|ll|ll|}
+        \hline
+        \multicolumn{2}{|c|}{DC   Bias voltage 0.21 V}                                                                                                                           & \multicolumn{2}{c|}{DC Bias voltage 0.31 V}                                                                                                                             & \multicolumn{2}{c|}{DC Bias voltage 2 V}                                                                                                                               & \multicolumn{2}{c|}{DC   Bias voltage 3 V}                                                                                                        & \multicolumn{2}{c|}{DC Bias voltage 4 V}                                                                                                        & \multicolumn{2}{c|}{DC Bias voltage 5 V}                                                                                                        \\ \hline
+        \multicolumn{1}{|c|}{\begin{tabular}[c]{@{}c@{}}Frequency \\ (Hz)\end{tabular}} & \multicolumn{1}{c|}{\begin{tabular}[c]{@{}c@{}}Output \\ Voltage \\ (mv)\end{tabular}} & \multicolumn{1}{c|}{\begin{tabular}[c]{@{}c@{}}Frequency \\ (Hz)\end{tabular}} & \multicolumn{1}{c|}{\begin{tabular}[c]{@{}c@{}}Output \\ Voltage \\ (mv)\end{tabular}} & \multicolumn{1}{c|}{\begin{tabular}[c]{@{}c@{}}Frequency \\ (Hz)\end{tabular}} & \multicolumn{1}{c|}{\begin{tabular}[c]{@{}c@{}}Output \\ Voltage\\ (mv)\end{tabular}} & \multicolumn{1}{l|}{\begin{tabular}[c]{@{}l@{}}Frequency\\  (Hz)\end{tabular}} & \begin{tabular}[c]{@{}l@{}}Output \\ Voltage\\ (mv)\end{tabular} & \multicolumn{1}{l|}{\begin{tabular}[c]{@{}l@{}}Frequency\\ (Hz)\end{tabular}} & \begin{tabular}[c]{@{}l@{}}Output\\ Voltage\\ (mv)\end{tabular} & \multicolumn{1}{l|}{\begin{tabular}[c]{@{}l@{}}Frequency\\ (Hz)\end{tabular}} & \begin{tabular}[c]{@{}l@{}}Output\\ Voltage\\ (mv)\end{tabular} \\ \hline
+        \multicolumn{1}{|l|}{729}                                                       & 129                                                                                    & \multicolumn{1}{l|}{719}                                                       & 136                                                                                    & \multicolumn{1}{l|}{207}                                                       & 148                                                                                   & \multicolumn{1}{l|}{211}                                                       & 148                                                              & \multicolumn{1}{l|}{201}                                                      & 160                                                             & \multicolumn{1}{l|}{203}                                                      & 160                                                             \\ \hline
+        \multicolumn{1}{|l|}{1019}                                                      & 128                                                                                    & \multicolumn{1}{l|}{1009}                                                      & 136                                                                                    & \multicolumn{1}{l|}{539}                                                       & 148                                                                                   & \multicolumn{1}{l|}{502}                                                       & 148                                                              & \multicolumn{1}{l|}{510}                                                      & 160                                                             & \multicolumn{1}{l|}{512}                                                      & 160                                                             \\ \hline
+        \multicolumn{1}{|l|}{2010}                                                      & 118                                                                                    & \multicolumn{1}{l|}{2100}                                                      & 120                                                                                    & \multicolumn{1}{l|}{716}                                                       & 148                                                                                   & \multicolumn{1}{l|}{714}                                                       & 150                                                              & \multicolumn{1}{l|}{709}                                                      & 160                                                             & \multicolumn{1}{l|}{706}                                                      & 160                                                             \\ \hline
+        \multicolumn{1}{|l|}{3010}                                                      & 105                                                                                    & \multicolumn{1}{l|}{3290}                                                      & 98                                                                                     & \multicolumn{1}{l|}{1018}                                                      & 148                                                                                   & \multicolumn{1}{l|}{1006}                                                      & 146                                                              & \multicolumn{1}{l|}{1006}                                                     & 160                                                             & \multicolumn{1}{l|}{1024}                                                     & 160                                                             \\ \hline
+        \multicolumn{1}{|l|}{4110}                                                      & 84                                                                                     & \multicolumn{1}{l|}{4080}                                                      & 86                                                                                     & \multicolumn{1}{l|}{2020}                                                      & 136                                                                                   & \multicolumn{1}{l|}{2150}                                                      & 140                                                              & \multicolumn{1}{l|}{2010}                                                     & 156                                                             & \multicolumn{1}{l|}{2055}                                                     & 152                                                             \\ \hline
+        \multicolumn{1}{|l|}{5070}                                                      & 72                                                                                     & \multicolumn{1}{l|}{5050}                                                      & 74                                                                                     & \multicolumn{1}{l|}{3160}                                                      & 120                                                                                   & \multicolumn{1}{l|}{3080}                                                      & 126                                                              & \multicolumn{1}{l|}{3020}                                                     & 144                                                             & \multicolumn{1}{l|}{3000}                                                     & 148                                                             \\ \hline
+        \multicolumn{1}{|l|}{6040}                                                      & 64                                                                                     & \multicolumn{1}{l|}{6030}                                                      & 64                                                                                     & \multicolumn{1}{l|}{4400}                                                      & 102                                                                                   & \multicolumn{1}{l|}{4090}                                                      & 116                                                              & \multicolumn{1}{l|}{4030}                                                     & 132                                                             & \multicolumn{1}{l|}{4110}                                                     & 134                                                             \\ \hline
+        \multicolumn{1}{|l|}{7000}                                                      & 56                                                                                     & \multicolumn{1}{l|}{7060}                                                      & 57                                                                                     & \multicolumn{1}{l|}{5080}                                                      & 96                                                                                    & \multicolumn{1}{l|}{5070}                                                      & 102                                                              & \multicolumn{1}{l|}{5050}                                                     & 116                                                             & \multicolumn{1}{l|}{5080}                                                     & 120                                                             \\ \hline
+        \multicolumn{1}{|l|}{8020}                                                      & 50                                                                                     & \multicolumn{1}{l|}{8020}                                                      & 51                                                                                     & \multicolumn{1}{l|}{6080}                                                      & 90                                                                                    & \multicolumn{1}{l|}{6080}                                                      & 94                                                               & \multicolumn{1}{l|}{6030}                                                     & 112                                                             & \multicolumn{1}{l|}{6040}                                                     & 116                                                             \\ \hline
+        \multicolumn{1}{|l|}{9030}                                                      & 45                                                                                     & \multicolumn{1}{l|}{9050}                                                      & 45                                                                                     & \multicolumn{1}{l|}{7040}                                                      & 82                                                                                    & \multicolumn{1}{l|}{7080}                                                      & 90                                                               & \multicolumn{1}{l|}{7030}                                                     & 100                                                             & \multicolumn{1}{l|}{7120}                                                     & 104                                                             \\ \hline
+        \multicolumn{1}{|l|}{10080}                                                     & 41                                                                                     & \multicolumn{1}{l|}{10110}                                                     & 41                                                                                     & \multicolumn{1}{l|}{8110}                                                      & 72                                                                                    & \multicolumn{1}{l|}{8090}                                                      & 78                                                               & \multicolumn{1}{l|}{8010}                                                     & 96                                                              & \multicolumn{1}{l|}{8020}                                                     & 96                                                              \\ \hline
+        \multicolumn{1}{|l|}{13050}                                                     & 32                                                                                     & \multicolumn{1}{l|}{13110}                                                     & 40                                                                                     & \multicolumn{1}{l|}{9120}                                                      & 64                                                                                    & \multicolumn{1}{l|}{9030}                                                      & 72                                                               & \multicolumn{1}{l|}{9020}                                                     & 80                                                              & \multicolumn{1}{l|}{9110}                                                     & 88                                                              \\ \hline
+        \multicolumn{1}{|l|}{17080}                                                     & 26                                                                                     & \multicolumn{1}{l|}{15290}                                                     & 30                                                                                     & \multicolumn{1}{l|}{10160}                                                     & 60                                                                                    & \multicolumn{1}{l|}{10040}                                                     & 64                                                               & \multicolumn{1}{l|}{10040}                                                    & 70                                                              & \multicolumn{1}{l|}{10290}                                                    & 80                                                              \\ \hline
+        \multicolumn{1}{|l|}{20080}                                                     & 22                                                                                     & \multicolumn{1}{l|}{17160}                                                     & 27                                                                                     & \multicolumn{1}{l|}{13080}                                                     & 48                                                                                    & \multicolumn{1}{l|}{13210}                                                     & 56                                                               & \multicolumn{1}{l|}{13110}                                                    & 58                                                              & \multicolumn{1}{l|}{13010}                                                    & 64                                                              \\ \hline
+        \multicolumn{1}{|l|}{50000}                                                     & 12                                                                                     & \multicolumn{1}{l|}{50600}                                                     & 12                                                                                     & \multicolumn{1}{l|}{17060}                                                     & 40                                                                                    & \multicolumn{1}{l|}{17090}                                                     & 46                                                               & \multicolumn{1}{l|}{17040}                                                    & 46                                                              & \multicolumn{1}{l|}{17820}                                                    & 56                                                              \\ \hline
+        \multicolumn{1}{|l|}{…}                                                         & …                                                                                      & \multicolumn{1}{l|}{…}                                                         & …                                                                                      & \multicolumn{1}{l|}{20130}                                                     & 34                                                                                    & \multicolumn{1}{l|}{20100}                                                     & 38                                                               & \multicolumn{1}{l|}{20850}                                                    & 40                                                              & \multicolumn{1}{l|}{20310}                                                    & 52                                                              \\ \hline
+        \multicolumn{1}{|l|}{…}                                                         & …                                                                                      & \multicolumn{1}{l|}{…}                                                         & …                                                                                      & \multicolumn{1}{l|}{50700}                                                     & 18                                                                                    & \multicolumn{1}{l|}{50200}                                                     & 22                                                               & \multicolumn{1}{l|}{50800}                                                    & 22                                                              & \multicolumn{1}{l|}{50700}                                                    & 28                                                              \\ \hline
+        \multicolumn{1}{|l|}{…}                                                         & …                                                                                      & \multicolumn{1}{l|}{…}                                                         & …                                                                                      & \multicolumn{1}{l|}{70600}                                                     & 12                                                                                    & \multicolumn{1}{l|}{70900}                                                     & 16                                                               & \multicolumn{1}{l|}{70900}                                                    & 16                                                              & \multicolumn{1}{l|}{70800}                                                    & 20                                                              \\ \hline
+        \multicolumn{1}{|l|}{…}                                                         & …                                                                                      & \multicolumn{1}{l|}{…}                                                         & …                                                                                      & \multicolumn{1}{l|}{100000}                                                    & 12                                                                                    & \multicolumn{1}{l|}{100600}                                                    & 14                                                               & \multicolumn{1}{l|}{100000}                                                   & 14                                                              & \multicolumn{1}{l|}{100100}                                                   & 16                                                              \\ \hline
+        \end{tabular}
+        \end{table}
+
+
+\end{landscape}
+
+\begin{center}
+\begin{tabular}{c c}
+    \includegraphics[scale = 0.25]{0.21V bias Varicap.png}
+    &
+    \includegraphics[scale = 0.25]{0.31V bias Varicap.png}\\
+    Bias Voltage 0.21V & Bias Voltage 0.31V\\
+    \includegraphics[scale = 0.25]{2V bias Varicap.png}
+    &
+    \includegraphics[scale = 0.25]{3V bias Varicap.png}\\
+    Bias Voltage 2V & Bias Voltage 3V\\
+    \includegraphics[scale = 0.25]{4V bias Varicap.png}
+    &
+    \includegraphics[scale = 0.25]{5V bias Varicap.png}\\
+    Bias Voltage 4V & Bias Voltage 5V\\
+\end{tabular}
+\end{center}
+
+\section*{CALCULATION}
+From the Graphs we get the cutoff frequency of varactor diode and from that we can calculate the capacitance using equation \ref{eq:capacitance}.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|l|l|l|}
+    \hline
+    \multicolumn{1}{|c|}{\textbf{\begin{tabular}[c]{@{}c@{}}Reverse\\ Bias\\ Voltage\\ (V)\end{tabular}}} & \multicolumn{1}{c|}{\textbf{Log(Frequency)}} & \multicolumn{1}{c|}{\textbf{\begin{tabular}[c]{@{}c@{}}Cutoff Frequency\\ (Hz)\end{tabular}}} & \multicolumn{1}{c|}{\textbf{\begin{tabular}[c]{@{}c@{}}Capacitance\\ (pF)\end{tabular}}} \\ \hline
+    0.21                                                                                                  & 3.57                                         & 3715.35                                                                                   & 42.86                                                                              \\ \hline
+    0.31                                                                                                  & 3.54                                         & 3467.37                                                                                   & 45.92                                                                              \\ \hline
+    2                                                                                                     & 3.63                                         & 4265.80                                                                                   & 37.33                                                                              \\ \hline
+    3                                                                                                     & 3.69                                         & 4897.79                                                                                   & 32.51                                                                              \\ \hline
+    4                                                                                                     & 3.78                                         & 6025.60                                                                                   & 26.43                                                                              \\ \hline
+    5                                                                                                     & 3.8                                          & 6309.57                                                                                   & 25.24                                                                              \\ \hline
+    \end{tabular}
+    \end{table}
+
+\section*{RESULT}
+The capacitance of the varactor diode varies with reverse bias voltage as illustrated in the figure \ref{fig:chartfinal}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics*[scale = 0.5]{Varicap capacitance.png}
+    \caption{Varactor Diode Reverse Bias vs Capacitance}
+    \label{fig:chartfinal}
+\end{figure}
+\end{document}

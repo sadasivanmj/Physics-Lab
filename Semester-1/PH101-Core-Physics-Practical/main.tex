@@ -1,0 +1,613 @@
+\documentclass[11pt]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper, total={170mm,220mm}]{geometry}
+\usepackage{titlesec}
+\usepackage{multirow}
+\usepackage{graphicx}
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\centering}{\LARGE Experiment\hspace{0.2cm} \thechapter }{0 pt}{\Huge}
+  \titlespacing{\chapter}{0pt}{0pt}{8pt}  
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[RO,LE]{\thepage}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{#1}}
+\fancyhead[CO,CE]{\leftmark}
+\setlength{\headheight}{13.59999pt}
+\usepackage[framemethod=TikZ]{mdframed}
+\usepackage{amsmath}
+\usepackage{setspace}
+
+\usepackage{graphicx} % Required for inserting images
+
+
+\begin{document}
+%\setstretch{1}
+\tableofcontents
+\chapter{Spectrometer - Stokes Formula}
+\begin{center}
+    \LARGE
+     \textbf{Date - 24-06-2024}
+\end{center}
+
+\section*{Aim}
+To determine the angle of emergence $i_2$ corresponding to known angle of incidence $i_1$, and hence to calculate refractive index of the material of the prism using Stokes's formula.
+
+\section*{Apparatus}
+Spectrometer, Prism, Sodium vapour lamp
+\section*{Principle}When light passes through a prism or any other medium, it refracts, and the angle of refraction depends on the wavelength of the light. The Stokes' formula relates the refractive indices for two different wavelengths of light in the same medium, allowing us to calculate one from the other. This relationship can be used to determine the wavelength and refractive index of light by using a spectrometer to measure the angles of incidence and refraction through the prism.\\
+By using stokes formula,
+
+
+ $$ \frac{tan(\frac{r_1-r_2}{2})}{tan(\frac{r_1+r_2}{2})}  = \frac{tan(\frac{i_1-i_2}{2})}{tan(\frac{i_1+i_2}{2})} \label{stokes}$$
+\begin{center}
+    \includegraphics[scale =0.5]{1778137.003.png}\\
+    Diagram: Spectrometer Setup
+\end{center}
+\section*{Procedure}
+The preliminary adjustments of the spectrometer are made. The angle of the prism is determined, or assumed. The prism is set for any required angle of incidence $i_1$ and the corresponding the angle of deviation (d) is measured. $i_2$ is calculated using the equation $i_2 = d + A - i_1$. Using Stokes formula \ref{stokes}, $r_1$ and $r_2$ are calculated . Therefore, the refractive index is calculated. The experiment is repeated for difference angle of incidence and the mean value of n is found out.
+
+\section*{Observation}
+\subsection*{Angle of prism}
+\begin{table}[h!]
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|ccc|ccc|}
+\hline
+\multicolumn{1}{|c|}{\multirow{2}{*}{Reading of}} & \multicolumn{3}{c|}{Vernier I}                                                           & \multicolumn{3}{c|}{Vernier II}                                                            \\ \cline{2-7} 
+\multicolumn{1}{|c|}{}                            & \multicolumn{1}{r|}{MSR} & \multicolumn{1}{l|}{VSR} & \multicolumn{1}{l|}{Total Reading} & \multicolumn{1}{l|}{MSR}   & \multicolumn{1}{r|}{VSR} & \multicolumn{1}{l|}{Total Reading} \\ \hline
+Reflected ray from first phase (a)                & \multicolumn{1}{c|}{107} & \multicolumn{1}{c|}{28}  & 108,28`                            & \multicolumn{1}{c|}{287.5} & \multicolumn{1}{c|}{24}  & 287,54`                            \\ \hline
+Reflected ray from second phase (b)               & \multicolumn{1}{c|}{227} & \multicolumn{1}{c|}{18}  & 227,18`                            & \multicolumn{1}{c|}{45.5}  & \multicolumn{1}{c|}{3}   & 47,33`                             \\ \hline
+Difference between (a)and (b)\{2A\}               & \multicolumn{2}{l|}{}                               & 119,50`                            & \multicolumn{2}{c|}{}                                 & 118,30`                            \\ \hline
+\end{tabular}%
+}
+\end{table}
+
+\subsection*{To Find Angle of Deviation}
+
+\begin{table}[h!]
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{|c|c|cc|cccc|cccc|c|}
+\hline
+\multirow{3}{*}{Angle of Incidence(i)} & \multirow{3}{*}{\sigma=180-2i} & \multicolumn{2}{c|}{Direct Ray}                                      & \multicolumn{4}{c|}{Refraction Ray}                                                  & \multicolumn{4}{c|}{Angle of Deviation}                                              & \multirow{3}{*}{Mean} \\ \cline{3-12}
+                                       &                         & \multicolumn{1}{c|}{\multirow{2}{*}{VSR 1}} & \multirow{2}{*}{VSR 2} & \multicolumn{2}{c|}{VSR 1}                          & \multicolumn{2}{c|}{VSR 2}     & \multicolumn{2}{c|}{VSR1}                           & \multicolumn{2}{c|}{VSR 2}     &                       \\ \cline{5-12}
+                                       &                         & \multicolumn{1}{c|}{}                       &                        & \multicolumn{1}{c|}{MSR} & \multicolumn{1}{c|}{VSR} & \multicolumn{1}{c|}{MSR} & VSR & \multicolumn{1}{c|}{MSR} & \multicolumn{1}{c|}{VSR} & \multicolumn{1}{c|}{MSR} & VSR &                       \\ \hline
+40                                     & 100                     & \multicolumn{1}{c|}{0}                      & 180                    & \multicolumn{1}{c|}{339} & \multicolumn{1}{c|}{28}  & \multicolumn{1}{c|}{160} & 20  & \multicolumn{1}{c|}{20}  & \multicolumn{1}{c|}{32}  & \multicolumn{1}{c|}{19}  & 40  & 20.1                  \\ \hline
+45                                     & 90                      & \multicolumn{1}{c|}{0}                      & 180                    & \multicolumn{1}{c|}{330} & \multicolumn{1}{c|}{3}   & \multicolumn{1}{c|}{150} & 20  & \multicolumn{1}{c|}{29}  & \multicolumn{1}{c|}{57}  & \multicolumn{1}{c|}{29}  & 40  & 29.81                 \\ \hline
+50                                     & 80                      & \multicolumn{1}{c|}{0}                      & 180                    & \multicolumn{1}{c|}{320} & \multicolumn{1}{c|}{10}  & \multicolumn{1}{c|}{140} & 20  & \multicolumn{1}{c|}{39}  & \multicolumn{1}{c|}{50}  & \multicolumn{1}{c|}{39}  & 40  & 39.75                 \\ \hline
+55                                     & 70                      & \multicolumn{1}{c|}{0}                      & 180                    & \multicolumn{1}{c|}{308} & \multicolumn{1}{c|}{27}  & \multicolumn{1}{c|}{131} & 5   & \multicolumn{1}{c|}{50}  & \multicolumn{1}{c|}{33}  & \multicolumn{1}{c|}{48}  & 55  & 46.73                 \\ \hline
+60                                     & 60                      & \multicolumn{1}{c|}{0}                      & 180                    & \multicolumn{1}{c|}{300} & \multicolumn{1}{c|}{4}   & \multicolumn{1}{c|}{120} & 20  & \multicolumn{1}{c|}{59}  & \multicolumn{1}{c|}{56}  & \multicolumn{1}{c|}{59}  & 40  & 59.80                 \\ \hline
+65                                     & 50                      & \multicolumn{1}{c|}{0}                      & 180                    & \multicolumn{1}{c|}{291} & \multicolumn{1}{c|}{5}   & \multicolumn{1}{c|}{110} & 20  & \multicolumn{1}{c|}{68}  & \multicolumn{1}{c|}{55}  & \multicolumn{1}{c|}{69}  & 40  & 69.29                 \\ \hline
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[h!]
+ 
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+Angle of emergence q2=d+A-i_1 &  $ 2 (tan^{-1}\frac{tanA/2\cdot tan(i_1-i_2)/2}{(tani_1+i_2)/2})$ & r_1    & r_2    & $n =\frac{sin i_1}{sin r_1} $  &$ n =\frac{sin i_2}{sin r_2}$  \\ \hline
+39.68              & 1.9\times10^{-3} & 0.480 & 0.479 & 1.39 & 1.38 \\ \hline
+44.39              & 2.19\times10^{-3} & 0.481 & 0.479 & 1.52 & 1.51 \\ \hline
+49.33              & 2.27\times10^{-3} & 0.481 & 0.479 & 1.65 & 1.65 \\ \hline
+54.32              & 2.17 \times10^{-3}& 0.481 & 0.479 & 1.77 & 1.76 \\ \hline
+59.38              & 1.79\times10^{-3} & 0.481 & 0.479 & 1.87 & 1.87 \\ \hline
+63.88              & 2.93\times10^{-3} & 0.481 & 0.479 & 1.98 & 1.93 \\ \hline
+\end{tabular}%
+}
+\end{table}
+\section*{Result}
+The average refractive index =1.69
+\chapter{Characteristics of LED}
+\begin{center}
+    \LARGE
+     \textbf{Date - 01-07-2024}
+\end{center}
+
+\section*{Aim}
+
+To study the forward characteristics of an LED and determine its static and dynamics resistance.
+\section*{Apparatus}
+
+LED, voltmeter, ammeter, resistor, dc source, breadboard.
+
+\section*{Principle}
+
+If the anode of the LED is connected to the positive terminal of the battery and cathode to the negative terminal of the battery and cathode to the battery and cathode to the negative terminal of the battery, the setup is called forward bias. When the LED is forward current in the order of milli-ampere flow through it and it glows. Static resistance of the LED is the ratio of the voltage to the current flowing through it (V /I). Dynamic resistance is the reciprocal of the slope of the tangent of the characteristic curve i.e; $\Delta V / \Delta I$.The forward voltage drop is about 1.2V to 2.1V and the current variation is from 10 to 20 mA. Design of $R_L$ is same as in diode characteristics.
+\begin{center}
+    \includegraphics[scale=0.5]{Screenshot_2024-07-01-07-12-34-446_com.miui.gallery-edit.jpg}\\
+    Fig 1: Circuit diagram
+\end{center}
+\section*{Procedure}
+Setup the circuit on breadboard as shown in Figure (1), keeping the dc voltage at the minimum value. A voltmeter
+is connected in parallel to the LED to measure the voltage and an ammeter is connected in series to measure the
+current.Vary the dc voltage note the corresponding voltage and current and the plot the graph. Repeat the procedure
+with forward and reverse bias.static and dynamic resistance can be found out from the characteristic graph.
+\section*{Observations}
+\subsection*{Green LED}
+% Please add the following required packages to your document preamble:
+% \usepackage{multirow}
+\begin{table}
+\centering
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Voltage V (V)} & \textbf{Current I (mA)} \\ \hline
+2.7 & 1 \\ \hline
+2.76 & 2 \\ \hline
+2.8 & 4 \\ \hline
+2.86 & 6 \\ \hline 
+
+2.9 & 8 \\ \hline
+2.95 & 10 \\ \hline
+2.97 & 12 \\ \hline
+3 & 14 \\ \hline
+3.03 & 16 \\ \hline
+3.08 & 20 \\ \hline
+3.13 & 26 \\ \hline
+3.18 & 30 \\ \hline
+3.2 & 32 \\ \hline
+3.27 & 40 \\ \hline
+3.3 & 47 \\ \hline
+3.32 & 50 \\ \hline
+3.46 & 68 \\ \hline
+3.47 & 78 \\ \hline
+3.52 & 84 \\ \hline
+3.54 & 90 \\ \hline
+
+
+\end{tabular}
+\end{table}
+\begin{center}
+    \includegraphics[scale=0.5]{sem 5 vi led.png}\\
+    Fig 2: V-I Characteristics of LED
+\end{center}
+Static resistance at $20 mA = V/I = \frac{3.08}{20 \times 10^{-3}}$ = 154$\Omega$\\
+Dynamic resistance = $\Delta$V/$\Delta$I = $50 mV/ 6 mA$ = 8.34$\Omega$
+\section*{Result}
+Static resistance at 20 mA = 0.174$\Omega$\\
+Dynamic resistance = 0.5$\Omega$
+
+\chapter{Silicon Diode as Temperature Sensor}
+\begin{center}
+    \LARGE
+     \textbf{Date - 15-07-2024}
+\end{center}
+
+\section*{Aim}
+To draw the T-V graph of different temperature
+\section*{Apparatus}
+Diode, Regulated power supply, DC digital multimeter, Voltmeter, hotplate, Oil, Beaker.
+\section*{Principle}
+\begin{center}
+    $I_c = I_{c_0} (e^{\frac{eV}{kT} - 1})$
+\end{center}
+Where;\\
+$I_c $= collector current\\
+$I_{c0}$ = reverse saturation current\\
+T = temperature of the device \\
+e = electronic charge = $1.6\times 10^{-19}C$\\
+V = voltage across depletion region \\
+k = Boltzmann constant = $1.38\times 10^{-38} J/K$\\
+replacing $V_{BE}$ instead of V in equation (1),\\
+\begin{center}
+    $I_c = I_{c0} (e^{\frac{eV_{BE}}{kT} - 1})$
+\end{center}
+Taking natural logarithm on both sides, 
+\begin{center}
+    $ln(I_c) = ln(I_{c0})+ln(e^{\frac{eV_{BE}}{kT}}) +ln(-1)$\\
+    \vspace{1cm}
+    $log(I_c) = log(I_{c0})+ (\frac{1}{2.303nT})(\frac{e}{k})V_{BE}$
+\end{center}
+where ; n=1 for silicon diode
+\pagebreak
+\begin{center}
+    \includegraphics[scale=0.5]{IMG_20240808_190738.jpg}\\
+    Fig 1: Circuit diagram
+\end{center}
+\section*{Procedure}
+Connections are made as shown in figure 1. Take oil in a beaker up-to the point at which the diode can be fully immersed in the oil. Place it on the heater and start heating. We note the current and voltage at each temperature. From this the temperature-voltage graph is drawn as in figure 2. 
+\section*{Observation}
+\begin{center}
+\scalebox{1.5}{
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Temperature$^\circ C$} & \textbf{Voltage (V)} \\ \hline
+90                   & 0.629                \\ \hline
+85                   & 0.633                \\ \hline
+80                   & 0.645                \\ \hline
+75                   & 0.653                \\ \hline
+70                   & 0.660                \\ \hline
+65                   & 0.662                \\ \hline
+60                   & 0.673                \\ \hline
+55                   & 0.682                \\ \hline
+\end{tabular}
+}
+\end{center}
+\begin{center}
+    \includegraphics[scale=0.6]{silicon diode.png}\\
+    Figure 2: T-V graph
+    
+\end{center}
+\section*{Result}
+The T-V graph is plotted.
+\chapter{Determination of Band gap using thermistor.}
+\begin{center}
+    \LARGE
+     \textbf{Date - 29-07-2024}
+\end{center}
+\section*{Aim}
+To determine the band gap using the thermistor
+\section*{Apparatus}
+Thermistor, Regulated power supply, DC digital multimeter, Voltmeter, Ammeter, hotplate, Oil, Beaker, connecting wires.
+\section*{Principle}
+The band gap refers to the energy difference between valence band and conduction band, in a material the band gap indicates that there is no energy levels available for electrons to occupy. Band gap represents the minimum energy that is required to excite an electron up to a state in the conduction band where it can participate in conduction. Valence band is the lowest band that is fully occupied by electrons at zero temperature. Conduction band is a higher level of the electrons which is empty or partially filled by the electrons.\\
+The thermistor is a temperature sensitive resistor which is used to detect very small changes in temperature. Thermistor is used to measure the temperature of a device . Two forms of Thermistor are positive temperature coefficient and negative temperature coefficient. \\
+The thermistor that has a negative temperature is given by 
+
+
+\begin{center}
+    $\rho = Ce^{\frac{Eg}{2KT}}$\\
+    $C = [2e^{(\frac{2\pi KT}{h^2})}.(m_e^+m_n^+).(\mu_e+\mu_n)]$
+\end{center}\\
+where,\\ 
+e is the electronic charge,\\
+h is the Planck's constant, \\
+$(\mu_e+\mu_n)$ is the mobility of electrons or holes ,\\
+$m_e^+m_n^+$ is the effective mass of the electrons or holes
+
+
+\pagebreak
+The temperature variation of C is small compared to the exponential term. So, C can be taken or constant. The resistance of a rectangular specimen of length l and cross section A is 
+\begin{center}
+    $R = \rho \frac{l}{A} = Ce^({\frac{E_g}{2KT}})$\\
+    $\rho = C \frac{l}{A}$
+\end{center}
+Taking the logarithm of both sides,
+\begin{center}
+    $log_{10}R = log_{10}C + \frac{1}{2.303}\frac{E_g}{2KT}$
+\end{center}
+Plot against $log_{10}R$ vs $ \frac{1}{T} $gives slope M = $\frac{E_g}{4.6052K}$. The resistance R of the specimen is determined at different temperature by passing constant current and measuring the voltage. 
+\begin{center}
+    $R = \frac{V}{I}$
+\end{center}
+\section*{Procedure}
+Connections are made as shown in the circuit. Here O is the thermostat, S is the thermistor, Th is the thermometer, I is the constant current. Switch the constant current source, adjust the current so that a current in mA range flows through the resistor. Allow sufficient time so that the voltmeter V and thermometer . Note the values of current for increasing temperature by a difference of say 5, similarly for decreasing temperature. Calculate values for resistance and plot the graph.
+\section*{Observation}
+
+\textbf{To plot Temperature Vs Current}
+
+\begin{center}
+    \scalebox{1.3}{
+
+\begin{tabular}{|c|c|c|c|}
+\hline
+{Temperature} & {Current(mA)} & {Voltage(mV)} & {Resitance (LogR)} \\ \hline
+90          & 8           & 4000        & 2.7              \\ \hline
+83          & 7           & 4000        & 2.8              \\ \hline
+80          & 6           & 4000        & 2.82             \\ \hline
+75          & 5           & 4000        & 2.9              \\ \hline
+70          & 4           & 4000        & 3                \\ \hline
+65          & 3           & 4000        & 3.12             \\ \hline
+60          & 2           & 4000        & 3.3              \\ \hline
+55          & 1           & 4000        & 3.6              \\ \hline
+\end{tabular}
+}
+\end{center}
+
+\subsection*{Graphical representation }
+
+\begin{center}
+    \includegraphics[scale=0.5]{sem 5 thermistor I vs T.png}
+
+\end{center}
+
+\subsection*{To plot Temperature Vs Resistance}
+
+
+\begin{table}
+\centering
+
+\begin{tabular}{|c|c|}
+\hline
+\textbf{1/T} & \textbf{Log R} \\ \hline
+0.018                                             & 2.7            \\ \hline
+0.016                                             & 2.8            \\ \hline
+0.014                                             & 2.82           \\ \hline
+0.013                                             & 2.9            \\ \hline
+0.0125                                            & 3              \\ \hline
+0.0117                                            & 3.12           \\ \hline
+0.0111                                            & 3.6            \\ \hline
+\end{tabular}
+\end{table}
+
+
+\subsection*{Graphical representation}
+
+\begin{center}
+    \includegraphics[scale=0.5]{sem 5 thermistor.png}
+\end{center}
+
+\subsection*{To find slope(m)}
+
+\large$m=\frac{y_2-y_1}{x_2-x_1}=\frac{3-2.9}{0.014-0.013}=100$\\
+
+Substituting the value of m in the equation 3.4  to find the band gap,\\
+
+$Eg=2km=2\times(1.4*10^-{23})(100)$\\
+
+
+$g=2.8\times10^-{21}m$
+
+\section*{Result}
+
+The band gap of the thermistor is found to be $2.8\times10^{-21}m$
+
+\chapter{Determination of Rydberg’s Constant}
+\begin{center}
+    \LARGE
+     \textbf{Date - 05-08-2024}
+\end{center}
+
+\section*{Aim}
+To determine the wavelength of visible spectral lines in Balmer series of atomic hydrogen.
+
+\section*{Principle}
+According to Bohr’s model of hydrogen atom, the wavelength of Balmer series spectral lines are given by \\
+$$\frac{1}{\lambda} = R[\frac{1}{n^2} - \frac{1}{m}]$$\\
+
+\begin{flushleft}
+    where,\\
+n=2 and m=3,4,5,6...\\
+
+R is the Rydberg’s constant.\\
+The wavelength of the hydrogen spectral lines are spectrally resolved with the help of a diffraction grating. The principle is that if a monochromatic light of wavelength $ \lambda $ falls normally on an amplitude diffraction grating with periodicity of the lines given by g, the intensity peaks due to principal maxima occur under the condition.\\
+
+\end{flushleft}
+
+$$\frac{sin\Theta }{n} = N\lambda$$
+
+\section*{Procedure}
+\begin{flushleft}
+Hydrogen spectral tubes are used as the source of light. The spectral tube is fixed between two high voltage electrodes. A grating and a spectrometer will be used to analyse different spectra. Then using the value of g and a hydrogen spectral tube the unknown lines of Balmer series of hydrogen spectra are determined. Bring the hydrogen source to the front of collimator. Then switch ON the power supply notice the three first order spectral lines of hydrogen on both sides of the direct image of the slit at the center. Make the spectral lines vertical by turning the grating slightly in its plane. Note down the positions of the cross wire for each line on one side using the two verniers on the spectrometer. Using the value of g, calculate the wavelength of each of the spectral lines.
+\end{flushleft}
+
+\begin{center}
+    \includegraphics[scale=0.5]{Exp8BalmersSeriesDiagram-633x300.jpg}\\
+    Diagram: Grating setup
+\end{center}
+
+
+\section*{Observation}
+
+% Please add the following required packages to your document preamble:
+% \usepackage{multirow}
+\begin{table}[]
+\begin{tabular}{|l|ll|ll|l|l|l|l|l|}
+\hline
+\multicolumn{1}{|c|}{\multirow{2}{*}{\textbf{Spectral Line}}} & \multicolumn{2}{c|}{\textbf{Left}}                                  & \multicolumn{2}{c|}{\textbf{Right}}                                 & \multicolumn{1}{c|}{\multirow{2}{*}{\textbf{$2\theta$ (V1)}}} & \multicolumn{1}{c|}{\multirow{2}{*}{\textbf{$2\theta$ (V2)}}} & \multicolumn{1}{c|}{\multirow{2}{*}{\textbf{$\theta$ V1}}} & \multicolumn{1}{c|}{\multirow{2}{*}{\textbf{$\theta$ V2}}} & \multicolumn{1}{c|}{\multirow{2}{*}{\textbf{Average}}} \\ \cline{2-5}
+\multicolumn{1}{|c|}{}                                        & \multicolumn{1}{c|}{\textbf{V1}} & \multicolumn{1}{c|}{\textbf{V2}} & \multicolumn{1}{c|}{\textbf{V1}} & \multicolumn{1}{c|}{\textbf{V2}} & \multicolumn{1}{c|}{}                                       & \multicolumn{1}{c|}{}                                      & \multicolumn{1}{c|}{}                                   & \multicolumn{1}{c|}{}                                   & \multicolumn{1}{c|}{}                              \\ \hline
+Blue                                                          & \multicolumn{1}{l|}{123.19}      & 302.39                           & \multicolumn{1}{l|}{156.88}      & 337.16                           & 33.69                                                       & 34.77                                                      & 16.845                                                  & 17.385                                                  & 17.115                                             \\ \hline
+Red                                                           & \multicolumn{1}{l|}{96.2}        & 275.8                            & \multicolumn{1}{l|}{142.65}      & 322.99                           & 46.45                                                       & 47.19                                                      & 23.225                                                  & 23.595                                                  & 23.41                                              \\ \hline
+\end{tabular}
+\end{table}
+
+$$ \lambda= sin\theta (a+b)$$\\
+
+\section*{Calculation}
+
+$\lambda= sin\theta (a+b)$
+
+$$a+b=\frac{1}{N}$$
+$$
+a+b=\frac{1}{600}=1.66*10^{-3}
+$$
+
+
+\raggedright Wavelengths of Red and Blue,
+
+$$\lambda_{red}=sin(23.41)\times(a+b)=662nm$$
+
+
+
+$$\lambda_{blue}=sin(17.12)\times(a+b)=491nm$$
+
+
+\newpage
+\section*{Result}
+
+\raggedright Rydberg Constant
+
+    $$\frac{1}{\lambda}=\frac{1}{R}[(\frac{1}{(n_f)^2})-(\frac{1}{(n_i)^2})]$$
+
+\raggedright For Red,
+
+$$\frac{1}{6.62\times10^{-7}}=\frac{1}{R}[(\frac{1}{4})-(\frac{1}{9})]=0.92\times10^7$$
+
+\raggedright For Blue,
+
+$$\frac{1}{4.91\times0{^7}}=\frac{1}{R}[(\frac{1}{4})-(\frac{1}{16})]=0.92\times10^7$$
+\pagebreak
+\chapter{X-ray diffraction – lattice constant-Analysis of data}
+\begin{center}
+    \LARGE
+     \textbf{Date - 02-09-2024}
+\end{center}
+\section*{Aim}
+ To index an X-ray diffraction pattern, identify the Bravais lattice, and calculate the lattice parameters for cubic crystalline materials. 
+\section*{principle}
+The XRD patterns, the product of an XRD experiment, are somewhat like fingerprints in
+that they are unique to the material that is being examined. The information in an XRD
+pattern is a direct result of two things:\\
+(1) The size and shape of the unit cells determine the relative positions of the diffraction
+peaks;\\
+(2) Atomic positions within the unit cell determine the relative intensities of the
+diffraction peaks .\\
+Taking these things into account, we can calculate the size and shape of a unit cell from the
+positions of the XRD peaks and we can determine the positions of the atoms in the unit cell
+from the intensities of the diffraction peaks.
+Full identification of crystal structures is a multi-step process that consists of:\\
+\begin{enumerate}
+    \item Calculation of the size and shape of the unit cell from the XRD peak positions
+
+
+\end{enumerate}
+
+(1) Calculation of the size and shape of the unit cell from the XRD peak positions;\\
+(2) Computation of the number of atoms/unit cell from the size and shape of the cell,
+chemical composition, and measured density;\\
+(3) Determination of atom positions from the relative intensities of the XRD peaks \\
+\section*{Procedure}
+They work for any crystal structure regardless of whether the
+material is a metal, a ceramic, a semiconductor, a zeolite, etc… There are two methods of
+analysis. You will do both. One I will refer to as the mathematical method. The second is
+known as the analytical method
+\subsection*{Mathematical Method }
+Inter planar spacing's in cubic crystals can be written in terms of lattice parameters using the
+plane spacing equation: 
+$$\frac{1}{d^2}=\frac{h^2+k^2+l^2}{a^2}$$
+ recall Bragg’s law $(\lambda = 2d sin\theta )$, which can be re-written either as: 
+$$\lambda^2= 4d^2 sin^2 \theta$$ OR $$sin^2\theta=\frac{\lambda^2}{4d^2}$$
+which can be rearranged to:
+$$sin^2\theta=(\frac{\lambda^2}{4a^2})$$
+The term in parentheses $(\frac{\lambda^2}{4a^2})$is constant for any one pattern (because the X-ray
+wavelength $\lambda$ and the lattice parameters a do not change). Thus $2sin\theta$ is proportional to $h^2+k^2+l^2$.
+This proportionality shows that planes with higher Miller indices will diffract
+at higher values of $\theta$. \\
+since$(\frac{\lambda^2}{4a^2})$is constant for any pattern, we can write the following relationship for any
+two different planes: 
+$$\frac{sin^2\theta_1}{sin^2\theta_2}=\frac{(\frac{\lambda^2}{4a^2})(h^2_1+k^2_1+l^2_1)}{(\frac{\lambda^2}{4a^2})(h^2_2+k^2_2+l^2_2)}$$0R$$\frac{sin^2\theta_1}{sin^2\theta_2}=\frac{(h^2_1+k^2_1+l^2_1)}{(h^2_2+k^2_2+l^2_2)}$$
+The ratio of $2sin\theta$ values scales with the ratio of $ h^2+ k^2 +l^2$values.
+In cubic systems, the first XRD peak in the XRD pattern will be due to diffraction from planes with the lowest Miller indices, which interestingly enough are the close packed planes.\\ (i.e:simple cubic,(100),$ h^2+ k^2 +l^2=1$; body-centered cubic, (110)$ h^2+ k^2 +l^2=2$ and face-centered cubic, (111)$ h^2+ k^2 +l^2=3$)\\
+Since h, k, and l are always integers, we can obtain $ h^2+ k^2 +l^2$ values by dividing the
+$2 sin \theta$ values for the different XRD peaks with the minimum one in the pattern (i.e., the
+$2 sin \theta$ value from the first XRD peak) and multiplying that ratio by the proper integer(either 1, 2 or 3). This should yield a list of integers that represent the various $ h^2+ k^2 +l^2$ values. Identify the correct Bravais lattice by recognizing the sequence of allowed reflections for cubic lattices.\\
+(i.e., the sequence of allowed peaks written in terms of the quadratic form of the Miller indices).\\
+
+
+
+Primitive \qquad \qquad $ h^2+ k^2 +l^2$ = 1,2,3,4,5,6,8,9,10,11,12,13,14,16…\\ 
+Body-centered\qquad  $ h^2+ k^2 +l^2$= 2,4,6,8,10,12,14,16… \\
+Face-centered  \qquad  $ h^2+ k^2 +l^2$ = 3,4,8,11,12,16,19,20,24,27,32… \\
+Diamond-cubic \qquad $ h^2+ k^2 +l^2$= 3,8,11,16,19,24,27,32… \\
+
+
+
+The lattice parameters can be calculated from:
+$$sin^2\theta=(\frac{\lambda^2}{4a^2})(h^2+ k^2 +l^2)$$
+which can be re-written as:
+$$a^2=\frac{\lambda^2}{4sin^2\theta}(h^2+ k^2 +l^2)$$ OR$$
+\frac{\lambda}{2sin\theta}\sqrt{(h^2+ k^2 +l^2)}$$
+
+\section*{Observation}
+\begin{table}[h!]
+\centering
+
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|}
+\hline
+\begin{tabular}[c]{@{}l@{}}Peak \\   No.\end{tabular} & \multicolumn{1}{l|}{2$\theta$} & \multicolumn{1}{l|}{$\sin^2\theta$} & \multicolumn{1}{l|}{$\frac{1\times\sin^2\theta}{\sin^2\theta_{\text{min}}}$} & \multicolumn{1}{l|}{$\frac{2\times\sin^2\theta}{\sin^2\theta_{\text{min}}}$} & \multicolumn{1}{l|}{$\frac{3\times\sin^2\theta}{\sin^2\theta_{\text{min}}}$} & \multicolumn{1}{l|}{$h^2 + k^2 + l^2$} & \multicolumn{1}{l|}{$hkl$} & \multicolumn{1}{l|}{a($\AA$)} \\ \hline
+1                                                     & 38.43                          & 0.1083                              & 1.000                                                                        & 2.000                                                        & 3.000                                                        & 3                                      & 111                        & 4.0538                           \\ \hline
+2                                                     & 44.67                          & 0.1444                              & 1.333                                                                        & 2.667                                                        & 4.000                                                        & 4                                      & 200                        & 4.0539                           \\ \hline
+3                                                     & 65.02                          & 0.2888                              & 2.667                                                                        & 5.333                                                        & 8.000                                                        & 8                                      & 220                        & 4.0538                           \\ \hline
+4                                                     & 78.13                          & 0.3972                              & 3.667                                                                        & 7.333                                                        & 11.000                                                       & 11                                     & 311                        & 4.0538                           \\ \hline
+5                                                     & 82.33                          & 0.4333                              & 4.000                                                                        & 8.000                                                        & 12.000                                                       & 12                                     & 222                        & 4.0538                           \\ \hline
+6                                                     & 98.93                          & 0.5776                              & 5.333                                                                        & 10.665                                                       & 15.998                                                       & 16                                     & 400                        & 4.0541                           \\ \hline
+7                                                     & 111.83                         & 0.6859                              & 6.333                                                                        & 12.665                                                       & 18.998                                                       & 19                                     & 331                        & 4.0540                           \\ \hline
+8                                                     & 116.36                         & 0.7220                              & 6.666                                                                        & 13.331                                                       & 19.997                                                       & 20                                     & 420                        & 4.0541                           \\ \hline
+\end{tabular}
+\end{table}
+
+
+\begin{table}[h!]
+\centering
+
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline
+\multicolumn{1}{|l|}{\begin{tabular}[c]{@{}l@{}}Peak \\ No.\end{tabular}} & \multicolumn{1}{l|}{2$\theta$} & \multicolumn{1}{l|}{$\sin^2\theta$} & \multicolumn{1}{l|}{$\frac{\sin^2\theta}{2}$} & \multicolumn{1}{l|}{$\frac{\sin^2\theta}{3}$} & \multicolumn{1}{l|}{$\frac{\sin^2\theta}{4}$} & \multicolumn{1}{l|}{$\frac{\sin^2\theta}{5}$} & \multicolumn{1}{l|}{$\frac{\sin^2\theta}{6}$} & \multicolumn{1}{l|}{$\frac{\sin^2\theta}{8}$} \\ \hline
+1                                                                         & 38.43                          & 0.1083                              & 0.0542                                        & 0.0361                                        & 0.0271                                        & 0.0217                                        & 0.0181                                        & 0.0135                                        \\ \hline
+2                                                                         & 44.67                          & 0.1444                              & 0.0722                                        & 0.0481                                        & 0.0361                                        & 0.0289                                        & 0.0241                                        & 0.0181                                        \\ \hline
+3                                                                         & 65.02                          & 0.2888                              & 0.1444                                        & 0.0963                                        & 0.0722                                        & 0.0578                                        & 0.0481                                        & 0.0361                                        \\ \hline
+4                                                                         & 78.13                          & 0.3972                              & 0.1986                                        & 0.1324                                        & 0.0993                                        & 0.0794                                        & 0.0662                                        & 0.0496                                        \\ \hline
+5                                                                         & 82.33                          & 0.4333                              & 0.2166                                        & 0.1444                                        & 0.1083                                        & 0.0867                                        & 0.0722                                        & 0.0542                                        \\ \hline
+6                                                                         & 98.83                          & 0.5776                              & 0.2888                                        & 0.1925                                        & 0.1444                                        & 0.1155                                        & 0.0963                                        & 0.0722                                        \\ \hline
+7                                                                         & 111.83                         & 0.6859                              & 0.3430                                        & 0.2286                                        & 0.1715                                        & 0.1372                                        & 0.1143                                        & 0.0857                                        \\ \hline
+8                                                                         & 116.36                         & 0.7220                              & 0.3610                                        & 0.2407                                        & 0.1805                                        & 0.1444                                        & 0.1203                                        & 0.0903                                        \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+\centering
+
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\multicolumn{1}{|l|}{\begin{tabular}[c]{@{}l@{}}Peak\\ No.\end{tabular}} & \multicolumn{1}{l|}{$2\theta$} & \multicolumn{1}{l|}{$\sin^2\theta$} & \multicolumn{1}{l|}{$\frac{\sin^2\theta}{K}$} & \multicolumn{1}{l|}{$h^2 + k^2 + l^2$} & \multicolumn{1}{l|}{$hkl$} \\ \hline
+1                                                                        & 38.43                          & 0.1083                              & 3.000                                         & 3                                      & 111                        \\ \hline
+2                                                                        & 44.67                          & 0.1444                              & 4.000                                         & 4                                      & 200                        \\ \hline
+3                                                                        & 65.02                          & 0.2888                              & 8.001                                         & 8                                      & 220                        \\ \hline
+4                                                                        & 78.13                          & 0.3972                              & 11.001                                        & 11                                     & 311                        \\ \hline
+5                                                                        & 82.33                          & 0.4333                              & 12.002                                        & 12                                     & 222                        \\ \hline
+6                                                                        & 98.93                          & 0.5776                              & 16.000                                        & 16                                     & 400                        \\ \hline
+7                                                                        & 111.8                          & 0.6859                              & 19.001                                        & 19                                     & 331                        \\ \hline
+8                                                                        & 116.36                         & 0.7220                              & 20.000                                        & 20                                     & 420                        \\ \hline
+\end{tabular}
+\end{table}
+\section*{Result}
+Bravais lattice is Face-Centered Cubic
+\chapter{Spectrometer- wavelength of Sodium D1 and D2 lines}
+\begin{center}
+    \LARGE
+     \textbf{Date - 08-07-2024}
+\end{center}
+\section*{Aim}
+To find the wavelength of $D_1$ $D_2$ spectral lines of sodium. 
+\section*{Apparatus}
+Spectrometer, grating, telescope, sodium vapour lamp with power supply.
+\section*{Principle}
+The sodium spectrum dominated by the bright doubled known as the sodium D lines at 589.0 and 589.6 nm. Using an appropriate diffraction grating the wavelength of these two lines can be experimentally founded.
+\subsection*{Diffraction Grating}
+An arrangement consisting of a large number of parallel slits of same width and separated by equal opaque spaces is known as diffraction grating. It is usually made by ruling equidistant, extremely close line grooves with a diamond point on optically plane glass plate.Let a parallel beam of light of wavelength $\lambda$ coming from illuminated slit fall normally on a plane transmission diffraction grating placed with its lines parallel to the slit. Let the transmitted light be observed through a telescope which rotate be found to form at the focal plane of telescope, a number of primary maxima on either side of central maximum. If $\theta$ is the angle of diffraction of primary maximum and 'N' is the number of lines ruled per centimeter ruled on the grating then,\\
+
+    $$N = \frac{\sin{\theta}}{n\lambda}  \hspace{4cm}(1)$$
+    $$\lambda = \frac{\sin{\theta}}{n\lambda_1} \hspace{4.2cm}(2)$$
+\newpage
+The number of rulings per cm (N) of is determined from equation (1). For 'N' parallel slits each with width 'a' separated by an opaque space 'b'. The quantity (a+b) is called grating element and $N = \frac{1}{(a+b)}$ is the number of slits per unit length. The various principle maxima are called orders.
+
+    $$(a+b)\sin{\theta} = \pm n\lambda$$
+    OR\\
+    $$n\lambda = \frac{sin{\theta}}{N}$$
+
+where,\\
+n = order of spectrum \\
+N = grating element = $\frac{1}{600 lines/mm}$
+\section*{Procedure}
+The axis of the telescope and that of the collimator must intercept the principal vertical axis of rotation of telescope. Both are arranged in a line and the image in the slit is forced on the vertical axis cross wire.\\
+Now the slit is rotated in its own plane till the spectral lines becomes very sharp and bright. Rotate the telescope to the left of direct image and adjust the line on the vertical cross wire for 1st order. Rotate the telescope further to obtain the second order spectrum and again the spectral line in the vertical cross wire and note the readings. Now rotate the telescope to the right of direct image and respect the above for both first and second order. Find out the difference of same kind $V_1$ from $V_1$ and $V_2$ from $V_2$ for the line the first and second order.\\
+\setstretch{2}
+\begin{center}
+    \includegraphics[scale=1.2]{images.png}\\
+    
+    Diagram : Grating Setup
+\end{center}
+\newpage
+\section*{Observation}
+N = 600 lines/mm\\
+\scalebox{0.8}{
+\begin{tabular}{|c|c|cccccc|cccc|}
+\hline
+\multirow{4}{*}{\textbf{No.}} & \multirow{4}{*}{\textbf{Vernier No.}} & \multicolumn{6}{c|}{\textbf{Readings of the diffracted ray}}                                                                                                                                         & \multicolumn{1}{c|}{\multirow{3}{*}{\textbf{$2\theta$}}} & \multicolumn{1}{c|}{\multirow{3}{*}{\textbf{$\theta$}}} & \multicolumn{1}{c|}{\multirow{3}{*}{\textbf{$\sin{\theta}$}}} & \multirow{3}{*}{\textbf{$\frac{\sin{\theta}}{N}$}} \\ \cline{3-8}
+                              &                                       & \multicolumn{6}{c|}{\textbf{Left}}                                                                                                                                                                   & \multicolumn{1}{c|}{}                               & \multicolumn{1}{c|}{}                               & \multicolumn{1}{c|}{}                                   &                                      \\ \cline{3-8}
+                              &                                       & \multicolumn{3}{c|}{\textbf{$D_1$}}                                                                            & \multicolumn{3}{c|}{\textbf{D_2}}                                                       & \multicolumn{1}{c|}{}                               & \multicolumn{1}{c|}{}                               & \multicolumn{1}{c|}{}                                   &                                      \\ \cline{3-12} 
+                              &                                       & \multicolumn{1}{c|}{\textbf{MSR}} & \multicolumn{1}{c|}{\textbf{VSR}} & \multicolumn{1}{c|}{\textbf{Total}} & \multicolumn{1}{c|}{\textbf{MSR}} & \multicolumn{1}{c|}{\textbf{VSR}} & \textbf{Total} & \multicolumn{4}{c|}{\textbf{$D_1$}}                                                                                                                                                                           \\ \hline
+\multirow{2}{*}{1}            & $1^{st}$                                   & \multicolumn{1}{c|}{338}          & \multicolumn{1}{c|}{20}           & \multicolumn{1}{c|}{338.32}         & \multicolumn{1}{c|}{338}          & \multicolumn{1}{c|}{23}           & 338.37         & \multicolumn{1}{c|}{41.68}                          & \multicolumn{1}{c|}{20.84}                          & \multicolumn{1}{c|}{0.321}                              & $5.35 \times 10^{-7}m$                                 \\ \cline{2-12} 
+                              & $2^{nd}$                                  & \multicolumn{1}{c|}{158}          & \multicolumn{1}{c|}{15}           & \multicolumn{1}{c|}{158.24}         & \multicolumn{1}{c|}{158}          & \multicolumn{1}{c|}{18}           & 158.29         & \multicolumn{1}{c|}{41.76}                          & \multicolumn{1}{c|}{20.88}                          & \multicolumn{1}{c|}{0.322}                              & $5.36 \times 10^{-7}m$                                 \\ \hline
+\multirow{3}{*}{}             & \multirow{3}{*}{}                     & \multicolumn{6}{c|}{\textbf{Right}}                                                                                                                                                                  & \multicolumn{1}{c|}{}                               & \multicolumn{1}{c|}{}                               & \multicolumn{1}{c|}{}                                   &                                      \\ \cline{3-12} 
+                              &                                       & \multicolumn{3}{c|}{\textbf{$D_1$}}                                                                            & \multicolumn{3}{c|}{\textbf{$D_2$}}                                                       & \multicolumn{1}{c|}{}                               & \multicolumn{1}{c|}{}                               & \multicolumn{1}{c|}{}                                   &                                      \\ \cline{3-12} 
+                              &                                       & \multicolumn{1}{c|}{\textbf{MSR}} & \multicolumn{1}{c|}{\textbf{VSR}} & \multicolumn{1}{c|}{\textbf{Total}} & \multicolumn{1}{c|}{\textbf{MSR}} & \multicolumn{1}{c|}{\textbf{VSR}} & \textbf{Total} & \multicolumn{4}{c|}{\textbf{$D_2$}}                                                                                                                                                                           \\ \hline
+\multirow{2}{*}{2}            & $1^{st}$                                   & \multicolumn{1}{c|}{20}           & \multicolumn{1}{c|}{0}            & \multicolumn{1}{c|}{380}            & \multicolumn{1}{c|}{20}           & \multicolumn{1}{c|}{20}           & 380.32         & \multicolumn{1}{c|}{41.95}                          & \multicolumn{1}{c|}{20.98}                          & \multicolumn{1}{c|}{0.323}                              & $5.383 \times 10^{-7}m$                               \\ \cline{2-12} 
+                              & $2^{nd}$                                   & \multicolumn{1}{c|}{200}          & \multicolumn{1}{c|}{0}            & \multicolumn{1}{c|}{200}            & \multicolumn{1}{c|}{200}          & \multicolumn{1}{c|}{15}           & 200.24         & \multicolumn{1}{c|}{41.95}                          & \multicolumn{1}{c|}{20.98}                          & \multicolumn{1}{c|}{0.323}                              & $5.383 \times 10^{-7}m$                                \\ \hline
+\end{tabular}
+}
+\section*{Result}
+Value of $D_1 = 5.35 \times 10^{-7}m$
+Value of $D_2 = 5.383\times 10^{-7}m$
+
+\end{document}

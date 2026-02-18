@@ -1,0 +1,644 @@
+\documentclass{report}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper, total={170mm,220mm}]{geometry}
+\usepackage{titlesec}
+\usepackage{multirow}
+\usepackage{graphicx}
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\centering}{\LARGE Experiment\hspace{0.2cm} \thechapter }{0 pt}{\Huge}
+  \titlespacing{\chapter}{0pt}{0pt}{8pt}  
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[RO,LE]{\thepage}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{#1}}
+\fancyhead[CO,CE]{\leftmark}
+\usepackage[framemethod=TikZ]{mdframed}
+
+\begin{document}
+\begin{titlepage}
+   \begin{center}
+       \vspace*{1cm}
+       \LARGE
+       \textbf{MARIAN COLLEGE KUTTIKANAM AUTONOMOUS}
+        
+       \vspace{1.5cm}
+       \includegraphics[]{marian-college-02.png}\\
+       \vspace{2.5cm}
+       \Large
+        LAB RECORD OF
+            
+       
+
+       \textbf{PHYSICS PRACTICAL}
+        \vspace{0.5 cm}
+       \vfill
+            
+       \begin{minipage}{14cm}
+       \begin{mdframed}[roundcorner=15pt]
+       \vspace{0.5cm}
+           Name \hspace{2.7cm}Sadasivan MJ\\
+           Semester \hspace{2cm}First Year\\
+           Branch \hspace{2.4cm}Integrated Master of Science in Physics\\
+           Register Number \hspace{0.1cm} 22IPH111\\
+        \end{mdframed}
+       \end{minipage}
+       
+        \vspace{1.5 cm}
+       \Large
+       \textbf{CERTIFICATE}\\
+       \vspace{.5 cm}
+       \textit{Certified that this is the bonafide record of the practical work done by Sadasivan MJ in the Physics practical during the year 2022-2023}
+    \vspace{2 cm}            
+  \begin{flushleft}
+      Teacher in Charge \hfill Head of the department
+  \end{flushleft}
+
+   \end{center}
+\end{titlepage}
+\tableofcontents
+
+\chapter{Field along the Axis a Circular Coil}
+\begin{center}
+    \LARGE
+     \textbf{Date - 01-02-2023}
+\end{center}
+
+\section*{Aim}
+\begin{enumerate}
+    \item To study the variation of the magnetic flux along the axis of a circular coil carrying a current.
+    \item To determine the horizontal component of the earth's magnetic flux density
+\end{enumerate}
+
+\section*{Apparatus}
+Universal type tangent galvanometer, battery (2 V), ammeter (1-5 A), commutator, rheostat, key, etc.
+The universal type tangent galvanometer (figure 1) consists of a circular coil wound on a brass frame with radius about 10 cm and turns 5, 10, 50 etc. The coil is arranged vertically on a wooden platform provided with a scale. A compass box is placed on the wooden platform centre of the coil can be measured using the scale attached
+
+\begin{center}
+    \includegraphics[scale=0.1]{fig/bh/figure1.png}
+\end{center}
+
+\section*{Principle}
+When a current $I$ is passed through a circular coil of radius $r$ with $N$ turns, the magnetic flux density on the axis at a distance $x$ from the centre of the coil
+$$B=\frac{\mu_0 N r^2 I}{2(r^2+x^2)^ {\frac{3}{2}}}$$
+\begin{center}
+    \includegraphics[scale=0.1]{fig/bh/wiremag.png}
+\end{center}
+This acts perpendicular to the horizontal component of the earths magnetic flux density $B_H$ so that $$B = B_Htan \theta$$
+Where $\theta$ is the deflection of the compass needle.
+\begin{center}
+    \includegraphics[scale=0.7]{fig/bh.jpg}
+\end{center}
+
+
+Thus, the flux density is proportional to $tan\theta$ and a plot between $x$ versus $tan\theta$ will be shown in Figure 2. Combining Eqs(1) and (2), the horizontal component of the earth's magnetic flux density
+$$B_H = \frac{\mu_0}{2} \frac{Nr^2I}{(r^2+x^2)^{\frac{3}{2}}tan\theta}$$
+
+\begin{center}
+    \includegraphics[scale=0.1]{fig/bh/fig2.png}\\
+    Figure 2
+\end{center}
+
+\section*{Procedure}
+The magnetic meridian is drawn on a horizontal table using the compass needle. The coil is fixed at the middle of the wooden platform at the zero position. The apparatus is placed with the vertical plane of the coil parallel to the magnetic meridian.
+The compass box is placed at the centre of the coil on the wooden platform with 90-90 marking are parallel to the vertical plane of the coil. Then the apparatus as a whole is rotated such that the aluminium pointer reads 09-0. Now the vertical plane of the coil will be parallel to the magnetic meridian and the wooden platform is along the east-west direction.
+The coil is connected in series with battery (E), key(K), rheostat(Rh) and ammeter(A) through the commutator(C) as shown in figure 3 without disturbing the initial arrangement
+
+\begin{center}
+    \includegraphics[scale=0.1]{fig/bh/circularcoil.png}\\
+    Figure 3
+\end{center}
+
+\subsection*{Variation of magnetic flux}
+The circuit is closed. By adjusting the rheostat, a current I is passed through the coil such that the deflections is just below $60^o$. The deflection of the pointer is noted as readings(1) and (2). The current through the coil is reversed by using the commutator and the deflections are again noted readings (3) and (4). The mean values of deflection is calculated as $\theta$. Note that the compass needle should be such that 90-90 marking is parallel to the magnetic meridian. The compass box is shifted towards east along the axis of the coil and at distances $x = 2 cm$,$4cm$ etc. the mean deflections are noted for each positions as before upto $30^o$. The experiment is repeated for the other side (west) of the coil and the mean $\theta$ is calculated. A graph is plotted with x along the x-axis and $tan\theta$ along y axis which will be as shown in figure 2.
+
+\subsection*{Determination of $B_H$}
+The compass box is placed (with 90-90 marking parallel to the magnetic meridian) at a distance $x = 5 cm$ along the axis in the east side of the coil. the current is adjusted such that the deflection is about $60^o$. the ammeter reading I and the deflection of the pointer are noted (readings (1) and (2)). The direction of current through the coil is reversed by using the commutator and the deflection is noted [as readings (3) and (4)]. The compass box is then placed in the west side at the same distance on the axis of the coil and the deflections are noted as before [readings (5), (6), (7) and (8)]. From these readings the mean deflection $\theta$ is found. The number of turns $N$ and the radius of the coil $r$ found. The value of $B_H$ is calculated using Equation (3) and mean value is found.
+
+ \section*{Observation}
+ Number of turns of coil N = 20 for plotting variation of magnetic flux and 100 for finding horizontal component of $B_H$
+ Radius of the circular coil r = 7 cm = $7 \times 10^{-2} m$
+
+ \subsection*{To study the variation of magnetic flux density along the axis}
+
+
+% Please add the following required packages to your document preamble:
+% \usepackage{multirow}
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|llllllllllll|}
+\hline
+\multicolumn{1}{|c|}{\multirow{3}{*}{Distance}} & \multicolumn{12}{c|}{Angle of   deflection(degrees)}                                                                                                                                                                                                                                                                                                    \\ \cline{2-13} 
+\multicolumn{1}{|c|}{}                          & \multicolumn{6}{c|}{Compass box east of   the coil}                                                                                                                         & \multicolumn{6}{c|}{Compass box west of the coil}                                                                                                                          \\ \cline{2-13} 
+\multicolumn{1}{|c|}{}                          & \multicolumn{1}{c|}{1}  & \multicolumn{1}{c|}{2}    & \multicolumn{1}{c|}{3}  & \multicolumn{1}{c|}{4}  & \multicolumn{1}{c|}{Mean $\theta$} & \multicolumn{1}{c|}{tan $\theta$} & \multicolumn{1}{c|}{1}  & \multicolumn{1}{c|}{2}    & \multicolumn{1}{c|}{3}  & \multicolumn{1}{c|}{4}  & \multicolumn{1}{c|}{Mean $\theta$} & \multicolumn{1}{c|}{tan $\theta$} \\ \hline
+0                                               & \multicolumn{1}{l|}{50} & \multicolumn{1}{l|}{48.5} & \multicolumn{1}{l|}{45} & \multicolumn{1}{l|}{46} & \multicolumn{1}{l|}{0.826825}   & \multicolumn{1}{l|}{1.086487}  & \multicolumn{1}{l|}{50} & \multicolumn{1}{l|}{48.5} & \multicolumn{1}{l|}{45} & \multicolumn{1}{l|}{46} & \multicolumn{1}{l|}{0.826825}   & 1.086487                       \\ \hline
+0.02                                            & \multicolumn{1}{l|}{45} & \multicolumn{1}{l|}{43}   & \multicolumn{1}{l|}{42} & \multicolumn{1}{l|}{43} & \multicolumn{1}{l|}{0.754833}   & \multicolumn{1}{l|}{0.940664}  & \multicolumn{1}{l|}{45} & \multicolumn{1}{l|}{43}   & \multicolumn{1}{l|}{44} & \multicolumn{1}{l|}{43} & \multicolumn{1}{l|}{0.763559}   & 0.957249                       \\ \hline
+0.04                                            & \multicolumn{1}{l|}{35} & \multicolumn{1}{l|}{37}   & \multicolumn{1}{l|}{35} & \multicolumn{1}{l|}{33} & \multicolumn{1}{l|}{0.610847}   & \multicolumn{1}{l|}{0.700181}  & \multicolumn{1}{l|}{35} & \multicolumn{1}{l|}{37}   & \multicolumn{1}{l|}{37} & \multicolumn{1}{l|}{35} & \multicolumn{1}{l|}{0.6283}     & 0.726514                       \\ \hline
+0.06                                            & \multicolumn{1}{l|}{26} & \multicolumn{1}{l|}{28}   & \multicolumn{1}{l|}{20} & \multicolumn{1}{l|}{18} & \multicolumn{1}{l|}{0.401414}   & \multicolumn{1}{l|}{0.424461}  & \multicolumn{1}{l|}{25} & \multicolumn{1}{l|}{27}   & \multicolumn{1}{l|}{25} & \multicolumn{1}{l|}{26} & \multicolumn{1}{l|}{0.449409}   & 0.482326                       \\ \hline
+0.08                                            & \multicolumn{1}{l|}{17} & \multicolumn{1}{l|}{16}   & \multicolumn{1}{l|}{17} & \multicolumn{1}{l|}{20} & \multicolumn{1}{l|}{0.305424}   & \multicolumn{1}{l|}{0.315289}  & \multicolumn{1}{l|}{20} & \multicolumn{1}{l|}{17}   & \multicolumn{1}{l|}{17} & \multicolumn{1}{l|}{20} & \multicolumn{1}{l|}{0.322876}   & 0.334585                       \\ \hline
+0.1                                             & \multicolumn{1}{l|}{12} & \multicolumn{1}{l|}{16}   & \multicolumn{1}{l|}{10} & \multicolumn{1}{l|}{12} & \multicolumn{1}{l|}{0.21816}    & \multicolumn{1}{l|}{0.221688}  & \multicolumn{1}{l|}{11} & \multicolumn{1}{l|}{13}   & \multicolumn{1}{l|}{13} & \multicolumn{1}{l|}{11} & \multicolumn{1}{l|}{0.209433}   & 0.21255                        \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{center}
+    \includegraphics[scale=0.5]{fig/magflux.png}
+\end{center}
+
+\subsection*{To find $B_H$}
+
+% Please add the following required packages to your document preamble:
+% \usepackage{multirow}
+\begin{table}[h]
+\begin{tabular}{|l|l|l|lllllllll|l|}
+\hline
+\multirow{3}{*}{Sl no} & \multicolumn{1}{c|}{\multirow{3}{*}{\begin{tabular}[c]{@{}c@{}}Distance\\ (m)\end{tabular}}} & \multicolumn{1}{c|}{\multirow{3}{*}{\begin{tabular}[c]{@{}c@{}}Current thruogh the coil\\ (A)\end{tabular}}} & \multicolumn{9}{c|}{Angle of deflection}                                                                                                                                                                                                                                                                          & \multicolumn{1}{c|}{\multirow{3}{*}{\begin{tabular}[c]{@{}c@{}}Bh \\ (Tesla)\end{tabular}}} \\ \cline{4-12}
+                       & \multicolumn{1}{c|}{}                                                                        & \multicolumn{1}{c|}{}                                                                                        & \multicolumn{4}{c|}{East}                                                                             & \multicolumn{4}{c|}{west}                                                                               & \multicolumn{1}{c|}{\multirow{2}{*}{\begin{tabular}[c]{@{}c@{}}Mean \\ (radians)\end{tabular}}} & \multicolumn{1}{c|}{}                                                                       \\ \cline{4-11}
+                       & \multicolumn{1}{c|}{}                                                                        & \multicolumn{1}{c|}{}                                                                                        & \multicolumn{1}{l|}{1}  & \multicolumn{1}{l|}{2}  & \multicolumn{1}{l|}{3}  & \multicolumn{1}{l|}{4}  & \multicolumn{1}{l|}{5}    & \multicolumn{1}{l|}{6}  & \multicolumn{1}{l|}{7}  & \multicolumn{1}{l|}{8}  & \multicolumn{1}{c|}{}                                                                           & \multicolumn{1}{c|}{}                                                                       \\ \hline
+1                      & 0.05                                                                                         & 0.095                                                                                                        & \multicolumn{1}{l|}{45} & \multicolumn{1}{l|}{46} & \multicolumn{1}{l|}{50} & \multicolumn{1}{l|}{51} & \multicolumn{1}{l|}{45}   & \multicolumn{1}{l|}{48} & \multicolumn{1}{l|}{55} & \multicolumn{1}{l|}{56} & 0.863913                                                                                        & $3.92 \times 10^{-05}$                                                                                    \\ \hline
+2                      & 0.05                                                                                         & 0.08                                                                                                         & \multicolumn{1}{l|}{43} & \multicolumn{1}{l|}{44} & \multicolumn{1}{l|}{46} & \multicolumn{1}{l|}{45} & \multicolumn{1}{l|}{44}   & \multicolumn{1}{l|}{43} & \multicolumn{1}{l|}{50} & \multicolumn{1}{l|}{49} & 0.794101                                                                                        & $3.8\times10^{-05}$                                                                                     \\ \hline
+3                      & 0.05                                                                                         & 0.065                                                                                                        & \multicolumn{1}{l|}{43} & \multicolumn{1}{l|}{39} & \multicolumn{1}{l|}{41} & \multicolumn{1}{l|}{41} & \multicolumn{1}{l|}{40}   & \multicolumn{1}{l|}{39} & \multicolumn{1}{l|}{45} & \multicolumn{1}{l|}{44} & 0.72429                                                                                         & $3.55 \times 10^{-05}$                                                                                    \\ \hline
+4                      & 0.05                                                                                         & 0.05                                                                                                         & \multicolumn{1}{l|}{30} & \multicolumn{1}{l|}{32} & \multicolumn{1}{l|}{31} & \multicolumn{1}{l|}{30} & \multicolumn{1}{l|}{35.5} & \multicolumn{1}{l|}{36} & \multicolumn{1}{l|}{36} & \multicolumn{1}{l|}{34} & 0.577032                                                                                        & $3.71\times10^{-05}$                                                                                    \\ \hline
+\end{tabular}
+\end{table}
+\noindent
+Mean value of the horizontal component of the earths magnetic flux density = 3.74871 $10^{-05}$ T
+
+\section*{Result}
+The variation of the magnetic flux density align the axis of the circular coil is studied.
+Horizontal component of the earth's magnetic flux density ($B_H$) = 3.74871 $10^{-05}$ T
+
+\chapter{Norton Theorem}
+\begin{center}
+    \LARGE
+     \textbf{Date - 13-06-2023}
+\end{center}
+
+\section*{Aim}
+To verify Norton's Theorem
+\section*{APPARATUS}
+Resistance boxes, 6V battery, ammeter
+\section*{Principle}
+Norton's theorem replaces the network by an equivalent constant current source and a parallel resistance the theorem may be stated as ``Any two - terminal network containing voltage sources and resistances when viewed from its output terminal is equivalent to a constant current source ($I_S$) with  a parallel resistance $R_N$". $I_S$ is the short-circuit current through the output terminals AB when they are short circuited and $R_N$ is the resistance across the output terminals AB when the voltage sources are replaced with their internal resistances.\\ \\
+Consider the circuit shown in figure 4.
+\begin{center}
+    \includegraphics[scale = 0.1]{fig/norton/norton-complex.png}\\
+    figure 4
+\end{center}
+It is assumed that the battery has negligible internal resistance.\\
+Total resistance when AB is shunted R = $R_1 + \frac{R_2R_3}{R_2+R_3}$\\
+Circuit current I = $\frac{E}{R} = \frac{E}{R_1+\frac{R_2R_3}{R_2+R+3}}$\\
+Short circuit current through the output terminals AB, $I_S = \frac{IR_2}{R_2+R_3}$\\
+i.e $I_S = \frac{E(R_2+R_3)}{R_1(R_2+R_3)+R_2R_3}$\\
+
+The Norton's parallel resistance $R_N$ is the resistance across AB When it is open circuited and the battery is shorted.
+$$R_N = R_3 + \frac{R_1R_2}{R_1+R_2}$$
+Norton's equivalent circuit is shown in 
+\begin{center}
+    \includegraphics[scale = 0.1]{fig/norton/norton-eq.png}
+\end{center}
+From Fig
+Load current 
+$$I_L = \frac{I_SR_N}{R_N +E_L}$$
+
+\section*{Procedure}
+Connections are made as in fig $R_1,R_2$ and $R_3$ are adjusted to suitable values and they are kept constant. An ammeter is connected to measure current. The circuit is switched on. The load resistance $R_L$ is varied from zero to higher values and each time, the load current $I_L$ is obtained using ammeter.The calculated load current is obtained using the above equations. It is found that the calculated and measured load current are identical thus verifying Norton's theorem. The experiment may be repeated by changing the values of $R_1,R_2$ and $R_3$.
+
+\section*{Observation}
+E = 6 volts, $R_1 = 20 \Omega$, $R_2 = 20\Omega$, $R_3 = 20\Omega$
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\multicolumn{1}{|c|}{\begin{tabular}[c]{@{}c@{}}Load\\ Resistance\\ ($\Omega$)\end{tabular}} & \multicolumn{1}{c|}{\begin{tabular}[c]{@{}c@{}}Load Current \\ Measured\\ (mA)\end{tabular}} & \multicolumn{1}{c|}{\begin{tabular}[c]{@{}c@{}}Load current \\ calculated \\ (mA)\end{tabular}} \\ \hline
+0                                                                               & 100                                                                                          & 100                                                                                             \\ \hline
+50                                                                              & 37                                                                                           & 37.5                                                                                            \\ \hline
+100                                                                             & 24                                                                                           & 23.1                                                                                            \\ \hline
+200                                                                             & 12                                                                                           & 13                                                                                              \\ \hline
+300                                                                             & 9                                                                                            & 9.1                                                                                             \\ \hline
+400                                                                             & 7                                                                                            & 7                                                                                               \\ \hline
+500                                                                             & 5.4                                                                                          & 5.7                                                                                             \\ \hline
+600                                                                             & 4.6                                                                                          & 4.8                                                                                             \\ \hline
+700                                                                             & 4                                                                                            & 4.1                                                                                             \\ \hline
+800                                                                             & 3.4                                                                                          & 3.6                                                                                             \\ \hline
+900                                                                             & 3                                                                                            & 3.2                                                                                             \\ \hline
+1000                                                                            & 2.6                                                                                          & 2.9                                                                                             \\ \hline
+\end{tabular}
+\end{table}
+
+\section*{Result}
+Norton's Theorem is verified
+
+\chapter{Verification of Thevenin's Theorem}
+\begin{center}
+    \LARGE
+     \textbf{Date - 13-06-2023}
+\end{center}
+
+\section*{Aim}
+To verify Thevenin's theorem.
+
+\section*{Apparatus}
+Resistance boxes, 6V battery, ammeter.
+
+
+\section*{Principle}
+Thevenin's theorem states that any two terminal linear network with output terminals AB can be replaced by a voltage source ($V_{th}$) in series with a resistance ($R_{th}$), where ($V_{th}$) is open circuit voltage across the terminals AB and $R_{th}$, the resistance across the terminals AB when it is open circuited and the voltage sources are replaced by their internal resistance.
+Consider the circuit shown in figure. 
+\begin{center}
+    \includegraphics[scale = 0.1]{fig/thevenin/thevenin-complex.png}
+\end{center}
+It is assumed that the battery has negligible internal resistance.
+
+To find the Thevenin's open circuit voltage $V_{th}$, remove the load $R_L$.\\
+$$ V_{TH} = Voltage\ across\ R_2 = {\frac{E R_2}{R_1 + R_2}} $$\\
+
+To find the Thevenin's series resistance, short the battery and the resistance is measured across AB when $R_L$ is removed. 
+$$ R_{th}  = {\frac{R_1 R_2}{R_1 +R_2}} + R_3$$
+
+Thevenin's equivalent circuit is shown in figure.
+\begin{center}
+    \includegraphics[scale = 0.1]{fig/thevenin/thevenin-eq.png}
+\end{center}
+
+\section*{Procedure}
+Connections are made as shown in figure. Suitable values of $R_1$, $R_2$ and $R_3$ are chosen, say $R_1$ = $R_2$ = $R_3$ = $1000 {\Omega}$. The circuit is switched on. The load resistance $R_L$ is varied from zero to higher values. Each time the load current $I_L$ is noted from the ammeter.\\
+
+The load current is also calculated using equations. It is found that the measured and calculated load currents are identical, thus verifying Thevenin's theorem. The experiment maybe repeated by changing the values of $R_1$, $R_2$ and $R_3$.
+
+\section*{Observation}
+E = 6 volts, $R_1$ = $R_2$ = $R_3$ = $60{\Omega}$
+  
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\multicolumn{1}{|c|}{Load Resistance} & \multicolumn{1}{c|}{Measured Load current} & \multicolumn{1}{c|}{Calculated load current} \\ \hline
+0                                     & 100                                        & 100                                          \\ \hline
+50                                    & 37                                         & 37.5                                         \\ \hline
+100                                   & 24                                         & 23.07692308                                  \\ \hline
+200                                   & 12                                         & 13.04347826                                  \\ \hline
+300                                   & 9                                          & 9.090909091                                  \\ \hline
+400                                   & 7                                          & 6.976744186                                  \\ \hline
+500                                   & 5.4                                        & 5.660377358                                  \\ \hline
+600                                   & 4.6                                        & 4.761904762                                  \\ \hline
+700                                   & 4                                          & 4.109589041                                  \\ \hline
+800                                   & 3.4                                        & 3.614457831                                  \\ \hline
+900                                   & 3                                          & 3.225806452                                  \\ \hline
+1000                                  & 2.6                                        & 2.912621359                                  \\ \hline
+\end{tabular}
+\end{table}
+
+
+
+\section*{Result}
+ Thevenin's theorem is verified 
+
+
+\chapter{Conversion of Galvanometer into a Voltmeter}
+\begin{center}
+    \LARGE
+     \textbf{Date - 13-06-2023}
+\end{center}
+
+\section*{Aim}
+\begin{enumerate}
+    \item To determine the resistance and figure of merit for current or current sensitivity of a pointer type galvanometer.
+\end{enumerate}
+
+\section*{Apparatus}
+Accumulator, 3 resistance boxes, Pointer type Galvanometer, Commutator etc.
+
+\section*{Principle}
+Current sensitivity of a pointer type galvanometer is the current required to deflect the pointer through one division on the galvanometer scale.
+Let two resistance boxes r1 and R2 be connected in series with an accumulator of e.m.f E volts as shown in the figure
+%Figure
+Current in the circuit = $\frac{E}{(r_1 + R_2)}$.\\
+Potential difference across the terminals of $r_1 = \frac{Er_1}{(r_1 + R_2) }$.
+This potential difference is applied across the terminals of the pointer type galvanometer of resistance G.
+Current through the galvanometer = $\frac{E}{r_1 + R_2} \cdot \frac{r_1}{r_1 + R_2}$.
+When the pointer type galvanometer is used $r_1$ will not be small compared to G. Hence the total resistance in the galvanometer circuit is $(r_1 + G)$.
+Due to this current, let d be the steady deflection produced in the galvanometer.
+Then $\frac{E}{r_1 + R_2} \cdot \frac{r_1}{r_1 + G} = K d$.\\
+Where K is the current sensitivity of the galvanometer.
+$ K = \frac{E}{r_1 + R_2} \cdot \frac{r_1}{r_1 + G} \frac{1}{d}$.\\
+A galvanometer may be converted into a voltmeter by connecting a high resistance in series with it. Let X be this resistance. Then if K is the current sensitivity of the galvanometer.
+$K(X+G) = 1 mv / sd = \frac{1}{1000}volt$
+Knowing K and G, X may be calculated. This resistance is connected in series with the galvanometer. The galvanometer is thus converted into a voltmeter to read 1mv/sd
+\begin{center}
+    \includegraphics[scale=0.3]{galv1.jpg}
+\end{center}
+
+\section*{Conversion of Galvanometer into Voltmeter}
+\subsection*{To find G and K of the Galvanometer}
+\subsubsection*{Procedure}
+Connections are made as in figure. G represents the pointer type galvanometer. No resistance is included in the resistance box $R_3$. (i.e $R_3 = 0$). Resistances are included in $r_1$ and $R_2$. The value of the resistance in $r_1$ and $(r_1 + R_2)$  are adjusted to get an appreciable deflection in the galvanometer. The circuit is closed and deflection (d) in the galvanometer is noted. Resistances are inserted in $R_3$ so that the deflection is reduced to half the original value. This resistance in $R_3$ gives the resistance of the galvanometer. Then the plugs in $R_3$ are replaced so that again $R_3 = 0$. Using commutator, the current is reversed to get the deflection in the opposite direction this deflection is also noted. The mean deflection d is determined. As before resistance are introduced in $R_3$ and the resistance of the galvanometer is again found out. Let the mean of the two resistances thus determined be G. This gives the resistance of the galvanometer.
+The value of $\frac{r_1}{(r_1 + G)d}$ is also calculated.\\
+The experiment is repeated for different values of $r_1$. always keeping ($r_1 + R_2$) = constant. The mean value of G and $\frac{r_1}{(r_1 + G)d}$ are determined. Hence the current sensitivity (K) is calculated.
+
+\subsection*{To calculate X ( Convert galvanometer into voltmeter to read 1 mv per sd}
+ $K(X+G) = \frac{1}{1000}$\\
+ Knowing K and G, X is calculated. This resistance X is inserted in a box connected in series with the pointer type galvanometer. The pointer type galvanometer is thus converted into a milli-voltmeter to read 1 mv/s.d.
+ 
+\section*{Observations}
+\subsection*{To determine G and K}
+$r_1 + R_2 = 1000$  ohms
+% Please add the following required packages to your document preamble:
+% \usepackage{multirow}
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l|l|lll|lll|l|}
+\hline
+\multicolumn{1}{|c|}{\multirow{2}{*}{r1}} & \multicolumn{1}{c|}{\multirow{2}{*}{R2}} & \multicolumn{3}{c|}{Steady deflection}                        & \multicolumn{3}{c|}{R3 = G for deflection   (Ohms)}           & \multicolumn{1}{c|}{\multirow{2}{*}{r1/(r1 + G)d}} \\ \cline{3-8}
+\multicolumn{1}{|c|}{}                    & \multicolumn{1}{c|}{}                    & \multicolumn{1}{l|}{Left} & \multicolumn{1}{l|}{Right} & Mean & \multicolumn{1}{l|}{Left} & \multicolumn{1}{l|}{Right} & Mean & \multicolumn{1}{c|}{}                              \\ \hline
+1                                         & 999                                      & \multicolumn{1}{l|}{10}   & \multicolumn{1}{l|}{10}    & 10   & \multicolumn{1}{l|}{50}   & \multicolumn{1}{l|}{50}    & 50   & 0.00196078                                         \\ \hline
+2                                         & 998                                      & \multicolumn{1}{l|}{12}   & \multicolumn{1}{l|}{12}    & 12   & \multicolumn{1}{l|}{50}   & \multicolumn{1}{l|}{50}    & 50   & 0.00320513                                         \\ \hline
+3                                         & 997                                      & \multicolumn{1}{l|}{20}   & \multicolumn{1}{l|}{20}    & 20   & \multicolumn{1}{l|}{50}   & \multicolumn{1}{l|}{50}    & 50   & 0.00283019                                         \\ \hline
+\end{tabular}
+\end{table}
+
+
+Mean G = 50 Ohms\\
+Mean $\frac{r_1}{(r_1 + G)d} = 0.002665367$\\
+EMF of the accumulator E = 2 volts\\
+Current sensitivity K = $\frac{E}{(r_1 + R_2)} \cdot \frac{r_1}{(r_1 + G)} \cdot \frac{1}{d} = 0.00000533$
+
+\subsection*{To convert the Galvanometer into Voltmeter}
+K(X+G) = $\frac{1}{1000}$ volt\\
+X = $\frac{1}{1000K} - G = -49.62481757 \ \Omega$
+
+\chapter{Solid Prism Refractive Index of the Material}
+\begin{center}
+    \LARGE
+     \textbf{Date - 13-06-2023}
+\end{center}
+
+\section*{Aim}
+To determine the angle of a solid prism and the angle of minimum deviation and hence to calculate the refractive index of the material of the prism.
+\section*{Apparatus}
+Spectrometer, solid prism, sodium vapour lamp, reading lens etc..
+
+\subsection*{Spectrometer}
+A spectrometer is an optical instrument used to study the spectra produced by a prism grating etc. The refractive index of the material of the prism or liquid, dispersive power wavelength of light, grating constant, optical constants etc can be determined by using it.
+
+A spectrometer consists of following parts :
+\begin{enumerate}
+    \item Collimator
+    \item Telescope
+    \item Prism table and
+    \item Vernier table
+\end{enumerate}
+
+\subsection*{Collimator}
+The collimator is an arrangement to produce a parallel beam of light. It consists of a tube sliding inside an another tube such that the length can be varied. An adjustable vertical slit (S) is attached at one end and at the other end, there is a convex lens called the collimating lens. The width and height of the slit can be adjusted by working the slit mount. The distance between the slit and the lens can be changed by using the wheel on the sliding tube. When source of light is placed close to the slit, which is at the focus of the lens, a parallel be light will emerge.
+
+%FIGURUURUUFFUFVUEUUFUEUFUUDUUEU
+
+\subsection*{The Telescope:}
+The telescope is an astronomical telescope with a focusing lens at one end and an eyepiece with fixed cross wires at the other end. The axis of the telescope and the collimator are in same horizontal plane. The telescope can be rotated about a central vertical axis, which independent of the rotation of the vernier table or the prism table. When a parallel beam of light coming out of a prism or grating the spectrum produced can be viewed through the telescope by focusing it using the wheel on it. A circular scale graduated in $0.5^o$ from 0 to $360^o$ is attached to the telescope. The telescope along with this scale can be rotated about the vertical axis and can be fixed by means of a ra screw $Z_1$. Fine adjustment of the telescope position can be made by means of the tangent screen $Z_2$ The position of the telescope can be read on the scale by using the vernier V, and V, an accuracy of one minute.
+
+\subsection*{Prism table}
+A prism table is a circular platform on which a prism (a grating or any other optical device) ma be placed. It consists of two parallel discs provided with three levelling screws P, Q. Rat bottom (or grating) clamp at the top. Parallel lines are marked on the prism table which parallel to the line PQ. The prism table can be rotated about a vertical axis, coinciding with the axis of rotation of the telescope. It can also be moved up or down and can be fixed at any desired height by mean of a long screw H.
+
+\subsection*{Vernier table}
+The vernier table is a circular disc on which the prism table can fixed. The vernier table can also be rotated about the same vertical axis and can be fixed by means of a radial screw Y.
+\begin{center}
+    \includegraphics[scale=0.1]{fig/spectrometer/spectr3.png}\\
+    Spectrometer
+\end{center}
+
+\section*{Principle}
+According to the prism formula, the refractive index of the material of the prism is given by
+\begin{center}
+    $ \mu= \frac{sin\frac{A+D}{2}}{sin\frac{A}{2}}$
+\end{center}
+where A is the angle of the prism and D is the angle of minimum deviation which can be
+determined using a spectrometer.
+
+\section*{Procedure}
+The preliminary adjustments of the spectrometer are made as explained before.
+The prism table is clamped at a suitable height. The prism ABC is placed on it such that
+To find the angle of the prism (A)
+1. The apex almost at the centre.
+2. The base BC of the prism towards the prism table clamp.
+3. The side AB of the prism is perpendicular to the parallel lines inscribed on the table. The prism table (or the vernier table) is rotated such that the edge A of the prism is diroo towards the collimator so that the light falls uniformly on both the faces. Now the reflect image of the slit can be seen from both of the faces. Clamp the vernier table in this positio Turn the telescope so that the reflected image from the first face (say AB) is viewed. Adjust in the field of view. Turn the telescope towards the second face (say AC) and view the image. The levelling screw (R) is worked so that the image is symmetrical in the field of view
+levelling screws P and Q of the prism table so that the reflected image of the slit is symmetric If necessary, turn the telescope towards the first face (and also the second face) and adjust screws till the reflected image from both the faces become symmetrical in the field of v
+
+
+\subsection*{To find the least count of the spectrometer}
+
+
+The value of one main scale (MSD) division and the number of division on the vernier s
+(VSD) are noted. Then the least count of the spectrometer vernier is
+
+\begin{center}
+   $LC= \frac{Value  of  MSD}{No.  of  divisions  VSD}$
+\end{center}
+
+is calculated. Usually
+
+\begin{center}
+    $LC=\frac{30min}{30}=1min$
+\end{center}
+
+Turn the telescope towards the first face of the prism viewing image of the slit and the vertical cross wire is made coincide with the fixed edge of the slit. Clamp the telescope by working radial screw Z, and the tangential screw $Z_2$. The main and the vernier scale readings of both the verniers are noted. Then the telescope reading is given by MSR + VSR x LC (in degrees Without disturbing the prism table or the vernier table turn the telescope towards the second face, repeat the experiment and the readings are taken as before. Then the difference between the readings of two faces for each vernier given 24. From this the average value of the angle of the prism is found as A (Figure 2).
+\begin{center}
+    \includegraphics[scale=0.1]{fig/spectrometer/sectr1.jpeg}\\
+    Figure 2
+\end{center}
+
+
+\subsection*{To determine the angle of minimum deviation:}
+
+The prism table is rotated till the base of the prism is parallel to the axis of the collimator Now the light incident on the face AB and emerges through the face AC. Look with eye the refracted image through the face AC and rotate the prism table in such a way that the refracted image moves towards the axial line of the collimator and then retraces (Figure 3).
+\begin{center}
+    \includegraphics[scale=0.1]{fig/spectrometer/sectr2.png}\\
+    Figure 3
+\end{center}
+%Gurrrr
+
+View the refracted image through the telescope. Width of the slit is made narrow as possible. Camp the vernier table and slightly rotate it by working the tangential screw of the collimator the prism table) on both sides where the refracted image is stationary. The cross wire of the scope is made coincide exactly on the retracing point of the image adjusting its radial and
+gential screws and the telescope readings corresponding two vernier are noted as refracted mage readings. Without disturbing the vernier table, the prism is removed. Turn the telescope new the direct image and the readings corresponding to the direct images on both verniers also noted. The difference between the refracted and the direct ray gives the angle of minimum deviation. The mean value of the angle of minimum deviation is found as D. The refractive index of the material of the prism is, then calculated using the formula:
+$$\mu=\frac{sin(\frac{A+B}{2})}{sin\frac{A}{2}}$$
+
+\section*{Observations}
+
+\subsection*{To find least count of the spectrometer}
+Value of main scale division on the rotating scale of the spectrometer=    
+No of divisions on the vernier = 30
+Least Count, $LC=\frac{1 MSD}{VSD} =0.016$
+
+
+\subsection*{To find the angle of the prism(A)}
+
+% Please add the following required packages to your document preamble:
+% \usepackage{multirow}
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l|lll|lll|}
+\hline
+\multicolumn{1}{|c|}{\multirow{2}{*}{Telescope   Reading}} & \multicolumn{3}{c|}{Vernier I}                                          & \multicolumn{3}{c|}{Vernier II}                                         \\ \cline{2-7} 
+\multicolumn{1}{|c|}{}                                     & \multicolumn{1}{l|}{MSR}   & \multicolumn{1}{l|}{VSR} & MSR +(VSR x LC) & \multicolumn{1}{l|}{MSR}  & \multicolumn{1}{l|}{VSR} & MSR + (VSR x LC) \\ \hline
+First Face x1                                              & \multicolumn{1}{l|}{225.5} & \multicolumn{1}{l|}{1}   & 225.516         & \multicolumn{1}{l|}{45.5} & \multicolumn{1}{l|}{1}   & 45.516           \\ \hline
+Second Face                                                & \multicolumn{1}{l|}{105}   & \multicolumn{1}{l|}{2}   & 105.032         & \multicolumn{1}{l|}{285}  & \multicolumn{1}{l|}{20}  & 285.32           \\ \hline
+Difference                                                 & \multicolumn{1}{l|}{}      & \multicolumn{1}{l|}{}    & 120.484         & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}    & 120.196          \\ \hline
+\end{tabular}
+\end{table}
+\noindent
+2A = 120.34\\
+The angle of prism (A)= 60.17 degree
+
+\subsection*{To find the angle of minimum deviation(D)}
+% Please add the following required packages to your document preamble:
+% \usepackage{multirow}
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l|lll|lll|}
+\hline
+\multicolumn{1}{|c|}{\multirow{2}{*}{Telescope   Reading}} & \multicolumn{3}{c|}{Vernier 1}                                         & \multicolumn{3}{c|}{Vernier 2}                                         \\ \cline{2-7} 
+\multicolumn{1}{|c|}{}                                     & \multicolumn{1}{l|}{MSR} & \multicolumn{1}{l|}{VSR} & MSR + (VSR x LC) & \multicolumn{1}{l|}{MSR} & \multicolumn{1}{l|}{VSR} & MSR + (VSR x LC) \\ \hline
+Refracted ray                                              & \multicolumn{1}{l|}{174} & \multicolumn{1}{l|}{5}   & 174.08           & \multicolumn{1}{l|}{354} & \multicolumn{1}{l|}{4}   & 354.064          \\ \hline
+Direct ray                                                 & \multicolumn{1}{l|}{228} & \multicolumn{1}{l|}{10}  & 228.16           & \multicolumn{1}{l|}{47}  & \multicolumn{1}{l|}{27}  & 47.432           \\ \hline
+Difference                                                 & \multicolumn{1}{l|}{}    & \multicolumn{1}{l|}{}    & 54.08            & \multicolumn{1}{l|}{}    & \multicolumn{1}{l|}{}    & 53.368           \\ \hline
+\end{tabular}
+\end{table}
+\noindent
+The angle of minimum deviation D=  53.762 degree\\
+The refractive index of the material of the prism:
+\begin{center}
+    $\mu=\frac{sin(\frac{A+D}{2})}{sin\frac{A}{2}}$
+    $\mu=\frac{sin \frac{(60.17 + 53.762)}{2} }{sin \frac{60.17}{2}}$
+\end{center}
+
+\section*{Result}
+
+The refractive index of the material of the solid prism= 1.67
+
+\chapter{String Under Tension - III Frequency of AC}
+\section*{Aim}
+To determine the frequency of a,c mains using stretched string of a sonometer
+
+\section*{Apparatus}
+Sonometer, wight hanger, slotted weight, step down transfromer, the a.c mains voltage (220/230V) is brought down to 6V. This 6V available across the secondary of the transformer is applied between the end of the sonometer wire. A horse shoe magnet is mounter horizontally or vertically ar the centre of the sonometer such thath the wire passes freely through the space between the poles of the magnet. Now the magnetic field is right angle to the length of the wire. To prevent over-heating, the current through the sonometer wire may be adjusted by including a rheostat in the circuit.
+
+\section*{Principle}
+When the length l of the sonometer wire vibrates with maximum amplitude, the frequency of the applied a.c. is equal to the natural frequency of the wire.
+
+Therefore, frequency of a.c. $\nu = \frac{1}{2l} \cdot \sqrt{\frac{T}{m}}$
+Where T = Mg, the tension of the wire and m is the linear density of the wire.
+$$\nu =  \frac{1}{2l} \cdot \sqrt{\frac{Mg}{m}} $$
+$$=\frac{1}{2} \sqrt{\frac{g}{m} \cdot \frac{M}{l^2}}$$
+$$\frac{M}{l^2} = constant$$
+
+If r is the radius of the wire and $\rho$ is the density of the material\\
+$m = \pi r^2 \rho$
+
+\section*{Procedure}
+A mass of 2kg(M ) is suspended from the free end of the sonometer wire. A light paper rider is placed between the bridges a and B. The ends of the secondary coil of the step down transformer are connected to the ends of the sonometer wire. The horse shoe magnet is arranged as explained above. The mains supply is switched on. Then the wire experiences a periodically varying force at right angles to the length
+of the wire. The wire is thus set into forced vibrations. The vibrating length of the wire between the bridges A and B is adjusted(by adjusting the movable bridge B), so that the amplitude of vibration increases. When the wire vibrate with maximum amplitude, the paper rider will be thrown off. The resonating length l of the wire between the bridges A and B is measured.(The frequency of this length of the wire is equal to the frequency of the a.c. supply) M l2 is calculated. The experiment is repeated for the different values of M and the mean value of M l2 is determined. The linear density m of the wire is determined either by finding the mass of a given length of the wire or by measuring the radius of the wire using screw gauge. Hence the frequency of a.c. mains is calculated.
+
+\section*{Observations}
+\subsection*{To determine $\frac{M}{l^2}$}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l|l|lll|l|}
+\hline
+\multicolumn{1}{|c|}{\multirow{2}{*}{Trial   No:}} & \multicolumn{1}{c|}{\multirow{2}{*}{Load at the end of the   wire (Kg)}} & \multicolumn{3}{c|}{Resonating Length (cm)}                   & \multicolumn{1}{c|}{\multirow{2}{*}{M/l\textasciicircum{}2}} \\ \cline{3-5}
+\multicolumn{1}{|c|}{}                             & \multicolumn{1}{c|}{}                                                    & \multicolumn{1}{l|}{1}    & \multicolumn{1}{l|}{2}    & Mean  & \multicolumn{1}{c|}{}                                        \\ \hline
+1                                                  & 0.1                                                                      & \multicolumn{1}{l|}{29.3} & \multicolumn{1}{l|}{29.6} & 29.45 & 1.153                                                        \\ \hline
+2                                                  & 0.15                                                                     & \multicolumn{1}{l|}{33.1} & \multicolumn{1}{l|}{32.8} & 32.95 & 1.381594                                                     \\ \hline
+3                                                  & 0.2                                                                      & \multicolumn{1}{l|}{35.5} & \multicolumn{1}{l|}{35.4} & 35.45 & 1.591467                                                     \\ \hline
+4                                                  & 0.25                                                                     & \multicolumn{1}{l|}{40.4} & \multicolumn{1}{l|}{40}   & 40.2  & 1.546991                                                     \\ \hline
+5                                                  & 0.3                                                                      & \multicolumn{1}{l|}{44.2} & \multicolumn{1}{l|}{43.7} & 43.95 & 1.553115                                                     \\ \hline
+6                                                  & 0.35                                                                     & \multicolumn{1}{l|}{47}   & \multicolumn{1}{l|}{46.9} & 46.95 & 1.587804                                                     \\ \hline
+\end{tabular}
+\end{table}
+Mean = 1.47
+
+\subsection*{To determine linear density (m)}
+Using Screw Gauge\\
+Pitch of the screw = 1,,
+Least Count = 0.01 mm
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l|l|l|l|l|c|}
+\hline
+Trial No: & PSR & HSR & Corrected HSR & Corrected Reading & \multicolumn{1}{l|}{Mean diameter} \\ \hline
+1         & 0   & 48  & 48            & 0.48              & \multirow{5}{*}{0.49}              \\ \cline{1-5}
+2         & 0   & 49  & 49            & 0.49              &                                    \\ \cline{1-5}
+3         & 0   & 47  & 47            & 0.47              &                                    \\ \cline{1-5}
+4         & 0   & 52  & 52            & 0.52              &                                    \\ \cline{1-5}
+5         & 0   & 49  & 49            & 0.49              &                                    \\ \hline
+\end{tabular}
+\end{table}
+Radius of the wire $r = 0.24 mm$\\
+Density of the material of the wire $\rho = 7.85 g cm^{-3}$\\
+Linear Density of the wire = $\pi r^2 \rho = 3.14 \times 0.24^2 \times 7.85 = 1.419$\\
+Acceleration due to gravity $g = 9.8 m sec^{-1}$
+
+\subsection*{To calculate the frequency}
+$\nu = \frac{1}{2} \sqrt{\frac{g}{m} \cdot \frac{M}{l^2}} = 50.45 Hz$
+
+\section*{Result}
+Frequency of AC mains = 50.35 Hz
+
+\chapter{Potentiometer Measurement of Resistance}
+\begin{center}
+    \LARGE
+     \textbf{Date - 13-06-2023}
+\end{center}
+
+\section*{Aim}
+To determine the resistance of an unknown resistance using potentiometer.
+\section*{Apparatus}
+Accumulators (2V), keys, rheostats (two numbers each), potentiometer, galvanometer, high resistance, resistance box (1-10 Ohm), unknown resistance, six-way key. connecting wires, etc.
+\section*{Principle}
+Connect the circuit as shown in figure 1. If $l_1$ and $l_2$ are the balencing lengths, when the potential difference across the resistance box R and the unknown resistance X, respectively, in the secondary circuit are applied to the potentiometer, then [since the current through these resistance are same (say I)],
+\begin{center}
+    $l_1 \propto IR$ and $l_2 \propto IX$
+\end{center}
+then the unknown resistance $$X = R\frac{l_2}{l_1}$$
+\begin{center}
+    \includegraphics[scale=0.3]{pot.jpg}
+\end{center}
+
+\section*{Procedure}
+
+\subsection*{Primary circuit}
+Accumulator $E_1$, key $K_1$ and the rheostat $Rh_1$ are connected in series to the potentiometer wire AB.
+\subsection*{Secondary circuit}
+The accumulator $E_2$,key $K_2$, rheostat $Rh_2$, unknown resistance X and the resistance box R are connected in series.
+
+The primary and the secondary circuits are interlinked with a six-way key. The potential difference across R is applied to the terminals 3 and 6, and that of X to 1 and 4. The terminal A of the potentiometer is connected to terminal 2 and 5 is connected to jockey J through a high resistance HR and a galvanometer G as shown in figure. Note that the six-way key is connected such that the positive terminals are on one side and the negative terminals are on the other side.
+
+Close the key $K_1$ and $K_2$. Rheostats $Rh_1$ and $Rh_2$ are adjusted to get balancing point on the last wire. A suitable resistance R is introduced in the resistance box. The potential difference between the ends of R is applied to the potentiometer wire with the gaps 2,3 and 5,6 (with gaps 1,2 and 4,5 open) of the six-way key closed. Move the jockey J over the potentiometere wire and find the balancing length (corresponding to no deflection in the galvanometer G) from the end A as $l_1$. The potential difference across the unknown resistance X is then applied to the potentiometer wire by closing the gaps 1,2 and 4,5 (with gaps 2,3 and 5,6 open) and the balancing length $l_2$ is measured from the same end A. Then the unknown resistance $$X = R\frac{l_2}{l_1}$$
+is calculated. The experiment is repeated by introducing suitable resistances R in the resistance box, form which the mean value if X is calculated.
+
+\section*{Observation}
+
+\begin{center}
+% Please add the following required packages to your document preamble:
+% \usepackage{multirow}
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l|l|ll|l|}
+\hline
+\multicolumn{1}{|c|}{\multirow{2}{*}{Sl no:}} & \multicolumn{1}{c|}{\multirow{2}{*}{R}} & \multicolumn{2}{c|}{Balencing length}      & \multicolumn{1}{c|}{\multirow{2}{*}{Unknown R}} \\ \cline{3-4}
+\multicolumn{1}{|c|}{}                        & \multicolumn{1}{c|}{}                   & \multicolumn{1}{l|}{R l1 (cm)} & X l2 (cm) & \multicolumn{1}{c|}{}                           \\ \hline
+1                                             & 1                                       & \multicolumn{1}{l|}{327}       & 110       & 0.33639144                                      \\ \hline
+2                                             & 2                                       & \multicolumn{1}{l|}{381}       & 65        & 0.34120735                                      \\ \hline
+3                                             & 3                                       & \multicolumn{1}{l|}{520}       & 62        & 0.35769231                                      \\ \hline
+4                                             & 4                                       & \multicolumn{1}{l|}{505}       & 43        & 0.34059406                                      \\ \hline
+5                                             & 5                                       & \multicolumn{1}{l|}{340}       & 25        & 0.36764706                                      \\ \hline
+\end{tabular}
+\end{table}
+\end{center}
+Mean value of unknown resistance =  $0.348706442 \Omega$
+
+\section*{Result}
+The resistance of the given material = $0.348706442 \Omega$
+\end{document}
+

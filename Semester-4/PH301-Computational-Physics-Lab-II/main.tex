@@ -1,0 +1,450 @@
+\documentclass{report}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper, total={170mm,220mm}]{geometry}
+\usepackage{titlesec}
+\usepackage{multirow}
+\usepackage{graphicx}
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\centering}{\LARGE Experiment\hspace{0.2cm} \thechapter }{0 pt}{\Huge}
+  \titlespacing{\chapter}{0pt}{-1pt\baselineskip}{8pt}  
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[RO,LE]{\thepage}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{#1}}
+\fancyhead[CO,CE]{\leftmark}
+\usepackage[framemethod=TikZ]{mdframed}
+\usepackage{amsmath}
+
+\begin{document}
+
+\tableofcontents
+
+\chapter{To Compute the Value of Pi Using Random Number Generation}
+\begin{center}
+    \LARGE
+     \textbf{Date - 03-11-2023}
+\end{center}
+
+\section*{Aim}
+
+To compute the value of pi using random number generation. The program should display the dependence of the computed value with number of points.
+
+
+\section*{Principle}
+
+Monte Carlo methods are computational techniques that leverage random sampling to derive numerical results. The underlying principle involves simulating random points within a square that encloses a circle of equivalent radius. The relationship between the number of points falling inside the circle and the total number of points mirrors the ratio of the circle's area to that of the square. Given that the circle's area is $\pi$ times the radius squared, and the square's area is four times the radius squared, the ratio simplifies to $\pi/4$. By multiplying this ratio by 4, an estimation of the value of $\pi$ can be obtained through this innovative and probabilistic approach.
+
+\section*{Code}
+
+\begin{verbatim}
+import random
+import matplotlib.pyplot as plt
+
+
+def estimate_pi(n):
+    
+    num_point_circle = 0
+    num_point_total = 0
+    num_point_outside = 0
+    
+    plt.figure(figsize=(10,10))
+    
+    for _ in range(n):
+        x = random.uniform(-1,1)
+        y = random.uniform(-1,1)
+        distance = x**2 + y**2
+        if distance <= 1:
+            num_point_circle += 1
+            plt.scatter(x, y, color='b')
+        else:
+            num_point_outside += 1
+            plt.scatter(x,y, color='r')
+        num_point_total += 1
+        
+    circle = plt.Circle((0, 0), 1,fill=False)
+    plt.gca().add_patch(circle)
+    plt.show()
+        
+    return 4 * num_point_circle/num_point_total
+
+
+print(estimate_pi(1000))
+\end{verbatim}
+
+\section*{Result}
+3.152
+\begin{center}
+    \includegraphics[scale=0.3]{estimate_pi.png}
+\end{center}
+
+\chapter{To apply Monte Carlo Method To Evaluate A One Dimensional Definite Integral}
+\begin{center}
+    \LARGE
+     \textbf{Date - 17-11-2023}
+\end{center}
+\section*{Aim}
+
+To apply Monte Carlo Method To Evaluate A One Dimensional Definite Integral
+
+
+\section*{Principle}
+
+The Monte Carlo method for one-dimensional definite integrals utilizes random sampling to approximate the integral. By generating random points within the integration interval, computing their corresponding function values, and averaging these values scaled by the interval width, an estimate of the integral is obtained. The accuracy improves with more random points. This approach harnesses probability and randomness for numerical solutions, especially beneficial in complex or high-dimensional scenarios where analytical or traditional numerical methods encounter challenges.
+
+\section*{Code}
+
+\begin{verbatim}
+import random
+def montecarlo(func,a,b,numsamples):
+    integralsum = 0
+    
+    for i in range(numsamples):
+        x=random.uniform(a, b)
+        integralsum += func(x)
+        
+    integral = (b-a)*(integralsum/numsamples)
+    return integral
+
+def f(x):
+    return x**2+x*2
+
+a=0
+b=1
+numsamples=10000000
+estimated_integral = montecarlo(f, a, b, numsamples)
+print(f"Estimated integral: {estimated_integral}")
+\end{verbatim}
+
+\section*{Result}
+Estimated integral: 1.3333076591122532
+
+\chapter{To Use Monte Carlo Method To Compute The Area Of A Triangle}
+\begin{center}
+    \LARGE
+     \textbf{Date - 24-11-2023}
+\end{center}
+
+\section*{Aim}
+To use Monte Carlo method to compute the area of a triangle with vertices (-1,1), (2,1) and (1,-2).
+\section*{Principle}
+
+To employ the Monte Carlo method for computing the area of a triangle with vertices at (-1,1), (2,1), and (1,-2), random points are generated within a bounding box that encloses the triangle. The ratio of points falling inside the triangle to the total generated points is proportional to the ratio of the triangle's area to the bounding box's area. By multiplying this ratio by the area of the bounding box, an estimate of the triangle's area is obtained. The randomness in selecting points ensures a probabilistic and versatile approach, particularly beneficial when dealing with irregular or complex geometric shapes where traditional methods may be impractical. As the number of random points increases, the Monte Carlo estimation converges towards an accurate approximation of the triangle's area.
+
+\section*{Code}
+\begin{verbatim}
+import matplotlib.pyplot as plt
+import random
+
+def area_of_triangle(n):
+    num_points_in_triangle = 0
+    num_points_total = 0
+    
+    plt.figure(figsize=(10,10))
+    
+    for _ in range(n):
+        x = random.uniform(0,1)
+        y = random.uniform(0,1)
+        if x+y <= 1:
+            num_points_in_triangle += 1
+            plt.scatter(x,y, color='r')
+        num_points_total += 1
+    return (num_points_in_triangle/num_points_total)
+
+print("The Estimate of Triangle area is {}".format(area_of_triangle(1000)))  
+
+\end{verbatim}
+\section*{Result}
+The Estimate of Triangle area is 0.489
+\vspace{1cm}
+\begin{center}
+    \includegraphics[scale=0.5]{traingle.png}
+\end{center}
+
+\chapter{To Solve A Nonlinear Equation In One Variable Using Bisection Method}
+\begin{center}
+    \LARGE
+     \textbf{Date - 01-12-2023}
+\end{center}
+
+\section*{Aim}
+To solve a given nonlinear equation in one variable using bisection method
+\section*{Principle}
+
+The bisection method is a numerical technique employed to solve a nonlinear equation in one variable. The principle involves identifying an interval where the function changes sign, indicating the presence of a root. By iteratively bisecting the interval and determining the subinterval containing the root, the method narrows down the possible solutions. The algorithm checks for sign changes within the subintervals and continues the process until a satisfactory level of precision is achieved. The key idea is to exploit the intermediate value theorem, ensuring that the function's value at the midpoint of each subinterval has a different sign than at the interval's endpoints. This iterative refinement provides an efficient and reliable means to approximate the root of the nonlinear equation, making the bisection method a widely used numerical approach in root-finding problems.
+
+\section*{Code}
+\begin{verbatim}
+def bisection_method(func, a, b, tolerance=1e-6, max_iterations=100):
+if func(a) * func(b) > 0:
+    raise ValueError("The function values at the interval endpoints must have opposite signs.")
+
+iteration = 0
+while (b - a) / 2 > tolerance and iteration < max_iterations:
+    midpoint = (a + b) / 2
+    if func(midpoint) == 0:
+        return midpoint  # Found exact solution
+    elif func(midpoint) * func(a) < 0:
+        b = midpoint
+    else:
+        a = midpoint
+    iteration += 1
+
+return (a + b) / 2
+
+# Example usage:
+def example_function(x):
+    return x**2 - 4
+
+root = bisection_method(example_function, 0, 3)
+print(f"Root found: {root}")
+
+\end{verbatim}
+\section*{Result}
+Root found: 2.000000238418579
+\chapter{To Solve A Nonlinear equation in one variable using Newton's method}
+
+\begin{center}
+    \LARGE
+     \textbf{Date - 08-12-2023}
+\end{center}
+\section*{Aim}
+To Solve A Given Nonlinear equation in one variable using Newton's method.
+\section*{Principle}
+Newton’s method is a numerical technique that can be used to find a root of a nonlinear equation, which is a value of x that makes the equation equal to zero. The method uses the idea of approximating the function by its tangent line at a point, and finding the x-intercept of the tangent line as a better approximation of the root. The process is repeated with the new approximation until the desired accuracy is achieved. The method is fast and efficient, but it requires that the function is continuous and differentiable, and that the initial guess is close enough to the root.Newton’s method is a powerful and widely used method for solving nonlinear equations, but it also has some limitations and drawbacks. For instance, the method may fail or diverge if the function is not smooth or has multiple roots, or if the initial guess is too far from the root. Therefore, it is important to check the validity and convergence of the method before applying it to a problem.
+\section*{Code}
+\begin{verbatim}
+def newton_method(func, func_derivative, initial_guess, tolerance=1e-6, max_iterations=100):
+x = initial_guess
+iteration = 0
+
+while abs(func(x)) > tolerance and iteration < max_iterations:
+    x = x - func(x) / func_derivative(x)
+    iteration += 1
+
+return x
+
+# Example usage:
+def example_function(x):
+    return x**2 - 4
+
+def example_derivative(x):
+    return 2 * x
+
+initial_guess = 3
+root = newton_method(example_function, example_derivative, initial_guess)
+print(f"Root found: {root}")
+\end{verbatim}
+\section*{Result}
+Root found: 2.000000000026214
+
+\chapter{Euler Scheme For Solving SIR Disease Spreading model}
+
+\begin{center}
+    \LARGE
+     \textbf{Date - 15-12-2023}
+\end{center}
+\section*{Aim}
+
+To implement and Euler scheme for numerically solve SIR disease spreading model with suitable boundary conditions to display the time evolution of various populations.
+
+\section*{Principle}
+
+The Euler scheme, utilized to numerically solve the SIR (Susceptible-Infectious-Recovered) disease spreading model, is a computational method that approximates the solutions of the differential equations governing the dynamics of susceptible, infected, and recovered populations. The approach entails discretizing the time domain into small intervals and employing slope formulas to iteratively update the population values at each time step. This numerical method, although simple and easy to implement, requires careful consideration of the step size to avoid introducing errors. In the context of modeling the spread of a disease with specific transmission and recovery rates, such as 0.2 and 0.1, respectively, the Euler scheme facilitates the simulation of the time evolution of these populations. By applying suitable boundary conditions, the method allows for the visualization of how the epidemic progresses over time, offering valuable insights into disease dynamics and potential intervention strategies. For example, if we want to model the spread of a disease with a transmission rate of 0.2 and a recovery rate of 0.1, we can use the following equations
+
+$$
+\begin{aligned}
+\frac{dS}{dt} &= -0.2SI \\
+\frac{dI}{dt} &= 0.2SI - 0.1I \\
+\frac{dR}{dt} &= 0.1I
+\end{aligned}
+$$
+
+where $S$, $I$, and $R$ are the fractions of the susceptible, infected, and recovered populations, respectively. Using the Euler scheme, we can approximate the solutions by using the following formulas:
+
+$$
+\begin{aligned}
+S_{n+1} &= S_n - 0.2S_nI_n\Delta t \\
+I_{n+1} &= I_n + (0.2S_nI_n - 0.1I_n)\Delta t \\
+R_{n+1} &= R_n + 0.1I_n\Delta t
+\end{aligned}
+$$
+
+where $\Delta t$ is the step size and $n$ is the index of the time step. Starting with some initial values, such as $S_0 = 0.99$, $I_0 = 0.01$, and $R_0 = 0$, we can use the formulas to calculate the values of the populations at each time step and plot them as a function of time. The Euler scheme is a useful method for solving the SIR model, but it also has some limitations and drawbacks. For instance, the method may not conserve the total population, which should always be equal to 1, or it may produce unrealistic or inaccurate results if the step size is too large or the function is not smooth. Therefore, it is important to check the validity and accuracy of the method before applying it to a problem.
+
+\section*{Code}
+\begin{verbatim}
+import numpy as np
+import matplotlib.pyplot as plt
+
+# SIR Model Parameters
+beta = 0.3  # Infection rate
+gamma = 0.1  # Recovery rate
+
+# Initial conditions
+initial_s = 0.9  # Initial susceptible population
+initial_i = 0.1  # Initial infectious population
+initial_r = 0.0  # Initial recovered population
+
+# Time parameters
+dt = 0.1  # Time step
+t_max = 100  # Maximum simulation time
+
+# Euler method for SIR model
+def euler_method_sir(S, I, R, beta, gamma, dt):
+    next_S = S - beta * S * I * dt
+    next_I = I + (beta * S * I - gamma * I) * dt
+    next_R = R + gamma * I * dt
+    return next_S, next_I, next_R
+
+# Simulation
+num_steps = int(t_max / dt) + 1
+time = np.linspace(0, t_max, num_steps)
+susceptible = np.zeros(num_steps)
+infectious = np.zeros(num_steps)
+recovered = np.zeros(num_steps)
+
+susceptible[0] = initial_s
+infectious[0] = initial_i
+recovered[0] = initial_r
+
+for i in range(1, num_steps):
+    susceptible[i], infectious[i], recovered[i] = euler_method_sir(
+        susceptible[i - 1], infectious[i - 1], recovered[i - 1], beta, gamma, dt
+    )
+
+# Plotting
+plt.plot(time, susceptible, label='Susceptible')
+plt.plot(time, infectious, label='Infectious')
+plt.plot(time, recovered, label='Recovered')
+plt.xlabel('Time')
+plt.ylabel('Population')
+plt.title('SIR Model Simulation')
+plt.legend()
+plt.show()
+
+\end{verbatim}
+\section*{Result}
+\begin{center}
+    \includegraphics[scale=0.5]{sir model.png}
+\end{center}
+\chapter{Compute The Derivative Of A Function Using Three Point Formula}
+
+\begin{center}
+    \LARGE
+     \textbf{Date - 05-01-2024}
+\end{center}
+\section*{Aim}
+
+To compute the derivative of a function and to display both function and derivative using three point formula.
+
+\section*{Principle}
+
+The computation of a function's derivative and simultaneous display of both the function and its derivative can be achieved using the three-point formula. This numerical method involves approximating the derivative at a given point by considering function values at that point and two neighboring points. By calculating the slope of the secant line through these three points, an estimate of the derivative is obtained. This process is repeated across the function's domain, generating a set of points that characterize the derivative curve. Subsequently, the function and its derivative can be visualized concurrently, providing valuable insights into the function's behavior and the rate at which it changes. The three-point formula offers a straightforward yet effective approach for exploring the dynamics of a function and its derivative, making it a practical tool in numerical analysis and visualization.
+
+\section*{Code}
+\begin{verbatim}
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Function definition
+def my_function(x):
+    return x**2 + np.sin(x)
+
+# Three-point formula for numerical derivative
+def compute_derivative(x_values, y_values):
+    n = len(x_values)
+    derivatives = np.zeros(n)
+
+    for i in range(1, n-1):
+        h = x_values[i+1] - x_values[i]
+        derivatives[i] = (y_values[i+1] - y_values[i-1]) / (2 * h)
+
+    return derivatives
+
+# Create data for plotting
+x_values = np.linspace(-5, 5, 100)
+y_values = my_function(x_values)
+derivatives = compute_derivative(x_values, y_values)
+
+# Plotting
+plt.figure(figsize=(10, 6))
+
+plt.subplot(2, 1, 1)
+plt.plot(x_values, y_values, label='Function')
+plt.title('Function')
+plt.xlabel('x')
+plt.ylabel('f(x)')
+plt.legend()
+
+plt.subplot(2, 1, 2)
+plt.plot(x_values[1:-1], derivatives[1:-1], label='Derivative', color='orange')
+plt.title('Derivative using Three-Point Formula')
+plt.xlabel('x')
+plt.ylabel("f'(x)")
+plt.legend()
+
+plt.tight_layout()
+plt.show()
+\end{verbatim}
+\section*{Result}
+\begin{center}
+    \includegraphics[scale=0.5]{three point.png}
+\end{center}
+\chapter{Compute Second Order Derivative Of A Polynomial Function}
+
+\begin{center}
+    \LARGE
+     \textbf{Date - 12-01-2024}
+\end{center}
+\section*{Aim}
+To compute the second order derivative of a polynomial function and to determine the points of maximum and minimum, and to verify it by plotting
+\section*{Principle}
+
+To compute the second-order derivative of a polynomial function and identify points of maximum and minimum, the process involves first finding the first and second derivatives of the polynomial. The points where the second derivative is zero or undefined correspond to potential locations of maxima, minima, or points of inflection. By solving for these critical points and analyzing the concavity of the function, one can determine whether a point is a maximum or minimum. To verify these results, plotting the original polynomial along with its first and second derivatives provides a visual representation. Points where the first derivative crosses zero may indicate potential maxima or minima, while changes in the sign of the second derivative at these points confirm their nature. This comprehensive approach to calculating and visually confirming critical points ensures a robust method for identifying maximum and minimum points in polynomial functions.
+
+\section*{Code}
+\begin{verbatim}
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Define the polynomial function
+def polynomial(x):
+    return x**3 - 6*x**2 + 9*x + 1
+
+# Compute the second-order derivative of the polynomial function
+def second_derivative(x):
+    h = 1e-6
+    return (polynomial(x + h) - 2 * polynomial(x) + polynomial(x - h)) / (h**2)
+
+# Find critical points (points where the second derivative is zero)
+critical_points = np.roots([1, -4, 4])  # Coefficients obtained from setting second_derivative(x) = 0
+
+# Evaluate the original polynomial function at critical points to find corresponding y values
+critical_y_values = polynomial(critical_points)
+
+# Plotting
+x_values = np.linspace(-2, 5, 100)
+y_values = polynomial(x_values)
+
+plt.plot(x_values, y_values, label='Polynomial Function')
+plt.scatter(critical_points, critical_y_values, color='red', label='Critical Points')
+
+plt.title('Polynomial Function and Critical Points')
+plt.xlabel('x')
+plt.ylabel('f(x)')
+plt.legend()
+plt.grid(True)
+plt.show()
+
+print(f"Critical Points (x): {critical_points}")
+print(f"Corresponding Values (f(x)): {critical_y_values}")
+\end{verbatim}
+\section*{Result}
+Critical Points (x): [2. 2.]\\
+Corresponding Values (f(x)): [3. 3.]
+\vspace{1cm}
+\begin{center}
+    \includegraphics[scale=0.6]{2nd order.png}
+\end{center}
+\end{document}

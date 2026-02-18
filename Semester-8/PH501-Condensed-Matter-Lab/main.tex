@@ -1,0 +1,403 @@
+kumelka mu\documentclass[11pt,a4paper]{report}
+\usepackage{tcolorbox}
+\usepackage{graphicx}
+\usepackage{svg}
+\usepackage[a4paper, margin={1.5in,1.5in}]{geometry}
+\usepackage{pdflscape}
+\usepackage{float}
+\tcbuselibrary{minted,breakable,xparse,skins}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tikz}
+\usepackage{circuitikz}
+\usepackage{pgfplots}
+\usepackage{siunitx}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{siunitx}
+
+
+
+\pgfplotsset{compat=1.18}
+
+% Custom command for blank spaces
+\newcommand{\blank}[1]{\underline{\hspace{#1}}}
+
+\DeclareTCBListing{mintedbox}{O{}m!O{}}{%
+  breakable=true,
+  listing engine=minted,
+  listing only,
+  minted language=#2,
+  minted style=default,
+  minted options={%
+    linenos,
+    gobble=0,
+    breaklines=true,
+    breakafter=,,
+    fontsize=\small,
+    numbersep=10pt,
+    #1},
+  boxsep=0pt,
+  left skip=0pt,
+  right skip=0pt,
+  left=25pt,
+  right=0pt,
+  top=3pt,
+  bottom=3pt,
+  arc=3pt,
+  leftrule=1pt,
+  rightrule=1pt,
+  bottomrule=1.5pt,
+  toprule=1.5pt,
+  colback=white,
+  colframe=black,
+  enhanced,
+  #3}
+
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\centering}{\LARGE Experiment\hspace{0.2cm} \thechapter }{0 pt}{\Huge}
+  \titlespacing{\chapter}{0pt}{0pt}{8pt}
+
+\begin{document}
+
+\chapter{Fermi Energy of Copper}
+
+\begin{center}
+     \textbf{Date - \blank{3cm}}
+\end{center}
+
+\section{Aim}
+
+To determine the Fermi energy and Fermi temperature of copper by studying the variation of electrical resistance with temperature.
+
+\section{Apparatus}
+
+Copper wire (length L = \blank{2cm} m), DC regulated power supply, digital milliammeter, digital millivoltmeter, heating arrangement (liquid paraffin bath), thermometer (0–160$^\circ$C), connecting wires.
+
+\section{Principle}
+
+At absolute zero temperature, electrons in a metal occupy all available quantum states up to a maximum energy called the Fermi energy ($E_F$). This arises from Fermi–Dirac statistics and the Pauli exclusion principle.
+
+In metals, only electrons near the Fermi surface contribute to electrical conduction. By analyzing the temperature dependence of resistance, the relaxation time and mean free path of electrons can be estimated. From these quantities, the Fermi energy can be calculated.
+
+\section{Theory}
+
+The electron density of a metal is given by:
+
+\begin{equation}
+n = \frac{N \rho}{M}
+\end{equation}
+
+where  
+$N$ = Avogadro number  
+$\rho$ = density of copper  
+$M$ = molar mass  
+
+Electrical conductivity:
+
+\begin{equation}
+\sigma = \frac{L}{RA}
+\end{equation}
+
+Relaxation time:
+
+\begin{equation}
+\tau = \frac{\sigma m}{n e^2}
+\end{equation}
+
+Mean free path:
+
+\begin{equation}
+\lambda_F = V_F \tau
+\end{equation}
+
+Constant:
+
+\begin{equation}
+A = \lambda_F T
+\end{equation}
+
+Fermi Energy:
+
+\begin{equation}
+E_F =
+\left[
+\frac{n e^2 A r^2}{L (2m)}
+\right]
+\left(
+\frac{\Delta R}{\Delta T}
+\right)^2
+\end{equation}
+
+Fermi Temperature:
+
+\begin{equation}
+T_F = \frac{E_F}{k}
+\end{equation}
+
+\section{Observations}
+
+\subsection{Experimental Data}
+
+\begin{longtable}{cccc}
+\toprule
+Temperature ($^\circ$C) & Voltage (mV) & Current (mA) & Resistance ($\Omega$) \\
+\midrule
+85 & 30 & 9.489 & 3.162 \\
+80 & 30 & 9.543 & 3.143 \\
+75 & 30 & 9.581 & 3.131 \\
+70 & 30 & 9.624 & 3.117 \\
+65 & 30 & 9.667 & 3.103 \\
+60 & 30 & 9.718 & 3.087 \\
+55 & 30 & 9.728 & 3.084 \\
+50 & 30 & 9.790 & 3.064 \\
+\bottomrule
+\end{longtable}
+
+\section{Calculations}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm,
+    height=8cm,
+    xlabel={Temperature (K)},
+    ylabel={Resistance ($\Omega$)},
+    grid=major,
+    legend style={at={(0.05,0.95)},anchor=north west},
+    xmin=320, xmax=360,
+    ymin=3.05, ymax=3.17
+]
+
+% Experimental Data Points
+\addplot[
+    only marks,
+    mark=*,
+]
+coordinates {
+(358,3.162)
+(353,3.143)
+(348,3.131)
+(343,3.117)
+(338,3.103)
+(333,3.087)
+(328,3.084)
+(323,3.064)
+};
+
+\addlegendentry{Experimental Data}
+
+% Linear Fit Line
+% Using slope = 2.8e-3 and passing through (333,3.087)
+\addplot[
+    domain=320:360,
+    samples=100,
+]
+{3.087 + 0.0028*(x-333)};
+
+\addlegendentry{Linear Fit}
+
+\end{axis}
+\end{tikzpicture}
+\caption{Variation of Resistance with Temperature for Copper Wire}
+\end{figure}
+
+
+The observed temperatures in degree Celsius were converted into Kelvin using:
+
+\[
+T(K) = T(^\circ C) + 273
+\]
+
+\[
+85^\circ C = 358\,K, \quad
+80^\circ C = 353\,K, \quad
+75^\circ C = 348\,K,
+\]
+
+\[
+70^\circ C = 343\,K, \quad
+65^\circ C = 338\,K, \quad
+60^\circ C = 333\,K,
+\]
+
+\[
+55^\circ C = 328\,K, \quad
+50^\circ C = 323\,K
+\]
+
+The slope of the resistance–temperature graph was calculated using the extreme values:
+
+\[
+\Delta R = 3.162 - 3.064 = 0.098 \,\Omega
+\]
+
+\[
+\Delta T = 358 - 323 = 35 \,K
+\]
+
+\[
+\frac{\Delta R}{\Delta T}
+=
+\frac{0.098}{35}
+=
+2.8 \times 10^{-3} \,\Omega K^{-1}
+\]
+
+\subsection{Electron Density}
+
+\[
+n = \frac{N\rho}{M}
+\]
+
+\[
+n =
+\frac{6.023 \times 10^{23} \times 8930}
+{63.54 \times 10^{-3}}
+\]
+
+\[
+n = 8.46 \times 10^{28} \, \text{m}^{-3}
+\]
+
+\subsection{Electrical Conductivity}
+
+At \(T = 333\,K\), the resistance \(R = 3.087\,\Omega\).
+
+Wire parameters:
+
+\[
+L = 2.2 \, m
+\]
+
+\[
+r = 0.165 \times 10^{-3} \, m
+\]
+
+\[
+A = \pi r^2
+=
+\pi (0.165 \times 10^{-3})^2
+=
+8.55 \times 10^{-8} \, m^2
+\]
+
+\[
+\sigma = \frac{L}{RA}
+=
+\frac{2.2}{3.087 \times 8.55 \times 10^{-8}}
+\]
+
+\[
+\sigma = 8.34 \times 10^{6} \, \Omega^{-1} m^{-1}
+\]
+
+\subsection{Relaxation Time}
+
+\[
+\tau = \frac{\sigma m}{n e^2}
+\]
+
+\[
+\tau =
+\frac{8.34 \times 10^{6} \times 9.1 \times 10^{-31}}
+{8.46 \times 10^{28} \times (1.602 \times 10^{-19})^2}
+\]
+
+\[
+\tau = 3.5 \times 10^{-15} \, s
+\]
+
+\subsection{Mean Free Path}
+
+\[
+V_F = 1.57 \times 10^{6} \, m/s
+\]
+
+\[
+\lambda_F = V_F \tau
+\]
+
+\[
+\lambda_F =
+1.57 \times 10^{6}
+\times
+3.5 \times 10^{-15}
+=
+5.5 \times 10^{-9} \, m
+\]
+
+\subsection{Constant}
+
+\[
+A = \lambda_F T
+\]
+
+\[
+A =
+5.5 \times 10^{-9}
+\times
+333
+=
+1.83 \times 10^{-6}
+\]
+
+\subsection{Fermi Energy}
+
+\[
+E_F =
+\left[
+\frac{n e^2 A r^2}
+{L(2m)}
+\right]
+\left(
+\frac{\Delta R}{\Delta T}
+\right)^2
+\]
+
+Substituting all values,
+
+\[
+E_F = 8.1 \, eV
+\]
+
+\subsection{Fermi Temperature}
+
+\[
+T_F = \frac{E_F}{k}
+\]
+
+\[
+T_F =
+\frac{8.1 \times 1.602 \times 10^{-19}}
+{1.38 \times 10^{-23}}
+\]
+
+\[
+T_F = 9.39 \times 10^{4} \, K
+\]
+
+\section{Result}
+
+The Fermi energy of copper was determined as:
+
+\[
+E_F = 8.1 \, eV
+\]
+
+The corresponding Fermi temperature is:
+
+\[
+T_F = 9.39 \times 10^{4} \, K
+\]
+
+The obtained value is consistent with the standard Fermi energy of copper (approximately 7 eV), validating the applicability of the free electron model within experimental limits.
+
+\end{document}

@@ -1,0 +1,773 @@
+\documentclass[11pt]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper, total={170mm,220mm}]{geometry}
+\usepackage{titlesec}
+\usepackage{multirow}
+\usepackage{graphicx}
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\centering}{\LARGE Experiment\hspace{0.2cm} \thechapter }{0 pt}{\Huge}
+  \titlespacing{\chapter}{0pt}{0pt}{8pt}  
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[RO,LE]{\thepage}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{#1}}
+\fancyhead[CO,CE]{\leftmark}
+\usepackage[framemethod=TikZ]{mdframed}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{gensymb}
+
+\begin{document}
+\begin{titlepage}
+   \begin{center}
+       \vspace*{1cm}
+       \LARGE
+       \textbf{MARIAN COLLEGE KUTTIKANAM AUTONOMOUS}
+        
+       \vspace{1.5cm}
+       \includegraphics[]{marian-college-02.png}\\
+       \vspace{2.5cm}
+       \Large
+        LAB RECORD OF
+            
+       
+
+       \textbf{IPH2213 PHYSICS PRACTICAL }
+        \vspace{0.5 cm}
+       \vfill
+            
+       \begin{minipage}{14cm}
+       \begin{mdframed}[roundcorner=15pt]
+       \vspace{0.5cm}
+           Name \hspace{2.7cm}Sadasivan MJ\\
+           Semester \hspace{2cm}Second\\
+           Branch \hspace{2.4cm}Integrated Master of Science in Physics\\
+           Register Number \hspace{0.1cm} 22IPH111\\
+        \end{mdframed}
+       \end{minipage}
+       
+        \vspace{1.5 cm}
+       \Large
+       \textbf{CERTIFICATE}\\
+       \vspace{.5 cm}
+       \textit{Certified that this is the bonafide record of the practical work done by Sadasivan MJ in the Physics practical during the year 2022-2023}
+    \vspace{2 cm}            
+  \begin{flushleft}
+      Teacher in Charge \hfill Head of the department
+  \end{flushleft}
+
+   \end{center}
+\end{titlepage}
+\tableofcontents
+
+\chapter{Newton's Rings: Wavelength of Sodium Light}
+\begin{center}
+    \LARGE
+     \textbf{Date - 17-08-2023}
+\end{center}
+
+\section*{Aim}
+To determine the wavelength of the sodium light by Newton's rings method.
+
+\section*{Apparatus}
+Newton's rings experimental setup.[Two glass plates, convex lens (focal length 1 m). Black paper, wooden stand], travelling microscope, sodium lamp.
+
+Newton's rings experimental setup consists of following arrangement. A convex lens L of large focal length (1m) is placed on an optically plane glass plate F. A black paper is placed under this glass plate. In between lower surface of the lens L and the upper surface of the glass plate G there will be a thin layer of air. Another glass plate B is arranged at $45 \degree$ (to the axis of the lens) just above the lens as shown in Figure (1.1). Usually, these arrangements are made on a wooden stand.
+
+Sodium vapour lamp S is arranged (at a distance of 1 m from the glass plate B) renders a horizontal parallel beam of light to the glass plate B, and then reflects a part of it to the lens. Interference takes place between the light beam reflected from the lower surface of lens L and the upper surface of glass plate G.
+
+The interference fringes (Figure 1.2) can be viewed with the microscope of a traveling microscope arranged vertically above the glass plate B. The fringe system consists of alternating bright and dark circular ring with a dark spot at the centre.
+
+\textbf{Note: }Circular rings can also be seen with the naked eyes when looked through the glass plate at the point where the convex lens touches the glass plate G.
+
+\section*{Principle}
+According to the theory of Newton's rings, the diameter of the nth ring is given by
+$$D_n=\sqrt{4Rn\lambda}$$
+Then
+$$D_{n+m}^2 - D_n^2 = 4R(n+m)\lambda - 4Rn\lambda = 4Rm\lambda$$
+or the wavelength of the sodium light
+\begin{equation}
+    \lambda = \frac{D_{n+m}^2 - D_n^2 }{4mR}
+\end{equation}
+Where R is the radius of curvature of the convex lens, n and m are the order of the circular rings.
+
+By Boy's method, the radius of curvature of the lens
+$$R=\frac{fd}{f-d}$$
+Where f is the focal length which can be found by uv method $$\frac{uv}{u+v}$$ and $d$ is the distance to the image from the lens by Boy's method.
+
+\section*{Procedure}
+
+\begin{figure}
+    \centering
+    \includegraphics[scale = 0.4]{fig/newtonsrings.jpg}
+    \caption{}
+    \label{fig:enter-label}
+\end{figure}
+
+Note the least count of the travelling microscope (horizontal scale)
+
+Focus the microscope (by adjusting the eyepiece and its tangential screws) such that the ring system can be clearly seen. By working the horizontal movement of the travelling microscope make sure that about 30 rings can be viewed on both sides of the ring system. Adjust the screws (both horizontal and vertical movement screws) of the travelling microscope and bring the cross wires to the centre of the rings. By working horizontal movement screws, bring the vertical cross wire tangential to the 20th ring on the left. Find the horizontal scale reading ($MSR + VSR \times LC$)(which gives the position of the 20th ring on the left). Then move towards 18th, 16th, etc. rings and the corresponding horizontal scale readings are noted (a). This is repeated to the right side of the ring system up to the 20th ring (b) 
+
+\textbf{Note: } The horizontal screws should be turned in one direction only to avoid back slash error.
+
+Find the diameter of the 20th, 18th, etc. rings by finding the difference between the left and right horizontal scale reading $(a ~ b)$, and then $D^2_{n+m}-D^2_n$. From this, the mean value of $D_{n+m}^2 - D_n^2$ for $m=10$ is calculated.
+
+Find the focal length $f$ of the lens by $uv$ method. then by Boy's method calculate the radius of curvatuer by finding the distance between the lens and the image ($d$) as $$R = \frac{fd}{f-d}$$
+Then the focal length of the sodium light $$\lambda=\frac{D_{n+m}^2 - D_n^2}{4mR}$$
+
+\section*{Observations}
+Least count of travelling microscope = 0.01 mm = 0.001 cm
+
+\begin{table}[H]
+\begin{tabular}{|l|llllll|l|l|l|}
+\hline
+\multicolumn{1}{|c|}{\multirow{3}{*}{\begin{tabular}[c]{@{}c@{}}Order\\ \\ n\end{tabular}}} & \multicolumn{6}{c|}{Travelling Microscope reading}                                                                                                                                                                                                                                                                                                              & \multicolumn{1}{c|}{\multirow{3}{*}{\begin{tabular}[c]{@{}c@{}}Diameter \\ of $n^{th}$ \\ ring\\ (cm)\end{tabular}}} & \multicolumn{1}{c|}{\multirow{3}{*}{\begin{tabular}[c]{@{}c@{}}$D_n^2$\\ ($cm^2$)\end{tabular}}} & \multicolumn{1}{c|}{\multirow{3}{*}{\begin{tabular}[c]{@{}c@{}}$D^2_{n+m}-D^2_n$\\ ($cm^2$)\end{tabular}}} \\ \cline{2-7}
+\multicolumn{1}{|c|}{}                                                                      & \multicolumn{3}{c|}{Left of the ring system}                                                                                                                                   & \multicolumn{3}{c|}{Right of the ring system}                                                                                                                                  & \multicolumn{1}{c|}{}                                                                                           & \multicolumn{1}{c|}{}                                                                                          & \multicolumn{1}{c|}{}                                                                                      \\ \cline{2-7}
+\multicolumn{1}{|c|}{}                                                                      & \multicolumn{1}{c|}{\begin{tabular}[c]{@{}c@{}}MSR\\ (cm)\end{tabular}} & \multicolumn{1}{c|}{VSR} & \multicolumn{1}{c|}{\begin{tabular}[c]{@{}c@{}}Total\\ (cm)\end{tabular}} & \multicolumn{1}{c|}{\begin{tabular}[c]{@{}c@{}}MSR\\ (cm)\end{tabular}} & \multicolumn{1}{c|}{VSR} & \multicolumn{1}{c|}{\begin{tabular}[c]{@{}c@{}}Total\\ (cm)\end{tabular}} & \multicolumn{1}{c|}{}                                                                                           & \multicolumn{1}{c|}{}                                                                                          & \multicolumn{1}{c|}{}                                                                                      \\ \hline
+20                                                                                          & \multicolumn{1}{l|}{2.6}                                                & \multicolumn{1}{l|}{5}   & \multicolumn{1}{l|}{2.605}                                                & \multicolumn{1}{l|}{6.1}                                                & \multicolumn{1}{l|}{12}  & 6.112                                                                     & 3.507                                                                                                           & 12.29905                                                                                                       & 6.193208                                                                                                   \\ \hline
+18                                                                                          & \multicolumn{1}{l|}{2.7}                                                & \multicolumn{1}{l|}{2}   & \multicolumn{1}{l|}{2.702}                                                & \multicolumn{1}{l|}{6}                                                  & \multicolumn{1}{l|}{16}  & 6.016                                                                     & 3.314                                                                                                           & 10.9826                                                                                                        & 6.16018                                                                                                    \\ \hline
+16                                                                                          & \multicolumn{1}{l|}{2.8}                                                & \multicolumn{1}{l|}{2}   & \multicolumn{1}{l|}{2.802}                                                & \multicolumn{1}{l|}{5.9}                                                & \multicolumn{1}{l|}{16}  & 5.916                                                                     & 3.114                                                                                                           & 9.696996                                                                                                       & 6.067971                                                                                                   \\ \hline
+14                                                                                          & \multicolumn{1}{l|}{2.9}                                                & \multicolumn{1}{l|}{6}   & \multicolumn{1}{l|}{2.906}                                                & \multicolumn{1}{l|}{5.8}                                                & \multicolumn{1}{l|}{15}  & 5.815                                                                     & 2.909                                                                                                           & 8.462281                                                                                                       & 6.0318                                                                                                     \\ \hline
+12                                                                                          & \multicolumn{1}{l|}{3}                                                  & \multicolumn{1}{l|}{20}  & \multicolumn{1}{l|}{3.02}                                                 & \multicolumn{1}{l|}{5.7}                                                & \multicolumn{1}{l|}{7}   & 5.707                                                                     & 2.687                                                                                                           & 7.219969                                                                                                       & 5.954344                                                                                                   \\ \hline
+10                                                                                          & \multicolumn{1}{l|}{3.1}                                                & \multicolumn{1}{l|}{36}  & \multicolumn{1}{l|}{3.136}                                                & \multicolumn{1}{l|}{5.6}                                                & \multicolumn{1}{l|}{7}   & 5.607                                                                     & 2.471                                                                                                           & 6.105841                                                                                                       &                                                                                                            \\ \hline
+8                                                                                           & \multicolumn{1}{l|}{3.25}                                               & \multicolumn{1}{l|}{9}   & \multicolumn{1}{l|}{3.259}                                                & \multicolumn{1}{l|}{5.45}                                               & \multicolumn{1}{l|}{5}   & 5.455                                                                     & 2.196                                                                                                           & 4.822416                                                                                                       &                                                                                                            \\ \hline
+6                                                                                           & \multicolumn{1}{l|}{3.4}                                                & \multicolumn{1}{l|}{5}   & \multicolumn{1}{l|}{3.405}                                                & \multicolumn{1}{l|}{5.3}                                                & \multicolumn{1}{l|}{10}  & 5.31                                                                      & 1.905                                                                                                           & 3.629025                                                                                                       &                                                                                                            \\ \hline
+4                                                                                           & \multicolumn{1}{l|}{3.6}                                                & \multicolumn{1}{l|}{25}  & \multicolumn{1}{l|}{3.625}                                                & \multicolumn{1}{l|}{5.15}                                               & \multicolumn{1}{l|}{34}  & 5.184                                                                     & 1.559                                                                                                           & 2.430481                                                                                                       &                                                                                                            \\ \hline
+2                                                                                           & \multicolumn{1}{l|}{3.8}                                                & \multicolumn{1}{l|}{13}  & \multicolumn{1}{l|}{3.813}                                                & \multicolumn{1}{l|}{4.9}                                                & \multicolumn{1}{l|}{38}  & 4.938                                                                     & 1.125                                                                                                           & 1.265625                                                                                                       &                                                                                                            \\ \hline
+\end{tabular}
+\end{table}
+
+Mean value of $D^2_{n+m}-D^2_n = 6.0815 \ cm^2 = 6.0815 \times 10^{-2} \ m$
+
+value of order m = 10
+
+Radius of curvature of the lens R = 27 cm
+
+Wavelength of the sodium light $\lambda$ = $\frac{6.0815}{4 \times 10 \times 27} = 563.1018 \ nm$
+
+
+\chapter{Air Wedge}
+\begin{center}
+    \LARGE
+     \textbf{Date - 17-08-2023}
+\end{center}
+
+\section*{Aim}
+To determine the thickness of a thin wire by using air wedge.
+
+\section*{Apparatus}
+
+Sodium vapour lamp, stand with a glass plate at $45 \degree$, two small plane glass plates, travelling microscope, reading lens and reading lamp.
+
+\section*{Theory}
+
+Consider a thin air wedge as shown in figure. When light is incident normally at any point P on the film, the path difference between the rays reflected from the upper and the lower surface of the film is $2\mu t$, where t is the thickness of the film at P and $\mu$ is the refractive index of air.The two reflected ray superimpose to produce interference fringes.The condition for obtaining bright interference fringe is that the path difference between the two rays is equal to the odd integral multiple of $\lambda$/2 ,where $\lambda$ is the wavelength of light used.
+\\[\baselineskip]
+
+i.e, 
+
+\begin{equation}
+    2t = (2n+1)\lambda/2
+\end{equation}
+
+Where n = 0, 1, 2 .... 
+
+If $x_n$ is the distance of P from the point A then
+
+$$t/x_n = \theta \hspace{1cm} \because (Arc/Radius = angle)$$
+
+\begin{equation}
+    t = x_n\theta
+\end{equation}
+
+\begin{equation}
+    t=\lambda l/2\beta
+\end{equation}
+
+Putting this in equation 2.1 we get
+
+\begin{equation}
+    2x_n\theta = (2n+1)\lambda/2
+\end{equation}
+
+If the next bright fringe of the order of n+1 is observed at $x_n+1$, we have
+
+\begin{equation}
+    2x_n+1\theta = [2(n+1)+1]\lambda/2
+\end{equation}
+
+equation 2.5 - equation 2.4 gives
+
+\begin{equation}
+    2(x_n+1 - x_n)\theta = \lambda
+\end{equation}
+
+$x_n+1 - x_n$ gives the width of the fringe $\beta$
+
+\begin{equation}
+    2\beta\theta = \lambda
+\end{equation}
+
+We can also write equation as
+
+\begin{equation}
+    2\beta1/x_n = \lambda
+\end{equation}
+
+\begin{equation}
+    t=\lambda x_n/2\beta
+\end{equation}
+
+
+If the given wire whose thickness is to be determined is kept at a distance l from the end A, then $x_n=l$, so we get
+
+\begin{equation}
+    t = \lambda l/2\beta
+\end{equation}
+
+    
+Knowing l assuming $\lambda$ ( the wave length of sodium light) and measuring the fringe width $\beta$, the thickness of the wire(d=t) can be evaluated.
+
+\section*{Procedure}
+
+The air wedge is first formed by placing two optically plane glass plates in contact along one of their edges and keeping the wire, whose diameter is to determined, at a distance l from the end A(point of contact of two glass plates).
+Light from a sodium vapour lamp is allowed to fall parallel to a glass plane at 45 as shown in figure. The rays reflected from the glass plate fall normally on the air wedge. The rays falling on the air wedge reflected from the top and bottom surfaces of air wedge. These reflected rays superimpose to  get interference fringes. Since the air film thickness varies along its length, the path difference between the reflected rays varies from point to point. As a result alternate bright and
+dark bands can be observed in the microscope kept above the air wedge.
+The band s obtained are focused through the microscope. By working the tangential screw, one of the cross wires is made to coincide with a dark band. The main scale reading and the vernier scale coincidence of the microscope are noted. The microscope is adjusted to coincide the cross wire with the n+3, n+6, n+9.... of the dark bands. Corresponding readings are noted in each case. Find out the total reading in each case.
+From these readings we may find the width of 15 bands and the band width $\beta$ can be calculated. the distance l between the wire and the point of contact of plates is measured . Assuming the wavelength of sodium light to be $5893*10^{-10}$, the thickness of the wire  can be evaluated using the formula
+            $$t = \frac{\lambda l}{2\beta}$$
+ $\boldsymbol{Note}$ : Back lash error should be avoided
+
+\section*{Observation}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|l|l|l|}
+\hline
+Number of   Bands & MSR (cm)  & VSR & Total (cm) & Width of 15 Bands (cm) \\ \hline
+n                 & 0.6  & 4   & 0.604     & 0.221                  \\ \hline
+n+3               & 0.65 & 2   & 0.652     & 0.231                  \\ \hline
+n+6               & 0.7  & 46  & 0.746     & 0.158                  \\ \hline
+n+9               & 0.75 & 1   & 0.751     & 0.201                  \\ \hline
+n+12              & 0.75 & 39  & 0.789     & 0.212                  \\ \hline
+n+15              & 0.8  & 25  & 0.825     & 0.226                  \\ \hline
+n+18              & 0.85 & 33  & 0.883     &                        \\ \hline
+n+21              & 0.9  & 4   & 0.904     &                        \\ \hline
+n+24              & 0.95 & 2   & 0.952     &                        \\ \hline
+n+27              & 1    & 1   & 1.001     &                        \\ \hline
+n+30              & 1.05 & 1   & 1.051     &                        \\ \hline
+\end{tabular}
+\end{table}
+
+Mean Width of 15 bands (cm): 0.208166667
+
+
+\section*{Calculation}
+Bandwidth = 0.013877778 cm\\
+thickness = $t=\lambda l/2\beta = 7.42734 \times 10^{-05}$ m = $74.2734$  $\mu m$
+
+
+ \section*{Result}
+
+ Thickness of the given wire is $74.2734 \ \mu m$
+
+
+\chapter{Spectrometer i-d curve}
+\begin{center}
+    \LARGE
+     \textbf{Date - 01-09-2023}
+\end{center}
+
+\section*{Aim}
+
+To determine (i) the angles of deviation for different known angles of incidence and hence to draw the i-d curve. (ii) To find the angle of minimum deviation and the angle of the prism from the above curve, and hence to calculate the refractive index of the material of the prism.
+
+\section*{Apparatus}
+
+Spectrometer, solid prism, sodium vapour lamp.
+
+\section*{Principle}
+
+Let i be the angle of incidence. Then the angle between the incident ray and reflected ray is 2i. The angle between the reflected ray and direct ray is $\sigma=(180-2i)$.
+
+\begin{equation}
+    \ n= \frac{sin\frac{A+D}{2}}{sin\frac{A}{2}}
+\end{equation}
+
+Where A= 2i-D, where i is the angle of the incidence corresponding to angle of minimum deviation D.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.4]{fig/spectrometer 1.jpeg}
+    \caption{Spectrometer Apparatus}
+    \label{fig:spec}
+\end{figure}
+
+\section*{Procedure}
+
+The preliminary adjustments of the spectrometer are made. The slit is made narrow. The vernier table is clamped and it should be kept undisturbed throughout the experiment. The telescope is brought in a line with the collimator and the direct reading is taken.($T_1$ represents the present position of the telescope).
+
+To set the prism for a known angle of incidence i, the telescope is roated through an angle $\sigma=(180-2i)$ and clamped at position $T_2$. The prism is mounted centrally on the prism table such that light from the collimator is incident on one of the polished faces. Looking through the telescope. The prism table alone (circular platform) is rotated till the reflected image of the slit is seen through it. The prism table is carefully rotated till the centre of the image coincides with the cross-wire. Now the angle of incidence is i. The telescope is released and rotated to receive the refracted image(position of telescope $T_3$). Telescope readings are taken. The difference between the direct and refracted ray readings gives the angle of deviation d is measured.
+The experiment is repeated for different values of i($40 \degree,45 \degree,50 \degree$ etc.)
+
+A graph is plotted with angle of incidence i along the X-axis and the angle od deviation d along the Y-axis.The angle of minimum devaition D and the corresponding value of the angle of incidence i are directly obtained from the graph. Hence the angle of the prism(A) and the refractive index(n) are calculated.
+
+\section*{Observations}
+
+Least count of the spectrometer= 0.01
+
+% Please add the following required packages to your document preamble:
+% \usepackage{multirow}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|l|l|l|l|l|}
+\hline
+\multicolumn{1}{|c|}{\begin{tabular}[c]{@{}c@{}}Angle of   \\ Incidence (i) \\ (Degree)\end{tabular}} & \multicolumn{1}{c|}{\begin{tabular}[c]{@{}c@{}}$\sigma$ = (180 - 2i)\\  (Degree)\end{tabular}} & \multicolumn{1}{c|}{Vernier} & \multicolumn{1}{c|}{\begin{tabular}[c]{@{}c@{}}Direct\\  Reading \\ (Degree)\end{tabular}} & \multicolumn{1}{c|}{\begin{tabular}[c]{@{}c@{}}Refracted \\ Reading \\ (Degree)\end{tabular}} & \multicolumn{1}{c|}{\begin{tabular}[c]{@{}c@{}}Angle of \\ Deviation \\ (Degree)\end{tabular}} & \multicolumn{1}{c|}{\begin{tabular}[c]{@{}c@{}}Mean \\ (Degree)\end{tabular}} \\ \hline
+\multirow{2}{*}{45}                                                                                   & \multirow{2}{*}{90}                                                                            & V1                           & 180                                                                                        & 129.32                                                                                        & 50.68                                                                                          & \multirow{2}{*}{51.08}                                                        \\ \cline{3-6}
+                                                                                                      &                                                                                                & V2                           & 0                                                                                          & 308.51                                                                                        & 51.48                                                                                          &                                                                               \\ \hline
+\multirow{2}{*}{50}                                                                                   & \multirow{2}{*}{80}                                                                            & V1                           & 180                                                                                        & 130.61                                                                                        & 49.33                                                                                          & \multirow{2}{*}{49.3}                                                         \\ \cline{3-6}
+                                                                                                      &                                                                                                & V2                           & 0                                                                                          & 310.77                                                                                        & 49.22                                                                                          &                                                                               \\ \hline
+\multirow{2}{*}{55}                                                                                   & \multirow{2}{*}{70}                                                                            & V1                           & 180                                                                                        & 131                                                                                           & 49                                                                                             & \multirow{2}{*}{49.09}                                                        \\ \cline{3-6}
+                                                                                                      &                                                                                                & V2                           & 0                                                                                          & 310.82                                                                                        & 49.18                                                                                          &                                                                               \\ \hline
+\multirow{2}{*}{60}                                                                                   & \multirow{2}{*}{60}                                                                            & V1                           & 180                                                                                        & 130.28                                                                                        & 49.5                                                                                           & \multirow{2}{*}{49.6}                                                         \\ \cline{3-6}
+                                                                                                      &                                                                                                & V2                           & 0                                                                                          & 310.28                                                                                        & 49.71                                                                                          &                                                                               \\ \hline
+\multirow{2}{*}{65}                                                                                   & \multirow{2}{*}{50}                                                                            & V1                           & 180                                                                                        & 129.91                                                                                        & 50.87                                                                                          & \multirow{2}{*}{50.97}                                                        \\ \cline{3-6}
+                                                                                                      &                                                                                                & V2                           & 0                                                                                          & 303.91                                                                                        & 51.08                                                                                          &                                                                               \\ \hline
+\multirow{2}{*}{70}                                                                                   & \multirow{2}{*}{40}                                                                            & V1                           & 180                                                                                        & 127.19                                                                                        & 52.3                                                                                           & \multirow{2}{*}{52.99}                                                        \\ \cline{3-6}
+                                                                                                      &                                                                                                & V2                           & 0                                                                                          & 306.32                                                                                        & 53.18                                                                                          &                                                                               \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics{fig/idcurve.png}
+    \caption{Id curve of the prism}
+    \label{fig:idcurve}
+\end{figure} 
+
+From the figure
+
+Minimum angle of deviation (D) = $49.09 \degree$
+
+Angle of prism (A) = 2i - D = $60.91 \degree$
+
+\begin{equation}
+     n= \frac{sin\frac{A+D}{2}}{sin\frac{A}{2}}=\frac{sin\frac{60.91+49.09}{2}}{sin\frac{60.91}{2}} = 1.65
+\end{equation}
+
+
+
+\section*{Result}
+Angle of minimum deviation=49.09$ \degree$
+
+Angle of the prism=60.91$ \degree$
+
+Refractive index of the prism = 1.65
+
+
+\chapter{Half Wave Rectifier}
+\begin{center}
+    \LARGE
+     \textbf{Date - 08-09-2023}
+\end{center}
+
+
+\section*{Aim}
+
+To construct a half wave rectifier using diode without and with capacitor filter and find ripple factor.
+
+\section*{Apparatus}
+Diode(IN4001), Step down transformer(6-0-6) V, resistance box(10 $K\Omega$), Capacitor(220 $\mu F$ \& 0.1 $\mu F$), digital multi-meter, connecting wires.
+
+
+\section*{Principle}
+
+The process of converting ac into dc is known as rectification. In a half wave rectifier, a single diode is used, which conducts only during the positive half cycle of input ac supply.
+
+In addition to dc component, the output of a rectifier will also contain ac component. The ripple factor is defined as the ratio of root mean square (rms) value of ac component to the dc component in the rectifier output, and given by
+
+\begin{equation}
+    \gamma = \frac{V_{ac}}{V_{dc}}
+\end{equation}
+  
+For a half wave rectifier without filter $\gamma$ = 1.21
+
+A filter circuit removes ac component of the rectifier output but allows dc component to the load. With capacitor filter, a capacitor (of high capacitance) is connected across the rectifier output parallel to the load. The ripple factor for a capacitor filtered half wave rectifier is observed to be
+
+\begin{equation}
+         \gamma = \frac{1}{2\sqrt{3}fR_LC}
+ \end{equation}
+ 
+where f is input frequency, C is capacitor used for filtering and $R_L$ is the load resistance.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale = 0.4]{fig/halfwave.jpeg}
+    \caption{Half wave rectifier without filter}
+    \label{fig:enter-label}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale = 0.4]{fig/halfwave filter.jpeg}
+    \caption{Half wave rectifier with filter}
+    \label{fig:enter-label}
+\end{figure}
+\section*{Procedure}
+
+\subsection*{Without filter}
+
+230 V ac line input is stepped down by a transformer (6-0-6) V. Diode and the resistance box (10 $K\Omega$) are connected to the transformer, a capacitance of 0.1 $\mu F$ is connected to the common point of diode and resistance ($R_L$ = 100 $\Omega$) using a multimeter. The ac voltage $V_{ac}$ is measured between C and B. The ripple factor $\gamma$ = $V_{ac}$/$V_{dc}$ is formed.The measurement of $V_{dc}$ and $V_{ac}$ are carried out by introducing various $R_L$ and $\gamma$ is calculated.
+
+\subsection*{With filter}
+A capacitor,C = 220 $\mu F$ is connected parallel to the load resistance. Resistance is introduced  $V_{dc}$ and $V_{ac}$ are measured and ripple factor $\gamma$ = $V_{ac}$ / $V_{dc}$ is found. The ripple factor is also calculated by
+\begin{center}
+    $\gamma =  \frac{1}{2\sqrt{3}fR_LC}$
+\end{center}
+
+               
+
+ \section*{Observation}
+\subsection*{Ripple factor without filter}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|l|l|}
+\hline
+\begin{tabular}[c]{@{}l@{}}$R_L$\\ ($\Omega$)\end{tabular} & \begin{tabular}[c]{@{}l@{}}$V_{dc}$\\ (Volt)\end{tabular} & \begin{tabular}[c]{@{}l@{}}$V_{ac}$\\ (Volt)\end{tabular} & \begin{tabular}[c]{@{}l@{}}Ripple\\ Factor\end{tabular} \\ \hline
+100                                                     & 1.33                                                 & 1.73                                                 & 1.30                                                    \\ \hline
+200                                                     & 1.35                                                 & 1.74                                                 & 1.29                                                    \\ \hline
+300                                                     & 1.36                                                 & 1.74                                                 & 1.28                                                    \\ \hline
+400                                                     & 1.36                                                 & 1.75                                                 & 1.29                                                    \\ \hline
+500                                                     & 1.37                                                 & 1.75                                                 & 1.28                                                    \\ \hline
+600                                                     & 1.38                                                 & 1.77                                                 & 1.28                                                    \\ \hline
+700                                                     & 1.38                                                 & 1.77                                                 & 1.28                                                    \\ \hline
+800                                                     & 1.38                                                 & 1.77                                                 & 1.28                                                    \\ \hline
+900                                                     & 1.38                                                 & 1.78                                                 & 1.29                                                    \\ \hline
+1000                                                    & 1.38                                                 & 1.78                                                 & 1.29                                                    \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection*{With filter}
+
+Input frequency f = 50 Hz
+
+Capacitance used in the filter C = 100 $\mu$F
+
+% Please add the following required packages to your document preamble:
+% \usepackage{multirow}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|l|ll|}
+\hline
+\multicolumn{1}{|c|}{\multirow{2}{*}{\begin{tabular}[c]{@{}c@{}}$R_L$\\ ($\Omega$)\end{tabular}}} & \multicolumn{1}{c|}{\multirow{2}{*}{\begin{tabular}[c]{@{}c@{}}$V_{dc}$\\ (Volt)\end{tabular}}} & \multicolumn{1}{c|}{\multirow{2}{*}{\begin{tabular}[c]{@{}c@{}}$V_{ac}$\\ (Volt)\end{tabular}}} & \multicolumn{2}{c|}{Ripple Factor}         \\ \cline{4-5} 
+\multicolumn{1}{|c|}{}                                                                        & \multicolumn{1}{c|}{}                                                                      & \multicolumn{1}{c|}{}                                                                      & \multicolumn{1}{l|}{Calculated} & Observed \\ \hline
+100                                                                                           & 2.65                                                                                       & 1.07                                                                                       & \multicolumn{1}{l|}{0.5774}     & 0.4      \\ \hline
+200                                                                                           & 3.21                                                                                       & 0.77                                                                                       & \multicolumn{1}{l|}{0.2887}     & 0.24     \\ \hline
+300                                                                                           & 3.6                                                                                        & 0.61                                                                                       & \multicolumn{1}{l|}{0.1925}     & 0.17     \\ \hline
+400                                                                                           & 3.81                                                                                       & 0.49                                                                                       & \multicolumn{1}{l|}{0.1443}     & 0.13     \\ \hline
+500                                                                                           & 3.95                                                                                       & 0.42                                                                                       & \multicolumn{1}{l|}{0.1155}     & 0.1      \\ \hline
+600                                                                                           & 4.02                                                                                       & 0.36                                                                                       & \multicolumn{1}{l|}{0.0962}     & 0.089    \\ \hline
+700                                                                                           & 4.07                                                                                       & 0.31                                                                                       & \multicolumn{1}{l|}{0.0825}     & 0.076    \\ \hline
+800                                                                                           & 4.14                                                                                       & 0.28                                                                                       & \multicolumn{1}{l|}{0.0722}     & 0.068    \\ \hline
+900                                                                                           & 4.16                                                                                       & 0.26                                                                                       & \multicolumn{1}{l|}{0.0642}     & 0.0625   \\ \hline
+1000                                                                                          & 4.18                                                                                       & 0.22                                                                                       & \multicolumn{1}{l|}{0.0577}     & 0.0526   \\ \hline
+\end{tabular}
+\end{table}
+
+
+\section*{Result}
+Half wave rectifier is constructed without and  with filter and ripple factor is found.
+
+\chapter{Full Wave Rectifier}
+\begin{center}
+    \LARGE
+     \textbf{Date - 08-09-2023}
+\end{center}
+
+\section*{Aim}
+
+To construct a centre-tapped full wave rectifier without and with a capacitor filter and to find the ripple factor.
+
+\section*{Apparatus}
+
+Two diodes (IN 4001), transformer (6-0-6) V, resistance box 10 $K\Omega$ $(R_L)$, Capacitor ($220 \mu F$), 0.1 $\mu F$, multi-meter, connecting wires.
+
+
+\section*{Principle}
+The process of converting AC into DC is known as rectification. In a center-tapped full wave rectifier, two diodes are used with the center-tap of the secondary winding of the transformer. During the positive half cycle, one diode conducts while for the negative half cycle, the other diode conducts. The output is taken across the load resistance.\\
+In addition to DC components, the output of a rectifier will also contain AC components. The ripple factor is defined as the ratio of RMS value of ac components to the dc components in the rectified output. The ripple factor
+
+\begin{equation}
+    \gamma=\frac{V_{ac}}{V_{dc}}
+\end{equation}
+
+In full wave rectification, the ripple factor is 0.48.
+
+A filter circuit removes the AC component of the rectifier output but allows the DC component to reach the load. For a full wave rectifier, the ripple factor is given by
+
+\begin{equation}
+    \gamma=\frac{1}{4\sqrt{3}fR_LC}
+\end{equation}
+
+where f is the AC input frequency, C is the filter capacitance and $R_L$ is the load resistance.\\
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.2]{fig/fullwave.jpg}
+    \caption{Full wave rectifier without filter}
+    \label{fig:fwr}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale = 0.4]{fig/fullwave filter.jpg}
+    \caption{Full wave rectifier with filter}
+    \label{fig:fwr filter}
+\end{figure}
+
+\section*{Procedure}
+
+\subsection*{Without filter}
+
+Connections are made as in Figure 1. The 230V AC supply voltage is stepped down by transformer (6-0-6)V and two diodes are connected so as to use one-half of the input voltage. The load $R_L$ is connected between the common point A of the diode and the center-tapped B of the transformer. A capacitor $0.1 \mu F$ is also connected at A.
+
+DC voltage $V_{dc}$ is measured across $R_4$ (between A and B) by introducing a resistance ($R_L = 100 \Omega$) using a multi-meter. the AC voltage V is measured between C and B. The ripple factor $\gamma = \frac{V_{ac}}{V_{dc}}$  is found. the measurement of $V_{ac}$ and $V_{dc}$ are carried out by introducing various $R_L$ and $\gamma$ is calculated.
+
+\subsection*{With filter}
+
+In the above circuit, a capacitance C = 100 $\mu F$ is connected parallel to the load resistance as in Figure 2. Resistance is introduced, $V_{dc}$ and $V_{ac}$ are measured before and the ripple factor $\gamma = {\frac{V_{ac}}{V_{dc}}}$.
+
+the ripple factor is also calculated by $\gamma = {\frac{1}{4\sqrt{3}R_L C}}$
+
+\section*{Observation}
+
+
+\subsection*{Ripple factor without filter}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|l|l|}
+\hline
+\multicolumn{1}{|c|}{\multirow{2}{*}{\begin{tabular}[c]{@{}c@{}}$R_L$\\ ($\Omega$)\end{tabular}}} & \multicolumn{1}{c|}{\multirow{2}{*}{\begin{tabular}[c]{@{}c@{}}$V_{dc}$\\ (Volt)\end{tabular}}} & \multicolumn{1}{c|}{\multirow{2}{*}{\begin{tabular}[c]{@{}c@{}}$V_{ac}$\\ (Volt)\end{tabular}}} & \multicolumn{1}{c|}{\multirow{2}{*}{Ripple Factor}} \\
+\multicolumn{1}{|c|}{}                                                                         & \multicolumn{1}{c|}{}                                                                      & \multicolumn{1}{c|}{}                                                                      & \multicolumn{1}{c|}{}                               \\ \hline
+100                                                                                            & 2.65                                                                                       & 1.56                                                                                       & 0.5887                                              \\ \hline
+200                                                                                            & 2.7                                                                                        & 1.57                                                                                       & 0.5815                                              \\ \hline
+300                                                                                            & 2.72                                                                                       & 1.58                                                                                       & 0.5809                                              \\ \hline
+400                                                                                            & 2.74                                                                                       & 1.58                                                                                       & 0.5766                                              \\ \hline
+500                                                                                            & 2.75                                                                                       & 1.59                                                                                       & 0.5782                                              \\ \hline
+600                                                                                            & 2.76                                                                                       & 1.6                                                                                        & 0.5797                                              \\ \hline
+700                                                                                            & 2.78                                                                                       & 1.61                                                                                       & 0.5791                                              \\ \hline
+800                                                                                            & 2.82                                                                                       & 1.63                                                                                       & 0.578                                               \\ \hline
+900                                                                                            & 2.84                                                                                       & 1.63                                                                                       & 0.5739                                              \\ \hline
+1000                                                                                           & 2.84                                                                                       & 1.63                                                                                       & 0.5739                                              \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection*{Ripple factor with filter}
+Supply line frequency  f = 50 Hz\\
+Capacitance in the filter circuit C = 100 $\mu F$
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|l|ll|}
+\hline
+\multicolumn{1}{|c|}{\multirow{2}{*}{\begin{tabular}[c]{@{}c@{}}$R_L$\\ ($\Omega$)\end{tabular}}} & \multicolumn{1}{c|}{\multirow{2}{*}{\begin{tabular}[c]{@{}c@{}}$V_dc$\\ (Volt)\end{tabular}}} & \multicolumn{1}{c|}{\multirow{2}{*}{\begin{tabular}[c]{@{}c@{}}$V_ac$\\ (Volt)\end{tabular}}} & \multicolumn{2}{c|}{Ripple Factor}                              \\ \cline{4-5} 
+\multicolumn{1}{|c|}{}                                                                         & \multicolumn{1}{c|}{}                                                                      & \multicolumn{1}{c|}{}                                                                      & \multicolumn{1}{c|}{Calculated} & \multicolumn{1}{c|}{Observed} \\ \hline
+100                                                                                            & 3.58                                                                                       & 0.67                                                                                       & \multicolumn{1}{l|}{0.2887}     & 0.1872                        \\ \hline
+200                                                                                            & 3.94                                                                                       & 0.43                                                                                       & \multicolumn{1}{l|}{0.1443}     & 0.1091                        \\ \hline
+300                                                                                            & 4.14                                                                                       & 0.33                                                                                       & \multicolumn{1}{l|}{0.0962}     & 0.0797                        \\ \hline
+400                                                                                            & 4.27                                                                                       & 0.27                                                                                       & \multicolumn{1}{l|}{0.0722}     & 0.0632                        \\ \hline
+500                                                                                            & 4.28                                                                                       & 0.23                                                                                       & \multicolumn{1}{l|}{0.0577}     & 0.0537                        \\ \hline
+600                                                                                            & 4.33                                                                                       & 0.2                                                                                        & \multicolumn{1}{l|}{0.0481}     & 0.0462                        \\ \hline
+700                                                                                            & 4.37                                                                                       & 0.18                                                                                       & \multicolumn{1}{l|}{0.0412}     & 0.0412                        \\ \hline
+800                                                                                            & 4.41                                                                                       & 0.17                                                                                       & \multicolumn{1}{l|}{0.0361}     & 0.0385                        \\ \hline
+900                                                                                            & 4.46                                                                                       & 0.16                                                                                       & \multicolumn{1}{l|}{0.0321}     & 0.0359                        \\ \hline
+1000                                                                                           & 4.49                                                                                       & 0.15                                                                                       & \multicolumn{1}{l|}{0.0289}     & 0.0334                        \\ \hline
+\end{tabular}
+\end{table}
+
+\section*{Result}
+Center-tap full wave rectifier is constructed with and without filter and the ripple factor is found.
+
+
+
+\chapter{Diode Characteristics AC And DC Resistance}
+\begin{center}
+    \LARGE
+     \textbf{Date - 08-09-2023}
+\end{center}
+
+ \section*{Aim}
+To draw the characteristics curve of forward biased pn junction and to determine the static and dynamic resistance of the given diode.
+\section*{Apparatus}
+One semiconductor diode (Ge or Si) diodes IN4001, IN4007 or 0A79, a battery of 6V, a rheostat of 20 $\Omega$ or 30 $\Omega$, a resistance of 10 $\Omega$, a milli ammeter(0 to 100 mA), a voltmeter(0 to 3V range), connecting wires and a key.
+\section*{Theory}
+On placing a small piece of indium on a piece of n-type semiconductor and heating the whole to a high temperature some part of the fused indium penetrates the surface of the n-type semiconductor. The excessive concentration of indium converts the n- type into p-type semiconductor. Thus there forms a p-type layer immediately in contact with a layer of n-type and a p-n junction is formed. In order to limit the high rate of recombination that would otherwise occur at the junction of two separate crystals the whole p-n junction is made a part of a single continuous crystal of semiconductor. The junction is protected by enclosing it into a light tight capsule. Commonly available diodes are IN4001, IN4007, OA79, IN914. IN821, IN746A, etc.\\
+A p-n junction diode gets forward biased when its p side is connected to the positive terminal of the supply voltage and n to the negative terminal. The forward characteristic of a typical silicon diode is shown as the variation of I, versus V.. Initially for voltage upto 0.5V, there is not much rise in current due to the barrier potential. Beyond this current starts rising. The forward voltage, when the current starts rising is termed as the knee voltage, represented as V. The resistance offered by a p-n junction in forward biasing is much less than that in the case of reverse biasing. It is of the order of few ohms. Generally two types of resistances, static and dynamic resistance of the diode are considered.\\
+
+\begin{figure}
+    \centering
+    \includegraphics[scale=0.2]{fig/diode_char.jpeg}
+    \caption{Circuit Diagram}
+    \label{fig:enter-label}
+\end{figure}
+
+\subsection*{Static Resistance}
+
+It is also called as direct current (d.c.) resistance of the diode and is defined as the ratio of the direct voltage to the direct current at a point on the curve, Mathematically
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 7cm]{fig/ivcurve.pdf}
+    \caption{I-V curve}
+    \label{fig:enter-label}
+\end{figure}
+
+$R_{static}$ at P\  $={\frac{Direct\hspace{.1cm}voltage\hspace{.1cm} at\hspace{.1cm} P}{Direct\hspace{.1cm} current\hspace{.1cm} at\hspace{.1cm} P }}$
+
+\section*{Procedure}
+Connections are done as shown in the circuit diagram. A p-n diode forward bias offers negligible resistance, so in order to avoid excessive currents drawn by it connect a resistance R-1012 in series with the diode. Adjust the potentiometer of the potential divider arrangement to a minimum value. Switch on the power supply and gradually increase the pd across the diode. Note the values of p.d in voltmeter and corresponding values in milli ammeter (mA). After a certain value of p.d the current through the diode starts increasing. This is the knee voltage (V). Note values of p.d and the corresponding diode current at intervals of p.d of 0.05 V. Take observations till the current rises to about 30 mA. Using the above data draw a graph by taking, voltage along the X-axis and current along the Y-axis. We get a graph as shown in figure. From this d.c forward resistance (static resistance) and a.c forward resistance (dynamic resistance) can be calculated as explained above.
+
+\section*{Observation}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|lllll|}
+\hline
+\multicolumn{5}{|c|}{Diode   charectiristics}                                                                         \\ \hline
+\multicolumn{2}{|c|}{Forward Biased}                    & \multicolumn{1}{l|}{} & \multicolumn{2}{l|}{Reverse Biased} \\ \cline{1-2} \cline{4-5} 
+\multicolumn{1}{|l|}{V(V)} & \multicolumn{1}{l|}{I(mA)} & \multicolumn{1}{l|}{} & \multicolumn{1}{l|}{V(V)}  & I(mA)  \\ \cline{1-2} \cline{4-5} 
+\multicolumn{1}{|l|}{0}    & \multicolumn{1}{l|}{0}     & \multicolumn{1}{l|}{} & \multicolumn{1}{l|}{0}     & 0      \\ \cline{1-2} \cline{4-5} 
+\multicolumn{1}{|l|}{0.1}  & \multicolumn{1}{l|}{0}     & \multicolumn{1}{l|}{} & \multicolumn{1}{l|}{1}     & 0      \\ \cline{1-2} \cline{4-5} 
+\multicolumn{1}{|l|}{0.2}  & \multicolumn{1}{l|}{0}     & \multicolumn{1}{l|}{} & \multicolumn{1}{l|}{2}     & 0      \\ \cline{1-2} \cline{4-5} 
+\multicolumn{1}{|l|}{0.3}  & \multicolumn{1}{l|}{0}     & \multicolumn{1}{l|}{} & \multicolumn{1}{l|}{3}     & 0.2    \\ \cline{1-2} \cline{4-5} 
+\multicolumn{1}{|l|}{0.4}  & \multicolumn{1}{l|}{0}     & \multicolumn{1}{l|}{} & \multicolumn{1}{l|}{4}     & 0.2    \\ \cline{1-2} \cline{4-5} 
+\multicolumn{1}{|l|}{0.5}  & \multicolumn{1}{l|}{0}     & \multicolumn{1}{l|}{} & \multicolumn{1}{l|}{5}     & 0.2    \\ \cline{1-2} \cline{4-5} 
+\multicolumn{1}{|l|}{0.6}  & \multicolumn{1}{l|}{2}     & \multicolumn{1}{l|}{} & \multicolumn{1}{l|}{6}     & 0.3    \\ \cline{1-2} \cline{4-5} 
+\multicolumn{1}{|l|}{0.7}  & \multicolumn{1}{l|}{10}    & \multicolumn{1}{l|}{} & \multicolumn{1}{l|}{7}     & 0.4    \\ \cline{1-2} \cline{4-5} 
+\multicolumn{1}{|l|}{0.8}  & \multicolumn{1}{l|}{80}    & \multicolumn{1}{l|}{} & \multicolumn{1}{l|}{8}     & 0.4    \\ \cline{1-2} \cline{4-5} 
+\multicolumn{1}{|l|}{0.9}  & \multicolumn{1}{l|}{300}   & \multicolumn{1}{l|}{} & \multicolumn{1}{l|}{9}     & 0.6    \\ \hline
+\end{tabular}
+\end{table}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=8cm]{fig/ivcurve.png}
+    \caption{IV characteristics of diode}
+\end{figure}
+
+
+$R_{dynamic}$ = ${\frac{AB}{DC}}$ = $1.428$ $\Omega$
+
+\noindent$R_{static}$ = ${\frac{OA}{OB}}$ =  $10 \Omega$
+
+\section*{Result}
+
+The value of static resistance of diode  = 1.428 $\Omega$
+
+\noindent The value of dynamic resistance of diode = 10  $\Omega$
+
+\chapter{Voltage Doubler}
+\begin{center}
+    \LARGE
+     \textbf{Date - 14-09-2023}
+\end{center}
+
+\section*{Aim}
+To construct a voltage doubler and measure the output voltages.
+
+\section*{Apparatus}
+Diodes, capacitors, resistors, dimmerstat, digital multi-meter etc.
+
+\section*{Principle}
+A voltage doubler is a device to produce a dc voltage equal to twice the peak input ac voltage. figure represents a voltage doubler using two diodes D$_1$, D$_2$ and two capacitors C$_1$ , C$_2$. At the peak of the negative half cycle of the input ac voltage, the diode D$_1$ is forward biased and D$_2$ is reverse biased. Now the capacitor C$_1$ charges to the peak voltage V$_m$. At the peak of the positive half cycle D$_1$ is reverse biased and D$_2$ is forward biased. Because the input source and C$_1$ are in series, C$_2$ will try to charge to 2V$_m$. At no load condition the voltage across C$_2$ will be 2V$_m$
+
+\begin{figure}
+    \centering
+    \includegraphics[scale = 0.2]{fig/voltage doubler.jpg}
+    \caption{Voltage Doubler Circuit}
+    \label{fig:enter-label}
+\end{figure}
+\section*{Procedure}
+The primary of the step down transformer is connected to a dimmerstat and the input ac voltage is derived from the secondary of the transformer. The voltage doubler is constructed. The output dc voltage is measured using a digital multimeter as indicated in the figure. Using dimmerstat, different input voltages are applied and the output dc voltages are measured.
+
+ \section*{Observation}
+ \subsection*{Voltage Doubler}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|l|l|}
+\hline
+\multicolumn{1}{|c|}{\begin{tabular}[c]{@{}c@{}}$V_{ac}$ (RMS)\\ (Volt)\end{tabular}} & \multicolumn{1}{c|}{\begin{tabular}[c]{@{}c@{}}$Vp_{ac}$\\ = $\sqrt{2}\times$ $V_{ac}$ RMS\\ \\ (Volt)\end{tabular}} & \multicolumn{1}{c|}{\begin{tabular}[c]{@{}c@{}}Calculated\\ Output\\ (Volt)\end{tabular}} & \multicolumn{1}{c|}{\begin{tabular}[c]{@{}c@{}}Observed \\ Output\\ (Volt)\end{tabular}} \\ \hline
+11.45                                                                            & 16.19                                                                                                       & 34.82                                                                                     & 33.51                                                                                    \\ \hline
+12.31                                                                            & 17.41                                                                                                       & 36.97                                                                                     & 35.5                                                                                     \\ \hline
+13.07                                                                            & 18.48                                                                                                       & 38.89                                                                                     & 37.54                                                                                    \\ \hline
+13.75                                                                            & 19.44                                                                                                       & 41.69                                                                                     & 39.67                                                                                    \\ \hline
+14.74                                                                            & 20.84                                                                                                       & 43.98                                                                                     & 41.3                                                                                     \\ \hline
+15.56                                                                            & 21.99                                                                                                       & 45.39                                                                                     & 42.34                                                                                    \\ \hline
+\end{tabular}
+\end{table}
+
+\section*{Result}
+Voltage doubler is constructed and the output dc voltage is measured.
+
+\chapter{Operational Amplifier}
+\begin{center}
+    \LARGE
+     \textbf{Date - 14-09-2023}
+\end{center}
+\section*{Aim}
+
+To set up OP amp adder circuits and to verify the outputs.
+
+\section*{Apparatus}
+
+Power supplies, OP amp IC 741, resistor, bread board, signal generator, multi-meter.
+
+\section*{Principle}
+
+Operational Amplifier commonly known as Op-Amp, is a linear electronic device having three terminals, two high impedance input and one output terminal. Op-Amp can perform multiple function when attached to different feedback combinations like resistive, capacitive or both. Generally it is used as voltage amplifier and the output voltage of the Op-Amp is the difference between the voltages at its two input terminals. 
+
+For an inverter the theoretical gain is $\frac{R_2}{R_1}$ where $R_1$ and $R_2$ are the two resistances shown in the figure \ref{fig:opamp}. The adder circuit give the sum of input voltages. A reference voltage and a DC voltage are given to the IC as inputs. Since the circuits is an inverting type, the output will e the inverted and amplified sum of the inputs
+$$V_O = -(\frac{R_f}{R_i}) \times (V_i + V_{ref})$$
+
+If both $R_f$ and $R_i$ are equal, the output will be the inverted sum of the inputs.
+
+\section*{Procedure}
+
+Connections are done as shown in figure \ref{fig:opamp}. A reference DC voltage of 2 V is given to the inverting input pin 2 as shown in diagram. A variable DC power supply is also connected to pin 2 as shown. The input and output voltages are measured using a digital multi-meter. The experiment is repeated with different input voltage values on the variable DC power supply.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.4]{fig/opamp.png}
+    \caption{OP Amp Adder Circuit}
+    \label{fig:opamp}
+\end{figure}
+
+\section*{Observations}
+
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|l|l|}
+\hline
+\multicolumn{1}{|c|}{\begin{tabular}[c]{@{}c@{}}$V_{ref}$\\ (Volt)\end{tabular}} & \multicolumn{1}{c|}{\begin{tabular}[c]{@{}c@{}}$V_i$\\ (Volt)\end{tabular}} & \multicolumn{1}{c|}{\begin{tabular}[c]{@{}c@{}}$V_o$ measured\\ (Volts)\end{tabular}} & \multicolumn{1}{c|}{\begin{tabular}[c]{@{}c@{}}$V_o$ Calculated\\ (Volts)\end{tabular}} \\ \hline
+2                                                                           & 1.2                                                                      & 3.41                                                                               & 3.2                                                                                  \\ \hline
+2                                                                           & 2                                                                        & 4.28                                                                               & 4                                                                                    \\ \hline
+2                                                                           & 4                                                                        & 6.21                                                                               & 6                                                                                    \\ \hline
+2                                                                           & 6                                                                        & 8.3                                                                                & 8                                                                                    \\ \hline
+2                                                                           & 8                                                                        & 10.05                                                                              & 10                                                                                   \\ \hline
+\end{tabular}
+\end{table}
+
+
+\section*{Result}
+Studying of summing amplifier is done.
+
+
+
+\end{document}
+

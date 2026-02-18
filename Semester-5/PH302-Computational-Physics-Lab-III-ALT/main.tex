@@ -1,0 +1,50 @@
+\documentclass[11pt]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper, total={170mm,220mm}]{geometry}
+\usepackage{titlesec}
+\usepackage{multirow}
+\usepackage{graphicx}
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\centering}{\LARGE Experiment\hspace{0.2cm} \thechapter }{0 pt}{\Huge}
+  \titlespacing{\chapter}{0pt}{0pt}{8pt}  
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[RO,LE]{\thepage}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{#1}}
+\fancyhead[CO,CE]{\leftmark}
+\setlength{\headheight}{13.59999pt}
+\usepackage[framemethod=TikZ]{mdframed}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{gensymb}
+\usepackage{pdflscape}
+
+\usepackage{graphicx} % Required for inserting images
+
+\title{Physics Practical\\ Semester 5}
+\author{Sadasivan MJ}
+\date{November 2023}
+
+\begin{document}
+
+\tableofcontents
+\chapter{Spectrometer - Stokes Formula}
+
+\section{Aim}
+\textit{To determine the angle of emergence $i_2$ corresponding to known angle of incidence $i_1$, and hence to calculate refractive index of the material of the prism using stoke's formula.}
+
+\section{Apparatus}
+Spectrometer, Prism, Sodium vapour lamp
+\section{Principle}
+By using stokes formula,
+
+\begin{equation}
+    \frac{tan(\frac{r_1-r_2}{2})}{tan(\frac{r_1+r_2}{2})}  = \frac{tan(\frac{i_1-i_2}{2})}{tan(\frac{i_1+i_2}{2})} \label{stokes}
+\end{equation}
+\section{Procedure}
+The preliminary adjustments of the spectrometer are made. The angle of the prism is determined, or assumed. The prism is set for any required angle of incidence $i_1$ and the corresponding the angle of deviation (d) is measured. $i_2$ is calculated using the equation $i_2 = d + A - i_1$. Using Stokes formula \ref{stokes}, $r_1$ and $r_2$ are calculated . Therefore, the refractive index is calculated. The experiment is repeated for difference angle of incidence and the mean value of n is found out.
+
+\section{Observation}
+\end{document}

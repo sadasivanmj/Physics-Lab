@@ -1,0 +1,931 @@
+\documentclass[11pt,a4paper]{report}
+\usepackage{tcolorbox}
+\usepackage{graphicx}
+\usepackage{svg}
+\usepackage[a4paper, margin={1.5in,1.5in}]{geometry}
+\usepackage{pdflscape}
+\usepackage{float}
+\tcbuselibrary{minted,breakable,xparse,skins}
+\usepackage{float}
+\usepackage{newtxtext,newtxmath}
+
+\DeclareTCBListing{mintedbox}{O{}m!O{}}{%
+  breakable=true,
+  listing engine=minted,
+  listing only,
+  minted language=#2,
+  minted style=default,
+  minted options={%
+    linenos,
+    gobble=0,
+    breaklines=true,
+    breakafter=,,
+    fontsize=\small,
+    numbersep=10pt,
+    #1},
+  boxsep=0pt,
+  left skip=0pt,
+  right skip=0pt,
+  left=25pt,
+  right=0pt,
+  top=3pt,
+  bottom=3pt,
+  arc=3pt,
+  leftrule=1pt,
+  rightrule=1pt,
+  bottomrule=1.5pt,
+  toprule=1.5pt,
+  colback=white,
+  colframe=black,
+  enhanced,
+  #3}
+
+
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\centering}{\LARGE Experiment\hspace{0.2cm} \thechapter }{0 pt}{\Huge}
+  \titlespacing{\chapter}{0pt}{0pt}{8pt}  
+
+\begin{document}
+
+\begin{titlepage}
+    \begin{center}
+        \vspace*{1cm}
+        \Huge\textbf{LAB REPORT}\\[0.5cm]
+        \Large \textbf{IPH2250 Physics Lab – Classical Mechanics and Nulear Physics}\\[1.5cm]
+        \textbf{Submitted by}\\[0.5cm]
+        \Large \textbf{Name: Sadasivan MJ}\\
+        \Large \textbf{Reg. No: 22IPH111}\\[3cm]
+        
+        \includegraphics[width=0.6\textwidth]{marian-college-02.png}\\[4cm] % Uncomment if you have a logo
+        
+        \textbf{MARIAN COLLEGE KUTTIKKANAM (AUTONOMOUS)}\\
+        \textbf{PEERMADE, KERALA-685531}\\
+        \textbf{MARCH 2025}\\
+        
+        \textbf{DEPARTMENT OF PHYSICS}
+    \end{center}
+\end{titlepage}
+
+% Certificate Page
+\newpage
+\thispagestyle{empty}
+\begin{center}
+    \huge\textbf{CERTIFICATE}\\[1cm]
+\end{center}
+\noindent This is to certify that this is the bonafide record of the Lab work of Physics Lab (IPH2250) done by the candidate \textbf{Mr. Sadasivan MJ} with the Enrollment No \textbf{22IPH111} of Integrated Master of Science in Physics, during the academic year of 2024-25.\\[2cm]
+
+\begin{flushright}
+    \textbf{Certified by:}\\[1 cm]
+    \textbf{Dr. Hanna B}\\
+    Course Coordinator\\
+    Department of Physics\\
+    Marian College Kuttikkanam (Autonomous)\\
+    Peermade – 685531\\
+\end{flushright}
+
+\vfill
+
+\noindent \textbf{Examiner}\\
+Name: \\
+Signature: \\[1cm]
+
+\noindent \textbf{Place:} Kuttikkanam\\
+\textbf{Date:}
+
+\addtocontents{toc}{\protect\thispagestyle{empty}}
+\tableofcontents
+\thispagestyle{empty}
+\newpage
+
+\chapter{Hohmann Orbit Transfer}
+\begin{center}
+     \textbf{Date - 25-11-2024}
+\end{center}
+
+\section{Aim}
+\textit{To simulate Hohmann transfer orbit from LEO to Mars orbit.}
+\section{Principle}
+\subsection*{Introduction}
+An orbit is the curved path that an object in space (such as a star, planet, moon, asteroid or spacecraft) takes around another object due to gravity. Upon launch, a satellite or spacecraft is most often placed in one of several particular orbits around Earth – or it might be sent on an interplanetary journey, meaning that it does not orbit Earth anymore, but instead orbits the Sun until its arrival at its final destination, like Mars or Jupiter.
+\begin{enumerate}
+    \item Geostationary orbit (GEO) 
+    \item Low Earth orbit (LEO) 
+    \item Medium Earth orbit (MEO) 
+    \item Polar orbit and Sun-synchronous orbit (SSO)
+    \item Transfer orbits and geostationary transfer orbit (GTO)
+    \item Lagrange points (L-points)
+\end{enumerate}
+\subsubsection{Transfer Orbits}
+Transfer orbits are a special kind of orbit used to go from one orbit to another. Often, the satellites are instead placed on a transfer orbit: an orbit where, by using relatively little energy from built-in motors, the satellite or spacecraft can move from one orbit to another.
+
+The total energy of the smaller body is the sum of its kinetic energy and potential energy, and this total energy also equals half the potential at the average distance a(the semimajor axis)
+
+$$E = \frac{mv^2}{2}-\frac{GMm}{r} = -\frac{GMm}{2a}$$
+
+Solving this, we get
+
+$$v^2 = \mu (\frac{2}{r}-\frac{1}{a})$$
+
+where
+\begin{itemize}
+    \item $v$ is the speed of orbiting body
+    \item $\mu=GM$ is the standard gravitational parameter
+    \item $r$ is the distance of the orbiting body from the primary orbit
+    \item $a$ is he semi major axis of the body's orbit
+\end{itemize}
+
+Assume $r_1$ and $r_2$ are the radii of the circular orbits of departure and arrival. For entering elliptical orbit at $r=r_1$ from $r_1$ circular orbit
+$$\Delta v_1 = \sqrt{\frac{\mu}{r_1}}(\sqrt{\frac{2r_2}{r_1+r_2}}-1)$$
+For leaving elliptical orbit at $r=r_2$ to the $r_2$ circular orbit
+$$\Delta v_2 = \sqrt{\frac{\mu}{r_2}}(1-\sqrt{\frac{2r_1}{r_1+r_2}})$$
+Then
+$$\Delta v_{total} = \Delta v_1 + \Delta v_2$$
+
+\section{Code}
+
+\begin{mintedbox}{python}
+import numpy as np
+from scipy.integrate import solve_ivp
+import matplotlib.pyplot as plt
+
+# Constants
+G = 6.67430e-11  # Gravitational constant, m^3/kg/s^2
+M_sun = 1.989e30  # Mass of the Sun, kg
+AU = 1.496e11  # 1 Astronomical Unit, m (average distance Earth-Sun)
+YEAR = 365.25 * 24 * 3600  # Seconds in a year
+
+# Orbital radii (approximate, circular orbits)
+r_earth = AU  # Radius of Earth's orbit around the Sun
+r_mars = 1.524 * AU  # Radius of Mars' orbit around the Sun
+
+# Calculate transfer orbit semi-major axis
+a_transfer = (r_earth + r_mars) / 2
+
+# Calculate orbital periods
+T_earth = 2 * np.pi * np.sqrt(r_earth**3 / (G * M_sun))
+T_mars = 2 * np.pi * np.sqrt(r_mars**3 / (G * M_sun))
+T_transfer = np.pi * np.sqrt(a_transfer**3 / (G * M_sun))
+
+# Initial velocities (circular orbits)
+v_earth = np.sqrt(G * M_sun / r_earth)
+v_mars = np.sqrt(G * M_sun / r_mars)
+
+# Delta-V for Hohmann transfer
+
+
+# Initial state for the spacecraft (position and velocity vectors)
+r0 = np.array([r_earth, 0])  # Initial position (on Earth's orbit)
+v0 = np.array([0, v_earth + delta_v1])  # Initial velocity after first burn
+
+# Define the equations of motion
+def equations(t, y):
+    rx, ry, vx, vy = y
+    r = np.sqrt(rx**2 + ry**2)
+    ax = -G * M_sun * rx / r**3
+    ay = -G * M_sun * ry / r**3
+    return [vx, vy, ax, ay]
+
+# Time span for integration (1.5 times the transfer time)
+t_span = (0, 2 * T_transfer)
+# Initial conditions vector
+y0 = [r0[0], r0[1], v0[0], v0[1]]
+
+# Solve the differential equations
+sol = solve_ivp(equations, t_span, y0, max_step=10000, rtol=1e-8)
+
+# Extract results
+rx, ry = sol.y[0], sol.y[1]
+
+# Plotting the Earth, Mars, and transfer orbit
+fig, ax = plt.subplots(figsize=(8, 8))
+ax.plot(rx / AU, ry / AU, label="Transfer Orbit", color="orange")
+ax.plot([r_earth / AU * np.cos(t) for t in np.linspace(0, 2 * np.pi, 500)],
+        [r_earth / AU * np.sin(t) for t in np.linspace(0, 2 * np.pi, 500)],
+        label="Earth Orbit", color="blue")
+ax.plot([r_mars / AU * np.cos(t) for t in np.linspace(0, 2 * np.pi, 500)],
+        [r_mars / AU * np.sin(t) for t in np.linspace(0, 2 * np.pi, 500)],
+        label="Mars Orbit", color="red")
+
+# Mark Earth, Mars, and Sun
+ax.plot(0, 0, 'yo', markersize=12, label="Sun")
+ax.plot(r_earth / AU, 0, 'bo', label="Earth Start")
+ax.plot(r_mars / AU * np.cos(np.pi), r_mars / AU * np.sin(np.pi), 'ro', label="Mars Encounter")
+
+# Formatting
+ax.set_aspect('equal')
+ax.set_xlabel("x (AU)")
+ax.set_ylabel("y (AU)")
+ax.set_title("Hohmann Transfer from Earth to Mars")
+ax.legend()
+plt.grid()
+plt.show()
+
+\end{mintedbox}
+
+\section{Output}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{output/hohmann.png}
+    \caption{output}
+    \label{fig:enter-label}
+\end{figure}
+
+\section{Result}
+Hohmann transfer orbit from LEO to Mars orbit was simulated.
+
+\chapter{Radioactive Decay}
+\begin{center}
+     \textbf{Date - 9-12-2024}
+\end{center}
+
+\section{Aim}
+\textit{Draw graphs for radioactive disintegrations with different decay rates for different substances.
+Also, calculate the half-lifes in each case.}
+
+\section{Principle}
+
+Radioactive decay is a stochastic process where an unstable nucleus transforms into a more stable one by emitting radiation. The number of nuclei remaining undecayed at any time \( t \) follows an \textbf{exponential decay law}.
+
+The decay rate is proportional to the number of undecayed nuclei at any time \( t \). Mathematically, this is expressed as follows:
+
+\[
+\frac{dN}{dt} = -\lambda N
+\]
+
+where:
+\begin{itemize}
+    \item \( N(t) \): Number of undecayed nuclei at time \( t \),
+    \item \( \lambda \): Decay constant (probability of decay per unit time),
+    \item \( \frac{dN}{dt} \): Rate of decay.
+\end{itemize}
+
+By solving the differential equation, we obtain the exponential decay law:
+
+\[
+N(t) = N_0 e^{-\lambda t}
+\]
+
+\section{Code}
+
+\begin{mintedbox}{python}
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Define constants for simulation
+time = np.linspace(0, 10, 1000)  # Time range (arbitrary units)
+decay_constants = [0.1, 0.3, 0.5]  # Different decay constants (lambda)
+initial_amount = 100  # Initial amount of radioactive substance
+
+# Function to calculate the radioactive decay
+def radioactive_decay(N0, decay_constant, t):
+    return N0 * np.exp(-decay_constant * t)
+
+# Calculate the half-life for each decay constant
+half_lives = [np.log(2) / decay_constant for decay_constant in decay_constants]
+
+# Plot the radioactive decay for different decay rates
+plt.figure(figsize=(10, 6))
+for decay_constant, half_life in zip(decay_constants, half_lives):
+    decay_values = radioactive_decay(initial_amount, decay_constant, time)
+    plt.plot(time, decay_values, label=f"λ={decay_constant}, T½={half_life:.2f} units")
+
+# Plot customization
+plt.title("Radioactive Decay with Different Decay Rates")
+plt.xlabel("Time (arbitrary units)")
+plt.ylabel("Amount of Substance")
+plt.legend()
+plt.grid()
+plt.show()
+
+# Display the half-lives
+half_lives
+
+    
+\end{mintedbox}
+
+\section{Output}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{output/decay.png}
+    \caption{Output}
+    \label{fig:enter-label}
+\end{figure}
+
+\section{Result}
+Graphs for radioactive disintegrations were found with different decay rates for different substances and their half-lifes.
+
+\chapter{Plot the trajectory of scattering $\alpha$ particle}
+\begin{center}
+     \textbf{Date - 30-12-2024}
+\end{center}
+\section{Aim}
+\textit{To Plot the trajectory of a $\alpha$-particle in Rutherford scattering and determine the values of the impact parameter.}
+\section{Principle}
+\subsection*{Introduction}
+The Rutherford gold foil experiment, conducted by Ernest Rutherford in 1909, was a pivotal study in the history of atomic physics. Rutherford’s setup involved a thin sheet of gold foil, an alpha particle source, and a circular detector coated with a phosphorescent material to observe the behavior of the particles.  
+
+In the experiment, Rutherford directed a beam of alpha particles, which are positively charged helium nuclei, at an extremely thin gold foil, only a few atoms thick. Surrounding the foil was a circular detector with a phosphorescent screen. When the alpha particles struck the screen, they produced tiny flashes of light, allowing their trajectories to be recorded. 
+
+The results of Rutherford’s experiment were surprising. Most of the alpha particles passed straight through the gold foil without any deflection, suggesting that atoms are largely empty space. Some particles, however, were deflected at small angles, indicating the presence of a concentrated region of positive charge within the atom. Even more astonishing was the observation that a very small fraction of the alpha particles were deflected at angles greater than 90 degrees, with some bouncing straight back in the direction from which they had come. Rutherford later described this phenomenon as being akin to firing a cannonball at a piece of tissue paper and having it bounce back.  
+
+From these observations, Rutherford concluded that the positive charge and most of the mass of an atom are concentrated in a tiny, dense region at its center, which he called the nucleus. The rest of the atom is mostly empty space, with electrons orbiting the nucleus at relatively large distances. This nuclear model of the atom replaced the plum pudding model and provided a more accurate description of atomic structure. 
+
+This simulation models the trajectories of alpha particles scattered by a gold nucleus, inspired by Rutherford's gold foil experiment. It employs principles of classical physics, including Coulomb's law and Newton's second law, to compute the paths of the particles.
+
+\subsection*{Coulomb's Law}
+
+The force between two charged particles is described by Coulomb’s law:
+\[
+F = \frac{k q_1 q_2}{r^2},
+\]
+where \(k\) is Coulomb’s constant, \(q_1\) and \(q_2\) are the charges of the interacting particles, and \(r\) is the distance between them. For this simulation:
+\begin{itemize}
+    \item \(q_\alpha\): Charge of the alpha particle.
+    \item \(q_{\text{gold}}\): Charge of the gold nucleus.
+\end{itemize}
+The interaction leads to the deflection of the alpha particle as it approaches the nucleus.
+
+\subsection*{Newton's Second Law}
+
+The motion of the alpha particle is governed by Newton’s second law:
+\[
+\vec{a} = \frac{\vec{F}}{m},
+\]
+where \(m\) is the mass of the alpha particle and \(\vec{F}\) is the Coulomb force. The acceleration components along the \(x\) and \(y\) axes are given by:
+\[
+a_x = \frac{k q_\alpha q_{\text{gold}}}{m r^3} x, \quad 
+a_y = \frac{k q_\alpha q_{\text{gold}}}{m r^3} y,
+\]
+where \(r = \sqrt{x^2 + y^2 + \epsilon^2}\), with \(\epsilon\) added to prevent division by zero.
+
+\subsection*{Equations of Motion}
+
+The equations of motion are expressed as a system of coupled ordinary differential equations (ODEs):
+\[
+\frac{dx}{dt} = v_x, \quad \frac{dy}{dt} = v_y, \quad 
+\frac{dv_x}{dt} = -a_x, \quad \frac{dv_y}{dt} = -a_y,
+\]
+where the negative signs in the acceleration terms reflect the direction of the Coulomb force.
+
+\subsection*{Simulation Parameters}
+
+The simulation involves:
+\begin{itemize}
+    \item \textbf{Impact parameter (\(b\))}: Determines the closest approach to the nucleus.
+    \item \textbf{Initial velocity (\(v_{\text{initial}}\))}: The alpha particles are assumed to have an initial velocity along the \(x\)-axis.
+\end{itemize}
+
+The numerical integration is performed using the Runge-Kutta method, implemented through the \texttt{solve\_ivp} function. The time span and step size are chosen to ensure accurate computation of particle trajectories.
+
+\subsection*{Visualization of Results}
+
+The simulation plots the trajectories of alpha particles for various impact parameters:
+\begin{itemize}
+    \item For \(b = 0\), the particle experiences maximum deflection or backscattering.
+    \item Larger \(b\) values result in smaller deflections due to weaker Coulomb forces.
+    \item Most particles pass straight through, as observed in Rutherford’s experiment.
+\end{itemize}
+
+The nucleus is represented as a circle at the origin, scaled for visibility. Incident and deflected paths are depicted, with dashed lines showing the unperturbed trajectories.
+
+\section{Code}
+\begin{mintedbox}{python}
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.integrate import solve_ivp
+
+# Constants
+e = 1.602e-19  # Elementary charge (C)
+k = 8.99e9     # Coulomb's constant (N·m²/C²)
+m_alpha = 6.64e-27  # Mass of alpha particle (kg)
+q_alpha = 2 * e  # Charge of alpha particle (C)
+q_gold = 79 * e  # Charge of gold nucleus (C)
+
+# Function to calculate the acceleration (force/mass)
+def coulomb_force(t, y, k, q_alpha, q_gold, m_alpha, epsilon=1e-15):
+    x, y, vx, vy = y
+    r = np.sqrt(x**2 + y**2 + epsilon**2)
+    ax = k * q_alpha * q_gold / (m_alpha * r**2) * (x / r)
+    ay = k * q_alpha * q_gold / (m_alpha * r**2) * (y / r)
+    return [vx, vy, -ax, ay]
+
+# Simulate trajectory for a single alpha particle
+def simulate_trajectory(b, v_initial, t_max=1e-18, dt=1e-21):
+    # Initial conditions: (x, y, vx, vy)
+    y0 = [0, b, v_initial, 0]
+    t_span = (0, t_max)
+    t_eval = np.arange(0, t_max, dt)
+    
+    # Solve using Runge-Kutta method
+    solution = solve_ivp(
+        coulomb_force, t_span, y0, t_eval=t_eval, args=(k, q_alpha, q_gold, m_alpha), rtol=1e-6
+    )
+    return solution
+
+# Parameters
+v_initial = 2e7  # Initial velocity of alpha particles (m/s)
+b_values = np.linspace(-1e-13, 1e-13, 11)  # Impact parameters (m)
+
+# Plot trajectories
+plt.figure(figsize=(15, 5))
+for b in b_values:
+    # Simulate trajectory
+    if b == 0:
+        plt.plot(-nucleus_radius-x, np.zeros(1001), label=f"b = {b:.2e} m",linewidth=3)
+        continue
+    sol = simulate_trajectory(b, v_initial)
+    x, y = sol.y[0], sol.y[1]
+    
+    # Plot deflected trajectory
+    plt.plot(x, y, label=f"b = {b:.2e} m",linewidth=3)
+
+    if b == 0:
+        plt.scatter(x[-1], y[-1], color="red", label="Direct hit (b = 0)", zorder=5)
+    
+    # Plot incident trajectory (straight line)
+    x_incident = np.linspace(-x[-1], 0, 100)
+    y_incident = b * np.ones_like(x_incident)
+    plt.plot(x_incident, y_incident, linestyle="--", color="gray", alpha=0.6,linewidth=3)
+
+# Plot the nucleus
+nucleus_radius = 7.3e-15  # Approximate radius of gold nucleus (m)
+nucleus = plt.Circle((0, 0), nucleus_radius, color='gold', label='Gold Nucleus')
+plt.gca().add_artist(nucleus)
+
+# Labels and legend
+plt.xlabel("x (m)")
+plt.ylabel("y (m)")
+plt.title("Trajectories of Alpha Particles Scattered by a Gold Nucleus")
+plt.axhline(0, color="black", linewidth=0.5, linestyle="--")
+plt.axvline(0, color="black", linewidth=0.5, linestyle="--")
+plt.legend()
+plt.grid()
+plt.axis('equal')
+plt.xlim(-150e-15, 150e-15)  # Limit x-axis to -50 fm to 50 fm
+plt.ylim(-150e-15, 150e-15)  # Limit y-axis to -50 fm to 50 fm
+plt.show()
+\end{mintedbox}
+\section{Output}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{output/alphaParticle.png}
+    \caption{Scattering of $\alpha$ particles at different impact parameter}
+    \label{fig:enter-label}
+\end{figure}
+\section{Result}
+The Rutherford Scattering of $\alpha$ particles were simulated
+\chapter{Half Life Time Period}
+\begin{center}
+     \textbf{Date - 06-01-2025}
+\end{center}
+\section{Aim}
+\textit{To determine the half-life period of a Radium sample is 1620 years, calculate amount of radium remaining in a sample of 5g after 1000 year and to plot a graph between time of decay and amount of substance of the same sample.
+}
+
+\section{Principle}
+Half-life ($t_{1/2}$) is the time required for a quantity of substance to reduce to half of its initial value. 
+\begin{equation}
+    R = R_0e^{{-\lambda}t}
+\end{equation}
+where;\\
+$R$ is the radioactivity\\
+$R_0$ is the initial activity at time t\\
+$ {\lambda}$ is the decay constant.\\
+t is the time\\
+\begin{equation}
+    \frac{R_0}{2} = R_0e^{{-\lambda}T_{1/2}}
+\end{equation}
+Rearranging the equation ;
+\begin{equation}
+    T_{1/2} = \frac{log 2}{\lambda} = \frac{0.693}{\lambda}
+\end{equation}\\
+For 'N' particles, 'dN' undergoes decay in the time interval 'dt'
+\begin{equation}
+    dN = -N{\lambda}dt
+\end{equation}
+Integrating the equation and taking anti-logarithm 
+\begin{equation}
+    N = N_0 e^{-{\lambda}t}
+\end{equation}
+
+\noindent where;
+
+t is the time
+
+N is the number of nuclei at time t
+
+N$_0$ is the initial number of nuclei
+
+$ {\lambda}$ is the decay constant.
+
+\section{Code}
+
+\begin{mintedbox}{python}
+import numpy as np
+import matplotlib.pyplot as plt
+
+th = 1620*365*24*3600
+p = 0.693/th
+pp = []
+cc = []
+
+def f(t):
+    return np.exp(-p*t)
+
+tt = 1000*365*24*3600
+print ("the required weight is", 5*f(tt))
+
+for i in range (0,2000,100):
+    c = f(i*365*24*3600)
+    pp.append(5*c)
+    cc.append(i)
+    if i ==1000:
+        plt.scatter(i,5*c)
+        
+plt.plot(cc,pp)
+plt.xlabel("years")
+plt.ylabel("weight")        
+\end{mintedbox}
+
+\section{Output}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{output/half life time.graph.png}
+    \caption{Half Life Time Period}
+    \label{fig:enter-label}
+\end{figure}
+
+\section{Result}
+The computed results confirm that the half-life remains constant for a given decay constant, verifying the fundamental principle of radioactive decay. The decay curve matches the theoretical exponential trend.
+
+\chapter{Volterra Predator Prey - Computational Analysis of Non Linear System}
+\begin{center}
+     \textbf{Date - 06-01-2025}
+\end{center}
+\section{Aim}
+\textit{To Apply Euler’s algorithm for solving the Volterra’s predator-prey equations with a suitable initial conditions and visualization of the phase diagram.
+}
+
+\section{Principle}
+The Euler's method is a method used to solve the ordinary differential equations. Euler's method is particularly useful when an analytical (exact) solution to the ODE is not readily available or when dealing with complex ODEs. The Lotka-Volterra equations, also known as the predator-prey equations, are a pair of first-order, non-linear differential equations that describe the dynamics of predator and prey populations in a biological ecosystem. 
+
+Here we are considering the prey and predator as rabbit and fox respectively. The first order equations used for this models are,
+
+\begin{equation} 
+\frac{dx}{dt} = \alpha x - \beta xy     
+\end{equation}
+
+Here, x represents the population of the prey species, $ \alpha $ is the prey's intrinsic growth rate and $ \beta $ represents the rate at which the predators consume the prey.   
+
+\begin{equation} 
+\frac{dy}{dt} = \delta xy - \gamma y         
+\end{equation}
+Here, y represents the population of the predator species, $ \delta $ is the rate at which predators consume prey and reproduce and $ \gamma  $ is the predator's death rate.
+
+These equations are used to model the system and is finally plotted.
+
+\section{Code}
+
+\begin{mintedbox}{python}
+from scipy.integrate import odeint
+import matplotlib.pyplot as plt
+import numpy as np
+import random
+
+
+
+timestep= 0.001
+end_time = 50
+
+t = np.arange(0,end_time, timestep)
+
+x = []
+y = []
+
+a = 1
+b =1
+c = 1
+d = 1
+x0 = 100.
+y0 = 20.
+
+def derivative(X,t,a,b,c,d):
+    x,y = X
+    dotx = x*(a-b*y)
+    doty = y*(-c+d*x)
+    return np.array([dotx,doty])
+
+#initial population
+X0 = [x0, y0]
+res = odeint(derivative, X0, t,args = (a,b,c,d))
+x,y = res.T
+
+plt.figure(figsize=(10,10))
+plt.grid()
+plt.title("odeint method")
+plt.plot(t, x, 'xb', label = 'Deer')
+plt.plot(t, y, '+r', label = "Wolves")
+plt.xlabel('Time t, [days]')
+plt.ylabel('Population')
+plt.legend()
+plt.savefig("voltera.png", format = "png", dpi =300)
+plt.show()
+\end{mintedbox}
+
+\section{Output}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{output/voltera.png}
+    \caption{Volterra Predator Prey}
+    \label{fig:enter-label}
+\end{figure}
+
+\section{Result}
+The numerical solution of the Lotka-Volterra equations successfully illustrates the cyclical population dynamics of predator and prey species. The results align with ecological models, showing periodic oscillations in both populations.
+
+\chapter{Kater's Pendulumn}
+\begin{center}
+     \textbf{Date - 13-01-2025}
+\end{center}
+\section{Aim}
+\textit{To determine the acceleration due to gravity at a place using Kater's pendulum.}
+
+\section{Apparatus}
+Kater's pendulum, stop watch, meter scale, wedge.
+
+\section{Principle}
+Kater's pendulum consist of a uniform iron or brass rod having pointed ends. It have two parallel knife edges $K_1$ and $K_2$. These knife edges are movable. $B_1$(brass material) and $W_1$(wood) are two identical cylinders beyond knife edges, and $B_2$(brass material) and $W_2$(wood) are two identical small cylinders between knife edges. These cylinders are also movable. The wooden cylinders are intended to eliminate the effect of air resistance on the motion of the pendulum. The two larger and smaller cylinders are arranged symmetrically. Though the pendulum is symmetrical, its centre of gravity will be near to the larger brass cylinder$B_1$ and hence to $K_1$.
+
+Acceleration due to gravity,
+\begin{equation}
+    g=4\pi^2l/T^2
+\end{equation}
+where 'l' is the length of equivalent simple pendulum.
+
+To obtain 'l', the movable small cylinders are adjusted until the pendulum has exactly the same period T about both the knife edges $K_1$ and $K_2$.
+
+The distance between the knife edges and the position of the small brass cylinder are adjusted so that the period about $K_1$ and $K_2$ become approximately equal, that is, time for 100 oscillations is same in both cases. Let $T_1$ and $T_2$ be these two approximations. Then by Bessel's formula,
+
+\begin{equation}
+    \frac{4\pi^2}{g}=\frac{T_1^2+T_2^2}{2(h_1+h_2)}+\frac{T_1^2-T_2^2}{2(h_1-h_2)}
+\end{equation}
+
+here $h_1$ and $h_2$ are the distances of the knife edges $K_1$ and $K_2$ from the centre of gravity.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{figs/katerspendulumnsetup.png}
+    \caption{Kater's pendulum setup}
+    \label{fig:enter-label}
+\end{figure}
+
+\section{Procedure}
+
+The knife edges $K_1$ and $K_2$ are kept at a distance, say by 1 m. The pendulum is suspended on the knife edge $K_1$. The equilibrium position of the pendulum is marked by a vertical line on the wall behind the pendulum. The pendulum is oscillated and the time for 30 oscillations is taken and thereby the time period about $K_1$ is calculated. The pendulum is inverted and the time period about $K_2$ is similarly calculated. If time period about $K_1$ is not nearly equal to that of $K_2$, the small brass cylinder($B_2$) is moved by about 2cm or 5cm in the appropriate direction. Along with it, the position of the small wooden cylinder($W_2$) is correspondingly changed to keep the symmetry. Again time period about $K_1$ and time period about $K_2$ are calculated and this is repeated until they are nearly equal.After fixing the position of $B_2$ and $W_2$, the time period about $K_1$ and $K_2$ are very accurately determined as $T_1$ and $T_2$(for 100 oscillations). These readings are tabulated. 
+
+The distance between the knife edges is measured($h_1+h_2$). The centre of gravity is determined by balancing the pendulum horizontally on the wedge. Distances $h_1$ and $h_2$ are measured from the centre of gravity to $K_1$ and $K_2$. Hence the value of acceleration due to gravity (g) is calculated.
+
+\section{Observation}
+% Please add the following required packages to your document preamble:
+% \usepackage{graphicx}
+\begin{table}[h!]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{|c|c|c|c|}
+\hline
+Trial No & No of osillation & Time about Knife edge \ $K_1$ (s)& Time about  Knife edge \ $K_2 $(s)\\ \hline
+1        & 50                & 90                                        & 91                                         \\ \hline
+2        & 50                & 90                                        & 92                                         \\ \hline
+3        & 50                & 90                                        & 91                                         \\ \hline
+\end{tabular}%
+}
+\end{table}
+
+
+Mean $T_1=1.8$\\
+Mean $T_2=1.82$\\
+length $h_1=34.5$\\
+length$h_2=53.5$\\
+
+\section{Result}
+Acceleration due to gravity = g = $\frac{8 \pi^2}{\frac{T_1^2 + T_2^2}{h_1 + h_2} + \frac{T_1^2 - T_2^2}{h_1 - h_2}}$= $\frac{8 \pi^2}{\frac{(1.8)^2 + (1.82)^2}{34.5+ 53.5} + \frac{(1.8)^2 - (1.82)^2}{34.5+ 53.5}}$ = 10.08 m/s
+
+\chapter{Coupled Oscillator}
+\begin{center}
+     \textbf{Date - 13-01-2025}
+\end{center}
+
+
+\section{Aim}
+\textit{To find the frequency of modes, beat frequency and frequency of energy transfer using coupled oscillator.}
+
+\section{Apparatus}
+Two identical pendulum of equal length and equal mass which is coupled by a rod, stop clock, scale.
+
+\section{Principle}
+Energy is transferred from one pendulum to another alternately through a weak coupling.
+\begin{equation}
+    \nu_2 -\nu_1 = \nu_B
+\end{equation}
+where $\nu_B$ is the beat frequency 
+
+
+\section{Procedure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[scale = 0.45]{figs/coupled oscillator.png}
+    \caption{Coupled Oscillator setup}
+    \label{fig:my_label}
+\end{figure}
+
+\subsection{In Phase Mode}
+For in phase mode, the bobs are displaced simultaneously by same distance in the same direction are allowed to oscillate in parallel planes and times for 30 oscillations are measured 3 times and the mean time $t_1$ is taken from which the time period $T_1 = \frac{t_1}{30}$ and $\nu_1 = \frac{1}{T_1}$ is found.\\\\
+
+\subsection{Out of Phase Mode}
+For out of phase, the bobs are held in the opposite direction at equal distance from the mean position and allowed to oscillate in parallel plane. Time for 30 oscillation is measured 3 times $t_2$ is taken from which the time period, $T_2 = \frac{t_2}{30}$ and $\nu_2 = \frac{1}{T_2}$ is found.\\\\
+
+To find the time period of energy transfer.now keeping one of the bobs at rest, the other is allowed to oscillate. It will be found that the bob, which set, into oscillation will come to rest momentarily. The stop clock is started. When the same bob comes to rest momentarily again, one cycle of energy transfer is taken place. Stop clock when 5 cycles of energy transfer takes place. Note the times taken for this 5 cycles (t), The time period of energy transfer is $T = \frac{t}{5}$. The frequency of energy transfer $\nu = \frac{1}{T}$ is calculated.
+
+ 
+\section{Observation}
+\subsection{In Phase Mode}
+\begin{table}[H]
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{\begin{tabular}[c]{@{}c@{}}Length of the string\\ L(cm)\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Time for 30 oscillations\\ $t_1$(s)\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Time period\\ $T_1$ (s)\end{tabular}} & \textbf{Frequency $\nu_1$ (Hz)} \\ \hline
+30                                                                            & 39                                                                                & 1.3                                                               & 0.76               \\ \hline
+25                                                                            & 37                                                                                & 1.23                                                              & 0.81               \\ \hline
+20                                                                            & 34                                                                                & 1.13                                                              & 0.88               \\ \hline
+\end{tabular}
+\end{table}
+\subsection{Out of Phase Mode}
+\begin{table}[H]
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{\begin{tabular}[c]{@{}c@{}}Length of the string\\ L(cm)\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Time for 30 oscillations\\ $t_2$(s)\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Time period\\ $T_2$ (s)\end{tabular}} & \textbf{Frequency $\nu_2$} (Hz)\\ \hline
+30                                                                            & 35                                                                                & 1.16                                                              & 0.86               \\ \hline
+25                                                                            & 33                                                                                & 1.1                                                               & 0.909              \\ \hline
+20                                                                            & 30                                                                                & 1                                                                 & 1                  \\ \hline
+\end{tabular}
+\end{table}
+
+ \subsection{Energy Transfer}
+\begin{table}[H]
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{\begin{tabular}[c]{@{}c@{}}Length of the string\\ L(cm)\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Time for 30 oscillations\\ $t$(s)\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Time period\\ $T$ (s)\end{tabular}} & \textbf{Frequency $\nu$} (Hz) \\ \hline
+30                                                                            & 78                                                                                & 15.6                                                              & 0.064              \\ \hline
+25                                                                            & 62                                                                                & 12.4                                                              & 0.080              \\ \hline
+20                                                                            & 51                                                                                & 10.2                                                              & 0.098              \\ \hline
+\end{tabular}
+\end{table}
+
+
+\section{Result}
+Beat frequency, $ {\nu}{_B}$ = 0.1Hz, 0.099Hz, 0.12Hz\\
+Frequency of energy transfer = 0.064Hz, 0.080Hz, 0.098Hz
+
+\chapter{Nonlinear Dynamical Systems}
+\begin{center}
+    \textbf{Date: 09-12-2024}
+\end{center}
+
+\section*{Aim}
+\textit{To computationally investigate the behavior of nonlinear dynamical systems by simulating the logistic map and analyzing its bifurcation and time evolution characteristics.}
+
+\section*{Introduction}
+Nonlinear dynamical systems exhibit a wide range of behaviors, from stable fixed points to unpredictable chaotic dynamics. A particularly famous and simple example is the \textbf{logistic map}, which, despite its simplicity, demonstrates rich and complex behavior that can serve as a prototype for chaos theory.
+
+This experiment focuses on analyzing the logistic map's dynamics as a function of its control parameter. Through numerical simulations, bifurcation diagrams, and time series plots, the transition from stability to chaos is visualized and studied.
+
+\section*{Principle}
+The logistic map is defined by the recurrence relation:
+\[
+x_{n+1} = r x_n (1 - x_n),
+\]
+where:
+\begin{itemize}
+    \item \(x_n\) is the normalized population at iteration \(n\), with \(x_n \in [0, 1]\),
+    \item \(r\) is a control parameter representing the growth rate.
+\end{itemize}
+
+The system's behavior varies significantly with \(r\):
+\begin{enumerate}
+    \item \textbf{Stable Fixed Point:} For \(1 < r < 3\), the population stabilizes to a fixed value.
+    \item \textbf{Periodic Oscillations:} For \(3 < r < 3.57\), the system undergoes a sequence of period-doubling bifurcations.
+    \item \textbf{Chaotic Behavior:} For \(r > 3.57\), the system exhibits sensitive dependence on initial conditions and chaotic dynamics.
+\end{enumerate}
+
+\section*{Methodology}
+The following approach was adopted for analyzing the logistic map:
+
+\subsection*{Algorithm}
+\begin{enumerate}
+    \item \textbf{Define the logistic map equation:}
+    \[
+    x_{n+1} = r x_n (1 - x_n)
+    \]
+
+    \item \textbf{Initialize parameters:}
+    \begin{itemize}
+        \item Control parameter range: \(r \in [2.5, 4.0]\)
+        \item Initial value of \(x_0 = 0.5\)
+        \item Total iterations: \texttt{n\_iterations} = 1000
+        \item Transient iterations to discard: \texttt{n\_transient} = 200
+    \end{itemize}
+
+    \item \textbf{Simulation for bifurcation diagram:}
+    \begin{itemize}
+        \item Iterate over a dense set of \(r\) values.
+        \item For each \(r\), evolve the logistic map for the given number of iterations.
+        \item Discard transient data and store steady-state values.
+        \item Plot \(x_n\) versus \(r\) to visualize the bifurcation structure.
+    \end{itemize}
+
+    \item \textbf{Time series analysis:}
+    \begin{itemize}
+        \item Choose a specific \(r\) value (e.g., \(r = 3.9\)).
+        \item Simulate and plot the trajectory of \(x_n\) over time.
+    \end{itemize}
+
+\end{enumerate}
+
+\section*{Python Code}
+\begin{mintedbox}{python}
+import numpy as np
+import matplotlib.pyplot as plt
+
+def logistic_map(x, r):
+    return r * x * (1 - x)
+
+# Parameter setup
+r_values = np.linspace(2.5, 4.0, 10000)
+n_iterations = 1000
+n_transient = 200
+x_init = 0.5
+
+# Bifurcation diagram generation
+x = np.ones_like(r_values) * x_init
+bifurcation_points = []
+
+for i in range(n_iterations):
+    x = logistic_map(x, r_values)
+    if i >= n_transient:
+        bifurcation_points.append((r_values, x))
+
+# Reshape data for plotting
+bifurcation_r = np.concatenate([r for r, _ in bifurcation_points])
+bifurcation_x = np.concatenate([x for _, x in bifurcation_points])
+
+# Plot bifurcation diagram
+plt.figure(figsize=(10, 6))
+plt.scatter(bifurcation_r, bifurcation_x, s=0.1, color="green")
+plt.title("Bifurcation Diagram of Logistic Map")
+plt.xlabel("Control Parameter (r)")
+plt.ylabel("Population (x)")
+plt.grid(True)
+plt.show()
+
+# Time series for specific r
+r = 3.9
+n_time_series = 100
+x_series = np.zeros(n_time_series)
+x_series[0] = x_init
+
+for i in range(1, n_time_series):
+    x_series[i] = logistic_map(x_series[i-1], r)
+
+plt.figure(figsize=(10, 6))
+plt.plot(range(n_time_series), x_series, marker='o', color='red')
+plt.title(f"Time Series of Logistic Map (r = {r})")
+plt.xlabel("Iteration")
+plt.ylabel("Population (x)")
+plt.grid(True)
+plt.show()
+\end{mintedbox}
+
+\section*{Output}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{output/bifuri.png}
+    \caption{Logistic Map}
+    \label{fig:enter-label}
+\end{figure}
+
+\section*{Result}
+The simulation successfully illustrates the nonlinear behavior of the logistic map. The bifurcation diagram clearly shows transitions from fixed points to periodic cycles and eventually to chaos as the control parameter \(r\) increases. The time series plot for \(r = 3.9\) reveals chaotic behavior with sensitive dependence on initial conditions.
+
+\section*{Conclusion}
+This experiment demonstrates how even simple nonlinear systems can generate highly complex and unpredictable behavior. By analyzing the logistic map, we observed:
+\begin{itemize}
+    \item Stable fixed points for lower values of \(r\),
+    \item Period-doubling bifurcations leading to oscillatory behavior,
+    \item Onset of chaos beyond a critical value of \(r\).
+\end{itemize}
+Such systems are of significant interest in fields ranging from population biology to economics and physics, where complex dynamical systems frequently occur.
+
+\end{document}

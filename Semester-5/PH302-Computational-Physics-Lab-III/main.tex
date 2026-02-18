@@ -1,0 +1,801 @@
+\documentclass[11pt,a4paper]{report}
+\usepackage{tcolorbox}
+\usepackage{graphicx}
+\usepackage{svg}
+\usepackage[a4paper, total={170mm,220mm}]{geometry}
+\usepackage{pdflscape}
+
+\tcbuselibrary{minted,breakable,xparse,skins}
+\usepackage{float}
+\definecolor{bg}{gray}{0.95}
+\DeclareTCBListing{mintedbox}{O{}m!O{}}{%
+  breakable=true,
+  listing engine=minted,
+  listing only,
+  minted language=#2,
+  minted style=default,
+  minted options={%
+    linenos,
+    gobble=0,
+    breaklines=true,
+    breakafter=,,
+    fontsize=\small,
+    numbersep=8pt,
+    #1},
+  boxsep=0pt,
+  left skip=0pt,
+  right skip=0pt,
+  left=25pt,
+  right=0pt,
+  top=3pt,
+  bottom=3pt,
+  arc=5pt,
+  leftrule=0pt,
+  rightrule=0pt,
+  bottomrule=2pt,
+  toprule=2pt,
+  colback=bg,
+  colframe=orange!70,
+  enhanced,
+  overlay={%
+    \begin{tcbclipinterior}
+    \fill[orange!20!white] (frame.south west) rectangle ([xshift=20pt]frame.north west);
+    \end{tcbclipinterior}},
+  #3}
+
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\centering}{\LARGE Experiment\hspace{0.2cm} \thechapter }{0 pt}{\Huge}
+  \titlespacing{\chapter}{0pt}{0pt}{8pt}  
+
+\begin{document}
+\tableofcontents
+\chapter{2-Dimensional Random Walk}
+\begin{center}
+     \textbf{Date - 11-07-2024}
+\end{center}
+
+\section{Aim}
+\textit{To display the trajectory of a random steps in two dimensions, and to study the variation of square of distance travelled with number of steps N, by taking average of large number of walk}
+
+\section{Principle}
+2 dimensional random walk is like a drunk man stumbling along a flat surface. At each step the drunkard randomly chooses one of the available direction (either north, south, east or west) and walks a unit length step in that direction.The process begins at an initial point, often taken as the origin, and proceeds iteratively, with each subsequent position of the particle depending solely on the choice of direction at the current step. This is known as the Markov property, meaning that the next position of the drunkard is independent of the previous steps taken. In a 2 dimensional random walk given infinite steps the drunkard will eventually return to his starting point i.e. recurrence is guarenteed in lower dimentions.
+
+\subsection{Algorithm}
+\begin{enumerate}
+    \item A particle is initially at 0,0
+    \item At each iteration, the particle randomly selects one of four directions with equal probability. Visually, this could resemble the particle moving on a grid, where each step is perpendicular to the previous, along either the x or y-axis.
+\end{enumerate}
+
+\subsection{Flowchart}
+\begin{figure}[H]
+    \centering
+    \includesvg[width=0.4\linewidth]{figs/2d_random_walk.drawio.svg}
+    \caption{Flow chart of 2D random walk}
+    \label{fig:flowchart_2d_random_walk}
+\end{figure}
+
+\section{Code}
+\begin{mintedbox}{python}
+import random
+import matplotlib.pyplot as plt
+import numpy as np
+
+def plot_variance(x, y):
+    r = np.array(x) ** 2 + np.array(y) ** 2
+    plt.plot(np.arange(len(r)), r)
+    plt.title('Variance Over Time')
+    plt.xlabel('Step')
+    plt.ylabel('Variance')
+    plt.show()
+
+n = 10000
+directions = [0, 1, 2, 3]
+max_steps = 100000
+
+x, y = [0], [0]
+count = 0
+
+plt.figure(figsize=(10,10))
+for _ in range(n):
+    dir = random.choice(directions)
+    count += 1
+    if dir == 0:
+        x.append(x[-1] + 1)
+        y.append(y[-1])
+    elif dir == 1:
+        x.append(x[-1])
+        y.append(y[-1] + 1)
+    elif dir == 2:
+        x.append(x[-1] - 1)
+        y.append(y[-1])
+    else:
+        x.append(x[-1])
+        y.append(y[-1] - 1)
+
+print(f'Steps taken: {count}')
+
+plt.plot(x, y, label='Random Walk Path')
+plt.title('Random Walk')
+plt.xlabel('X')
+plt.ylabel('Y')
+plt.legend()
+plt.show()
+
+plot_variance(x, y)
+\end{mintedbox}
+
+\section{Output}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{output/2d_walk_output.png}
+    \caption{Plot of 2D random walk}
+    \label{fig:enter-label}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{output/2d_walk_varience.png}
+    \caption{Plot of  variance of distance vs number of steps taken}
+    \label{fig:enter-label}
+\end{figure}
+
+\chapter{Correlation between two sets of data}
+\begin{center}
+     \textbf{Date - 11-07-2024}
+\end{center}
+
+\section{Aim}
+\textit{To compute the correlation coefficient between two datasets and visualize their relationship using a scatter plot.}
+
+\section{Principle}
+The correlation coefficient is a statistical measure that indicates the direction and strength of a linear relationship between two variables. For two variables \( X \) and \( Y \), the Pearson correlation coefficient \( r \) is defined as:
+
+\[
+r = \frac{n \sum (XY) - \sum X \sum Y}{\sqrt{(n \sum X^2 - (\sum X)^2)(n \sum Y^2 - (\sum Y)^2)}}
+\]
+
+Where:
+\begin{itemize}
+    \item \( n \) is the number of data points,
+    \item \( \sum (XY) \) is the sum of the products of \( X \) and \( Y \),
+    \item \( \sum X \) and \( \sum Y \) are the sums of \( X \) and \( Y \) values,
+    \item \( \sum X^2 \) and \( \sum Y^2 \) are the sums of the squares of \( X \) and \( Y \).
+\end{itemize}
+
+\textbf{Scatter Plot:} A scatter plot shows the relationship between two variables by plotting data points on a Cartesian plane, where each point corresponds to a specific pair of \( X \) and \( Y \) values. This graphical representation helps identify patterns, trends, and outliers.
+
+\subsection{Algorithm}
+\begin{enumerate}
+    \item \textbf{Data Input:} Load the dataset from a text file into arrays or lists.
+    
+    \item \textbf{Correlation Calculation:} Use the Pearson correlation formula to determine the strength of the linear relationship between the two datasets.
+\end{enumerate}
+
+\subsection{Flowchart}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{figs/Correlation.drawio.png}
+    \caption{Flowchart of correlation between two data}
+    \label{fig:enter-label}
+\end{figure}
+
+
+\section{Code}
+
+\begin{mintedbox}{python}
+import pandas as pd
+import matplotlib.pyplot as plt
+import numpy as np
+
+data = pd.read_csv("diode_vi_data.csv")
+corr = data["voltage"].corr(data["current"])
+plt.scatter(data["voltage"],data["current"],color = "black")
+plt.xlabel("Voltage")
+plt.ylabel("Current")
+plt.savefig("correlation.png",format= "png", dpi = 300)
+print(corr)
+\end{mintedbox}
+
+\section{Output}
+Correlation = 0.9528509831958858
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{output/correlation.png}
+    \caption{Scatter plot of input data}
+    \label{fig:enter-label}
+\end{figure}
+
+\chapter{Program for Creating Sets}
+\begin{center}
+     \textbf{Date - 11-07-2024}
+\end{center}
+
+\section{Aim}
+\textit{To write a program for creating sets, verifying membership, performing Cartesian product, and other set operations.}
+
+\section{Principle}
+A \textit{set} is a collection of distinct objects, fundamental in mathematics and computer science for defining operations like membership tests, unions, intersections, and Cartesian products.
+
+\begin{enumerate}
+    \item \textbf{Creating Sets:} Sets are initialized with unique elements, automatically eliminating duplicates.
+    
+    \item \textbf{Membership Test:} Membership operations efficiently check whether an element is present in the set.
+    
+    \item \textbf{Cartesian Product:} The Cartesian product of two sets \( A \) and \( B \) results in a set of all ordered pairs \( (a, b) \), where \( a \in A \) and \( b \in B \).
+    
+    \item \textbf{Other Set Operations:} Key operations include:
+    \begin{itemize}
+        \item \textit{Union:} Combines all elements from two sets.
+        \item \textit{Intersection:} Returns elements common to both sets.
+        \item \textit{Difference:} Yields elements in one set but not in the other.
+    \end{itemize}
+\end{enumerate}
+
+Set operations are widely used in fields like logic, probability, and database systems, providing an efficient mechanism for manipulating unique collections of elements.
+\subsection{Algorithm}
+\begin{enumerate}
+    \item \textbf{Creating Sets}
+    \begin{itemize}
+        \item Input two lists or sets of elements, \( A \) and \( B \).
+        \item Initialize sets by removing duplicates from the input collections.
+        \item \textbf{Output:} Sets \( A \) and \( B \).
+    \end{itemize}
+    
+    \item \textbf{Membership Test}
+    \begin{itemize}
+        \item \textbf{Input:} An element \( x \) and a set \( S \).
+        \item Check if \( x \in S \).
+        \item \textbf{Output:} `True` if the element is in the set, `False` otherwise.
+    \end{itemize}
+
+    \item \textbf{Union}
+    \begin{itemize}
+        \item \textbf{Input:} Sets \( A \) and \( B \).
+        \item Combine all unique elements from both sets.
+        \item \textbf{Output:} The union of \( A \) and \( B \).
+    \end{itemize}
+
+    \item \textbf{Intersection}
+    \begin{itemize}
+        \item \textbf{Input:} Sets \( A \) and \( B \).
+        \item Find all elements common to both sets.
+        \item \textbf{Output:} The intersection of \( A \) and \( B \).
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Flowchart}
+\begin{figure}[H]
+    \centering
+    \includesvg[]{figs/sets2.drawio.svg}
+    \caption{Flowchart set operations}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{figs/sets (0).drawio.png}
+    \caption{Caption}
+    \label{fig:enter-label}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{figs/sets(1).drawio.png}
+    \caption{Caption}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{figs/sets (2).drawio.png}
+    \caption{Caption}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{figs/sets(3).drawio.png}
+    \caption{Caption}
+    \label{fig:enter-label}
+\end{figure}
+\section{Code}
+\begin{mintedbox}{python}
+from sympy import FiniteSet
+s = FiniteSet(5, 2, 3)
+t = FiniteSet(3, 9, 5)
+u = FiniteSet(5, 2, 7)
+
+a = 4 in s
+b = len(s)
+c = s * t
+
+for elem in c:
+    print(elem)
+
+d = s.union(t).union(u)
+e = s.intersect(t).intersect(u)
+f = s ** 3
+
+for elem in f:
+    print(elem)
+
+print(s, a, b, d, e)
+\end{mintedbox}
+
+\section{Output}
+\begin{verbatim}
+(2, 3)
+(3, 3)
+(2, 5)
+(5, 3)
+(3, 5)
+(2, 9)
+(5, 5)
+(3, 9)
+(5, 9)
+(2, 2, 2)
+(3, 2, 2)
+(2, 3, 2)
+(5, 2, 2)
+(3, 3, 2)
+(2, 2, 3)
+(5, 3, 2)
+(3, 2, 3)
+(2, 5, 2)
+(5, 2, 3)
+(3, 5, 2)
+(2, 3, 3)
+(5, 5, 2)
+(3, 3, 3)
+(2, 2, 5)
+(5, 3, 3)
+(3, 2, 5)
+(2, 5, 3)
+(5, 2, 5)
+(3, 5, 3)
+(2, 3, 5)
+(5, 5, 3)
+(3, 3, 5)
+(2, 5, 5)
+(5, 3, 5)
+(3, 5, 5)
+(5, 5, 5)
+{2, 3, 5} False 3 {2, 3, 5, 7, 9} {5}
+\end{verbatim}
+
+\chapter{Frequency Table for a Given Set of Numbers}
+\begin{center}
+    \textbf{Date - 11-07-2024}
+\end{center}
+
+\section{Aim}
+\textit{To construct a frequency table for a set of numbers, sorted by the numbers.}
+
+\section{Principle}
+Creating a frequency table involves three key steps:
+
+\subsection{Algorithm}
+\begin{enumerate}
+    \item \textbf{Reading Data:} Numbers are read from a text file and stored in a list.
+    
+    \item \textbf{Counting Frequency:} Using a counting function like \texttt{Counter} in Python, the frequency of each unique number is calculated.
+    
+    \item \textbf{Sorting and Displaying:} The frequency data is sorted by number and presented in a table, with each unique number and its corresponding frequency.
+\end{enumerate}
+
+\subsection{Flowchart}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\linewidth]{figs/Freqency.drawio.png}
+    \caption{Flowchart of frequency table creator}
+    \label{fig:enter-label}
+\end{figure}
+\section{Code}
+\begin{mintedbox}{python}
+from collections import Counter
+
+# Function to create a frequency table
+def frequency_table(numbers):
+    # Use Counter to count the frequency of each number
+    freq_counter = Counter(numbers)
+    
+    # Sort the items by number
+    sorted_freq = sorted(freq_counter.items())
+    
+    # Display the frequency table
+    print("Number\tFrequency")
+    print("------------------")
+    for number, frequency in sorted_freq:
+        print(f"{number}\t{frequency}")
+
+# Example: List of numbers
+numbers = [1, 2, 2, 3, 4, 4, 4, 5, 5, 1, 2, 3, 6, 6]
+
+# Generate and display frequency table
+frequency_table(numbers)
+\end{mintedbox}
+\section{Output}
+\begin{verbatim}
+Number	Frequency
+------------------
+1	2
+2	3
+3	2
+4	3
+5	2
+6	2
+\end{verbatim}
+\chapter{Van der Pol Equation}
+\begin{center}
+    \textbf{Date - 19-08-2024}
+\end{center}
+
+\section{Aim}
+\textit{To solve the Van der Pol equation using Euler’s algorithm and analyze phase trajectories under chaotic conditions.}
+
+\section{Principle}
+The \textit{Van der Pol equation} is a nonlinear differential equation describing damped oscillations:
+
+\[
+\frac{d^2x}{dt^2} - \mu \left(1 - x^2 \right) \frac{dx}{dt} + x = 0
+\]
+
+Where:
+\begin{itemize}
+    \item \( x \) is the oscillatory variable,
+    \item \( \mu \) controls nonlinearity and damping.
+\end{itemize}
+
+The equation is transformed into first-order form for numerical solution using Euler's method:
+
+\[
+x_{n+1} = x_n + h \cdot v_n
+\]
+\[
+v_{n+1} = v_n + h \left(-\mu (1 - x_n^2) v_n - x_n \right)
+\]
+
+Where:
+\begin{itemize}
+    \item \( h \) is the step size,
+    \item \( x_n \) and \( v_n \) are the values of \( x \) and its derivative at step \( n \).
+\end{itemize}
+
+\textbf{Phase Trajectories:} Plotting \( v \) versus \( x \) visualizes the system's dynamics. These trajectories help in understanding oscillatory and chaotic behavior.
+
+\subsection{Algorithm}
+\begin{enumerate}
+    \item \textbf{Initial Conditions:} Set initial \( x \), \( v \), \( h \), and \( \mu \).
+    \item \textbf{Euler’s Method:} Apply Euler’s algorithm to compute \( x \) and \( v \) for successive time steps.
+    \item \textbf{Phase Trajectory:} Plot \( v \) versus \( x \) to observe chaotic and stable regimes.
+\end{enumerate}
+
+\subsection{Flowchart}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{figs/Van der Pol.drawio.png}
+    \caption{Flowchart of Van Der Pol equation}
+    \label{fig:enter-label}
+\end{figure}
+\section{Code}
+\begin{mintedbox}{python}
+import numpy as np
+import matplotlib.pyplot as plt
+mu = 0.5       
+dt = 0.01        
+T = 50            
+N = int(T / dt)  
+x1 = np.zeros(N)
+x2 = np.zeros(N)
+x1[0] = 1.0
+x2[0] = 0.0
+for i in range(N - 1):
+    x1[i + 1] = x1[i] + dt * x2[i]
+    x2[i + 1] = x2[i] + dt * (mu * (1 - x1[i] ** 2) * x2[i] - x1[i])
+
+plt.figure(figsize=(10, 5))
+plt.plot(x1, x2, color = "black")
+plt.xlabel('x1')
+plt.ylabel('x2')
+plt.title('Phase Trajectory of the Van der Pol Oscillator')
+plt.grid(True)
+plt.show()
+\end{mintedbox}
+
+\section{Output}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{output/vanderpol.png}
+    \caption{Phase Trajectory of the Van der Pol Oscillator}
+    \label{fig:enter-label}
+\end{figure}
+
+
+\chapter{Euler’s Algorithm for Solving Volterra’s Predator-Prey Equations}
+
+\begin{center}
+    \textbf{Date - 05-08-2024}
+\end{center}
+
+\section{Aim}
+\textit{To solve Volterra’s predator-prey equations using Euler’s algorithm with suitable initial conditions and visualize the phase diagram.}
+
+\section{Principle}
+The \textit{Volterra’s predator-prey equations} model the interaction between predator and prey populations:
+
+\[
+\frac{dx}{dt} = \alpha x - \beta xy
+\]
+\[
+\frac{dy}{dt} = \delta xy - \gamma y
+\]
+
+Where:
+\begin{itemize}
+    \item \( x \) is the prey population,
+    \item \( y \) is the predator population,
+    \item \( \alpha \), \( \beta \), \( \delta \), and \( \gamma \) are interaction and growth/decay parameters.
+\end{itemize}
+
+Euler’s algorithm approximates solutions for differential equations. In this system, it updates values using:
+
+\[
+x_{n+1} = x_n + h \cdot (\alpha x_n - \beta x_n y_n)
+\]
+\[
+y_{n+1} = y_n + h \cdot (\delta x_n y_n - \gamma y_n)
+\]
+
+Where:
+\begin{itemize}
+    \item \( h \) is the time step,
+    \item \( f_x(x_n, y_n) = \alpha x_n - \beta x_n y_n \),
+    \item \( f_y(x_n, y_n) = \delta x_n y_n - \gamma y_n \).
+\end{itemize}
+
+\subsection{Algorithm}
+\begin{enumerate}
+    \item \textbf{Initial Conditions:} Define initial values for \( x \), \( y \), time step \( h \), and parameters \( \alpha \), \( \beta \), \( \delta \), and \( \gamma \).
+    \item \textbf{Numerical Solution:} Use Euler’s algorithm to compute the populations at each time step.
+    \item \textbf{Visualization:} Plot \( y(t) \) versus \( x(t) \) as a phase diagram to examine predator-prey dynamics.
+\end{enumerate}
+\subsection{Flowchart}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{figs/Volterra_Predator_Prey.drawio.png}
+    \caption{Flowchart of Volterra Predator Prey}
+    \label{fig:enter-label}
+\end{figure}
+\section{Code}
+\begin{mintedbox}{python}
+from scipy.integrate import odeint
+import matplotlib.pyplot as plt
+import numpy as np
+import random
+
+
+
+timestep= 0.001
+end_time = 50
+
+t = np.arange(0,end_time, timestep)
+
+x = []
+y = []
+
+a = 1
+b =1
+c = 1
+d = 1
+x0 = 100.
+y0 = 20.
+
+def derivative(X,t,a,b,c,d):
+    x,y = X
+    dotx = x*(a-b*y)
+    doty = y*(-c+d*x)
+    return np.array([dotx,doty])
+
+#initial population
+X0 = [x0, y0]
+res = odeint(derivative, X0, t,args = (a,b,c,d))
+x,y = res.T
+
+plt.figure(figsize=(10,10))
+plt.grid()
+plt.title("odeint method")
+plt.plot(t, x, 'xb', label = 'Deer')
+plt.plot(t, y, '+r', label = "Wolves")
+plt.xlabel('Time t, [days]')
+plt.ylabel('Population')
+plt.legend()
+plt.show()
+
+plt.figure()
+IC = np.linspace(1.0, 6.0, 21) # initial conditions for deer population (prey)
+for deer in IC:
+    X0 = [deer, 1.0]
+    Xs = odeint(derivative, X0, t, args = (a, b, c, d))
+    plt.plot(Xs[:,0], Xs[:,1], "-", label = "$x_0 =$"+str(X0[0]))
+plt.xlabel("Deer")
+plt.ylabel("Wolves")
+plt.legend()
+plt.title("Deer vs Wolves");
+plt.show()
+\end{mintedbox}
+
+\section{Output}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{output/voltera.png}
+    \caption{Volterra Predetor Prey}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{output/voltphase.png}
+    \caption{Phase Diagram}
+    \label{fig:enter-label}
+\end{figure}
+
+\chapter{Least Square Fit of Data to a Straight Line}
+\begin{center}
+    \textbf{Date - 05-08-2024}
+\end{center}
+
+\section{Aim}
+\textit{To fit a least square line to a given set of data points.}
+
+\section{Principle}
+The \textit{least squares fit} method minimizes the sum of the squared differences between observed data and predicted values from the fitted line. The equation of the line is:
+
+\[
+y = mx + c
+\]
+
+Where:
+\begin{itemize}
+    \item \( y \) is the dependent variable,
+    \item \( x \) is the independent variable,
+    \item \( m \) is the slope,
+    \item \( c \) is the y-intercept.
+\end{itemize}
+
+The objective is to minimize the sum of squared residuals:
+
+\[
+S = \sum (y_i - (mx_i + c))^2
+\]
+
+The formulas for \( m \) and \( c \) are:
+
+\[
+m = \frac{n \sum (x_i y_i) - \sum x_i \sum y_i}{n \sum (x_i^2) - (\sum x_i)^2}
+\]
+\[
+c = \frac{\sum y_i - m \sum x_i}{n}
+\]
+
+Where:
+\begin{itemize}
+    \item \( n \) is the number of data points,
+    \item \( \sum (x_i y_i) \) is the sum of the products of \( x_i \) and \( y_i \),
+    \item \( \sum x_i \) and \( \sum y_i \) are the sums of \( x_i \) and \( y_i \),
+    \item \( \sum (x_i^2) \) is the sum of squares of \( x_i \).
+\end{itemize}
+
+\subsection{Algorithm}
+\begin{enumerate}
+    \item \textbf{Data Input:} Load the dataset from a file or input source.
+    \item \textbf{Parameter Calculation:} Compute the slope \( m \) and intercept \( c \) using the least squares formulas.
+    \item \textbf{Plot:} Display the original data points and plot the fitted line.
+\end{enumerate}
+
+\subsection{Flowchart}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\linewidth]{figs/LinearFit.drawio.png}
+    \caption{Flowchart of linear fitting algorithm}
+    \label{fig:enter-label}
+\end{figure}
+
+The least squares method provides a simple way to fit a linear model, minimizing errors between predicted and observed values. This technique is widely used in regression analysis.
+
+\section{Code}
+\begin{mintedbox}{python}
+import numpy as np
+
+model = np.polyfit(data["voltage"],data["current"],1)
+print("Y intercept is {}, slope is {}".format(model[1], model[0]))
+plt.scatter(data["voltage"],data["current"], color = "black")
+plt.plot(data["voltage"], model[0]*data["voltage"] + model[1], color = "black")
+plt.xlabel("Voltage")
+plt.ylabel("Current")
+plt.show() 
+\end{mintedbox}
+\section{Output}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = \linewidth]{output/linearfit.png}
+    \caption{Caption}
+    \label{fig:enter-label}
+\end{figure}
+
+\chapter{Fast Fourier Transform}
+\begin{center}
+     \textbf{Date - 06-09-2024}
+\end{center}
+
+\section{Aim}
+\textit{To compute Fast Fourier Transform of a set of data using FFT tools in Python.}
+\section{Principle}
+Fourier Transform is an integral transformation that providing an input function describes constituent frequencies which are present in he input function. It is refereed to as the frequency domain expression of the original function. It is mathematically defined to be 
+\begin{equation}
+    f(\xi) = \int_{-\infty}^{\infty} f(x)e^{-i2\pi \xi x} dx
+    \label{fteq}
+\end{equation}
+Where it is assumed that the integral (Eq \ref{fteq}) converges for all real $\xi$ 
+
+In this case Fourier Transform is a tool that can be used to dissect an audio signal into its consistent frequencies, by showing how much of each frequency is present in the signal. This allows us to analyze those signals, providing new insights and manipulate them like by removing unwanted noise from the signal.Fast Fourier Transform is an algorithm that helps us in this domain. It is a fast algorithm for calculating the Discrete Fourier Transform (DFT) and its inverse. The FFT significantly simplifies the computational complexity of the DFT. This makes it feasible to compute Fourier Transform in large datasets.
+
+\subsection{Algorithm}
+\begin{enumerate}
+    \item \textbf{Parameter Initialization:} Define the frequency of the sine wave \( f_0 \), the sampling frequency \( F_s \), and the duration \( T \).
+    \item \textbf{Signal Generation:} Create a time vector \( t \) and generate the sine wave \( x = \sin(2 \pi f_0 t) \).
+    \item \textbf{FFT Calculation:} Apply the Fast Fourier Transform (FFT) to the sine wave to get the frequency components and compute the corresponding frequency values.
+    \item \textbf{Plot:} Display the original sine wave in the time domain and the FFT magnitude in the frequency domain.
+\end{enumerate}
+\subsection{Flowchart}
+\begin{figure}[H]
+    \centering
+    \includesvg[width=0.4\linewidth]{figs/FFT.drawio.svg}
+    \caption{FFT Flowchart}
+    \label{fig:enter-label}
+\end{figure}
+
+\section{Code}
+\begin{mintedbox}{python}
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Parameters
+f0 = 5  # Frequency of the sine wave
+Fs = 100  # Sampling frequency
+T = 1  # Duration of the signal in seconds
+t = np.linspace(0, T, int(Fs*T), endpoint=False)  # Time vector
+
+# Generate sine wave
+x = np.sin(2 * np.pi * f0 * t)
+
+# Compute FFT
+X = np.fft.fft(x)
+N = len(X)  # Number of samples
+frequencies = np.fft.fftfreq(N, 1/Fs)
+
+# Plot the original sine wave
+plt.figure(figsize=(12, 6))
+
+plt.subplot(2, 1, 1)
+plt.plot(t, x)
+plt.title('Sine Wave (Time Domain)')
+plt.xlabel('Time [s]')
+plt.ylabel('Amplitude')
+
+# Plot the FFT (Frequency Domain)
+plt.subplot(2, 1, 2)
+plt.plot(frequencies[:N//2], np.abs(X[:N//2]) * 2 / N)  # Magnitude of FFT
+plt.title('FFT (Frequency Domain)')
+plt.xlabel('Frequency [Hz]')
+plt.ylabel('Amplitude')
+plt.tight_layout()
+plt.show()
+\end{mintedbox}
+
+\section{Output}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{output/fft.png}
+    \caption{Fast Fourier Transform of a sin wave}
+    \label{fig:enter-label}
+\end{figure}
+\end{document}
